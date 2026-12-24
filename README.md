@@ -1,60 +1,32 @@
-# Researcher
+# eric-han.com
 
-### [Demo Website](http://ankitsultana.com/researcher)
+Personal website of Eric Han. GitHub Pages builds it with Jekyll from `master`.
 
-A clean, single column, monospace resume template built for jekyll
+## Run it locally
 
-### Installation
-
-Simply fork the repository and edit away.
-
-#### Installation via remote themes
-
-* Just setting `remote_theme: ankitsultana/researcher@gem` in `_config.yml` should work. Although in that case, I am not sure how
-you would build your site locally for testing. If you know how, open up an issue and let me know.
-* For more info, [refer this](https://blog.github.com/2017-11-29-use-any-theme-with-github-pages/).
-
-### Customization
-
-* You can edit the `.md` (markdown) files as you see fit. You can also add some other markdown file, say `foo.md` in the root directory of the repository. It will then be accessible like so `{{ url of your website }}/foo`.
-
-* You can of course remove `contact.md` if you don't want it
-
-* To set the heading, edit the `title` variable in `_config.yml`
-
-* To edit the `links` mentioned on the navigation bar, you can edit `_config.yml`. For example:
-
-```
-nav:
- - name: "About"
-   link: "/researcher/"
- - name: "Resume"
-   link: "resume.pdf"
- - name: "Contact"
-   link: "contact"
+```sh
+bundle install
+bundle exec jekyll serve    # http://localhost:4000
 ```
 
-* You can change the accent (color of hyperlinks) by editing the `accent` variable in `_sass/vars.scss`
+## Where things live
 
-* You can setup google analytics, by setting `tracking_id` in `_config.yml`
+| To change | Edit |
+|---|---|
+| Courses taught | `_data/courses.yml` |
+| Papers | `_data/papers.yml` |
+| Student comments | `_data/feedback.yml` |
+| Student ratings table | `_data/ratings.yml` |
+| Education, experience, awards, service | `_data/history.yml` |
+| Research notes list | `_data/notes.yml` |
+| Page text | `index.html`, `teaching.html`, `research.html`, `about.html`, `contact.html` |
+| Colours, type and layout | `assets/css/site.css` |
+| The black box on the home page | `assets/js/box.js` |
+| The gradient descent demo | `assets/js/descent.js` |
+| The attack demo | `assets/js/attack.js` |
+| Gaussian process maths shared by the demos | `assets/js/gp.js` |
 
-* To add a profile picture, make sure to give the image tag the class `profile-picture`. In other words,do it like so:
+`teaching/`, `research/`, `publications/` and `misc/` hold files that slides and
+other sites link to. Keep their paths.
 
-```html
-<img class="profile-picture" src="sherlock.jpg">
-```
-
-* You can remove/customize the footer as you like by setting the
-appropriate variables in `_config.yml`
-
-* (New in v1.2.0) You can add institute logo at the top, by setting `ins_logo` in `_config.yml`. If you want
-to adjust the logo's size, try setting `max-height` in `#ins-logo` in file `./_sass/_style.scss` to the desired
-value
-
-![Institute Logo Image Sample](https://github.com/ankitsultana/assets/raw/master/ins-logo-sample.png)
-
-**Note:** Customizing the accent color might cause merge conflicts if you later try to merge from `bk2dcradle/researcher` to fetch updates/patches etc. (applicable only if you have forked).
-
-### License
-
-[GNU GPL v3](https://github.com/bk2dcradle/researcher/blob/gh-pages/LICENSE)
+Fonts are self-hosted under the SIL Open Font License (`assets/fonts/`).

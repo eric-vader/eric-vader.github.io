@@ -1,0 +1,74 @@
+---
+scripts: [/assets/js/gp.js, /assets/js/box.js]
+---
+<section class="hero">
+  <div class="hero-text">
+    <h1>Eric Han</h1>
+    <p class="post">Lecturer, Department of Computer Science<br>School of Computing, National University of Singapore</p>
+    <p class="say">I teach people to open the black box.</p>
+    <p>My students build the algorithm before they call the library. My research is on black boxes too: finding the best point of a function you can’t see inside.</p>
+    <p class="hero-links"><a class="btn" href="{{ '/teaching' | relative_url }}">Teaching</a> <a class="btn line" href="{{ '/research' | relative_url }}">Research</a></p>
+  </div>
+  <div class="game" id="game">
+    <div class="stage"><svg id="box" role="img" aria-label="A black box with a chart on its front. Points mark where the hidden curve has been probed, and a blue band shows where it could still be."></svg></div>
+    <p id="status" class="status" role="status">There’s a curve in this box. Find its highest point in five probes. Click anywhere on the box to start.</p>
+    <div class="controls">
+      <label for="where">Position <input id="where" type="range" min="0" max="240" value="120"></label>
+      <button id="probe" type="button">Probe here</button>
+      <button id="open" type="button">Open the box</button>
+      <button id="again" type="button">New box</button>
+    </div>
+    <noscript><p>This demo needs JavaScript. The rest of the site doesn’t.</p></noscript>
+  </div>
+</section>
+
+<section class="band split">
+  <div>
+    <h2>That box is Bayesian optimization</h2>
+    <p>Each probe costs something, so you look where the curve is probably high or where you know least. The blue band is that uncertainty, worked out by a Gaussian process.</p>
+    <p>Machine learning teams tune models this way. My PhD made the method work with many more variables, then asked what happens when someone lies to it.</p>
+    <p><a href="{{ '/research' | relative_url }}">See the research, and try the lie yourself</a></p>
+  </div>
+  <figure class="code">
+    <figcaption>What the algorithm does at each step</figcaption>
+<pre><code>mean, sd = posterior(seen)
+<mark>x = argmax(mean + 2 * sd)</mark>
+y = box(x)
+seen.append((x, y))</code></pre>
+    <p>The whole thing is about 80 lines. <a href="{{ '/assets/js/gp.js' | relative_url }}">Read the code running on this page</a>.</p>
+  </figure>
+</section>
+
+<section class="band sky">
+  <h2>What I teach</h2>
+  <p class="lede">Machine learning, software engineering and programming, to full-time undergraduates and to working adults studying part-time.</p>
+  <ul class="now">
+    {%- for area in site.data.courses %}{% for c in area.courses %}{% if c.runs[0].term == "AY26/27 S1" %}
+    <li><span class="code-no">{{ c.code }}</span> <span>{{ c.name }}</span></li>
+    {%- endif %}{% endfor %}{% endfor %}
+  </ul>
+  <p>These ran in AY2026/27 Semester 1. <a href="{{ '/teaching' | relative_url }}">All courses, and how I teach them</a></p>
+</section>
+
+<section class="band">
+  <h2>Recent papers</h2>
+  <ul class="recent">
+    {%- for p in site.data.papers limit: 3 %}
+    <li><span class="venue">{{ p.venue }}</span><div><a href="{{ p.url }}">{{ p.title }}</a><br>{{ p.authors | replace: "Eric Han", "<strong>Eric Han</strong>" }}</div></li>
+    {%- endfor %}
+  </ul>
+  <p><a href="{{ '/research' | relative_url }}">All papers, slides and code</a></p>
+</section>
+
+<section class="band person">
+  <img src="{{ '/assets/eric-han.jpg' | relative_url }}" width="450" height="450" alt="Eric Han, smiling, arms folded, in a dark suit" loading="lazy">
+  <div>
+    <h2>From student to lecturer, in the same school</h2>
+    <p>I studied computing at NUS, stayed for a PhD in Bayesian optimization, and taught tutorials all the way through. I became a Lecturer in July 2024.</p>
+    <blockquote>
+      <p>“Could listen to his lectures all day and continue being engaged.”</p>
+      <cite>Student, CS3244 Machine Learning, AY2024/25</cite>
+    </blockquote>
+    <p><a href="{{ '/about' | relative_url }}">Experience, education and awards</a></p>
+  </div>
+</section>

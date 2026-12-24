@@ -1,0 +1,84 @@
+---
+title: Teaching
+description: How Eric Han teaches machine learning, software engineering and programming at NUS, with every course since 2018.
+scripts: [/assets/js/descent.js]
+---
+<section class="page-head">
+  <h1>Build it before you import it</h1>
+  <p>Working code used to show that someone understood the problem. Now a library, a copied pattern or an AI assistant can produce it without them. So in my courses you derive the algorithm, write it yourself, and only then call the library.</p>
+</section>
+
+<section class="band demo-band">
+  <div class="demo-copy">
+    <h2>What <code>model.fit()</code> is doing</h2>
+    <p>It rolls downhill. At each step it measures the slope under its feet and moves the other way. Change the step size and see when it settles, when it crawls and when it flies off.</p>
+<pre><code>for step in range(30):
+    slope = gradient(w)
+    <mark>w = w - <span id="lr-code">0.10</span> * slope</mark></code></pre>
+    <label class="slider" for="lr">Step size <output id="lr-out" for="lr">0.10</output>
+      <input id="lr" type="range" min="0.01" max="1.5" step="0.01" value="0.10"></label>
+    <label class="slider" for="start">Starting point <output id="start-out" for="start">2.60</output>
+      <input id="start" type="range" min="-2.8" max="2.8" step="0.05" value="2.6"></label>
+  </div>
+  <div class="demo-plot">
+    <svg id="descent" role="img" aria-label="Gradient descent steps moving along a loss curve with two valleys"></svg>
+    <p id="descent-status" class="status" role="status"></p>
+  </div>
+</section>
+
+<section class="band split three">
+  <div>
+    <h2>Curiosity does the work</h2>
+    <p>People learn best when they want to know. I can’t make anyone curious, but I can build a class where it’s easy to be.</p>
+  </div>
+  <div>
+    <h3>Make it safe to be wrong</h3>
+    <p>Class is relaxed and questions are welcome at any time, in the room or by text.</p>
+    <h3>Keep it going after class</h3>
+    <p>Students argue the problem out with a neighbour, then get more practice if they want it.</p>
+    <h3>Give everyone a way in</h3>
+    <p>Scaffolding comes first and fades as the work gets harder. Courses for working adults are planned around jobs and families.</p>
+  </div>
+</section>
+
+<section class="band sky" id="courses">
+  <h2>Courses</h2>
+  {%- for area in site.data.courses %}
+  <h3 class="area">{{ area.area }}</h3>
+  <ul class="courses">
+    {%- for c in area.courses %}
+    <li>
+      <span class="code-no">{{ c.code }}</span>
+      <div><strong>{{ c.name }}</strong>{% if c.note %}<br>{{ c.note }}{% endif %}</div>
+      <ul class="runs">
+        {%- for r in c.runs %}
+        <li>{{ r.term }} <span>{{ r.role }}</span></li>
+        {%- endfor %}
+      </ul>
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- endfor %}
+</section>
+
+<section class="band">
+  <h2>What students say</h2>
+  <div class="quotes">
+    {%- for q in site.data.feedback %}
+    <blockquote><p>{{ q.text }}</p><cite>Student, {{ q.course }}</cite></blockquote>
+    {%- endfor %}
+  </div>
+  <details>
+    <summary>Student ratings, AY2018/19 to AY2024/25</summary>
+    <table>
+      <caption>Teacher score out of 5, and how many respondents nominated me for a teaching award.</caption>
+      <thead><tr><th>Semester</th><th>Course</th><th>Score</th><th>Nominations</th></tr></thead>
+      <tbody>
+        {%- for r in site.data.ratings %}
+        <tr><td>{{ r.term }}</td><td>{{ r.code }} <span class="role">{{ r.role }}</span></td><td class="score"><i style="--v:{{ r.score }}"></i>{{ r.score }}</td><td>{{ r.nominations }}</td></tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+    <p>CS3244 as a course was rated 3.8 out of 5 in AY24/25 S1, against 3.7, 3.7 and 3.6 in earlier runs.</p>
+  </details>
+</section>

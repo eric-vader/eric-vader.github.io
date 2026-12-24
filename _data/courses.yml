@@ -1,0 +1,78 @@
+# One entry per course. In `runs`, role is Lecture, Tutorial, Recitation or Lab
+# (join two with " and "). Newest run first.
+- area: Machine learning and AI
+  courses:
+    - code: CS3244
+      name: Machine Learning
+      runs:
+        - { term: AY26/27 S1, role: Lecture }
+        - { term: AY25/26 S1, role: Lecture }
+        - { term: AY24/25 S1, role: Lecture }
+    - code: TCX2006
+      name: Introduction to AI and Machine Learning
+      note: For part-time adult learners.
+      runs:
+        - { term: AY25/26 Special Term, role: Lecture }
+    - code: CS2109S
+      name: Introduction to AI and Machine Learning
+      runs:
+        - { term: AY24/25 S1, role: Tutorial }
+        - { term: AY23/24 S2, role: Tutorial }
+        - { term: AY23/24 S1, role: Tutorial }
+    - code: CS3243
+      name: Introduction to Artificial Intelligence
+      runs:
+        - { term: AY22/23 S1, role: Tutorial }
+        - { term: AY21/22 S2, role: Tutorial }
+- area: Software engineering and applications
+  courses:
+    - code: TCX2004
+      name: Introduction to Application Development
+      note: For part-time adult learners. Designed from scratch.
+      runs:
+        - { term: AY26/27 S1, role: Lecture }
+        - { term: AY25/26 S1, role: Lecture and Tutorial }
+    - code: TCX3221
+      name: Software Engineering
+      note: For part-time adult learners.
+      runs:
+        - { term: AY26/27 S1, role: Lecture and Tutorial }
+        - { term: AY25/26 S2, role: Lecture and Tutorial }
+    - code: TIC2002
+      name: Introduction to Software Engineering
+      note: For part-time adult learners.
+      runs:
+        - { term: AY26/27 S1, role: Lecture and Tutorial }
+        - { term: AY25/26 S2, role: Lecture and Tutorial }
+    - code: CS2103/T
+      name: Software Engineering
+      runs:
+        - { term: AY24/25 S2, role: Tutorial }
+    - code: CS3217
+      name: Software Engineering on Modern Application Platforms
+      runs:
+        - { term: AY21/22 S2, role: Tutorial }
+    - code: CS3203
+      name: Software Engineering Project
+      runs:
+        - { term: AY21/22 S1, role: Lecture and Recitation }
+        - { term: AY20/21 S2, role: Recitation }
+        - { term: AY19/20 S2, role: Recitation }
+        - { term: AY18/19 S2, role: Tutorial and Recitation }
+        - { term: AY18/19 S1, role: Tutorial and Recitation }
+- area: Programming and algorithms
+  courses:
+    - code: CS3230
+      name: Design and Analysis of Algorithms
+      runs:
+        - { term: AY24/25 S2, role: Tutorial }
+    - code: CS1010
+      name: Programming Methodology
+      note: Also ran its Introduction to Unix/Linux workshop.
+      runs:
+        - { term: AY24/25 S1, role: Tutorial }
+    - code: CS2030/S
+      name: Programming Methodology II
+      note: Built a custom Fedora Linux for online exams during COVID-19.
+      runs:
+        - { term: AY20/21 S1, role: Lab }

@@ -1,0 +1,34 @@
+# Newest first. `links` are extra to the title link. The home page shows the first three.
+- venue: "Findings of EMNLP 2026"
+  title: "CASCADE Against Jailbreaks: Combination Across Stages with Controlled Attack-Defense Evaluation"
+  authors: "Jiale Luo, Eric Han"
+  url: "https://aclanthology.org/2026.findings-emnlp.988/"
+  about: "Tests 15 defenses for language models against 19 jailbreak attacks under the same rules. No single defense wins everywhere, but well-chosen combinations are much safer at little cost to usefulness."
+  links:
+    - { name: Paper, url: "https://aclanthology.org/2026.findings-emnlp.988.pdf" }
+    - { name: arXiv, url: "https://arxiv.org/abs/2609.21793" }
+- venue: "ICML 2022"
+  title: "Adversarial Attacks on Gaussian Process Bandits"
+  authors: "Eric Han, Jonathan Scarlett"
+  url: "https://proceedings.mlr.press/v162/han22f.html"
+  about: "Takes the attacker’s side. Shows when corrupting the observations is enough to steer an optimizer, and gives attacks for when the attacker knows the function and when they don’t."
+  links:
+    - { name: arXiv, url: "https://arxiv.org/abs/2110.08449" }
+    - { name: Slides, url: "/publications/Adversarial Attacks on Gaussian Process Bandits/slides_Jun23.pdf" }
+    - { name: Poster, url: "/publications/Adversarial Attacks on Gaussian Process Bandits/poster_2Jul.pdf" }
+- venue: "AAAI 2021"
+  title: "High-Dimensional Bayesian Optimization via Tree-Structured Additive Models"
+  authors: "Eric Han, Ishank Arora, Jonathan Scarlett"
+  url: "https://ojs.aaai.org/index.php/AAAI/article/view/16933"
+  about: "With many variables, modelling every interaction is hopeless. Allowing only the interactions that form a tree gives up some detail and makes the search fast enough to use."
+  figure: trees.html
+  links:
+    - { name: arXiv, url: "https://arxiv.org/abs/2012.13088" }
+    - { name: Code, url: "https://github.com/eric-vader/HD-BO-Additive-Models" }
+    - { name: Slides, url: "/publications/High-Dimensional Bayesian Optimization via Tree-Structured Additive Models/slides.pdf" }
+    - { name: Poster, url: "/publications/High-Dimensional Bayesian Optimization via Tree-Structured Additive Models/poster.pdf" }
+- venue: "PhD thesis, 2024"
+  title: "Bayesian Optimization Techniques for High-Dimensional and Adversarial Settings"
+  authors: "Eric Han, advised by Jonathan Scarlett"
+  url: "/publications/HanLWE_30Jan2024.pdf"
+  about: "Brings the two papers above together, and adds a third part that uses Bayesian optimization to find small changes that fool image classifiers. That part is also a manuscript, “Structured Dimensionality Reduction Methods for Black-Box Adversarial Attacks with Bayesian Optimization”."

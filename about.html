@@ -1,0 +1,25 @@
+---
+title: About
+description: Eric Han's experience, education, awards and service. Lecturer at the NUS School of Computing, PhD in Computer Science.
+---
+<section class="page-head with-photo">
+  <div>
+    <h1>About Eric</h1>
+    <p>I’m a Lecturer in the Department of Computer Science at NUS. I started as a graduate tutor in 2018, finished a PhD in machine learning in January 2024, and joined the faculty that July.</p>
+    <p>I also run CS-Revision, a summer programme that rebuilds programming fundamentals for computing students after their first year.</p>
+  </div>
+  <img src="{{ '/assets/eric-han.jpg' | relative_url }}" width="450" height="450" alt="Eric Han, smiling, arms folded, in a dark suit">
+</section>
+{%- for group in site.data.history %}
+<section class="band history{% cycle '', ' sky' %}">
+  <h2>{{ group.title }}</h2>
+  <ol>
+    {%- for i in group.items %}
+    <li>
+      <span class="when">{{ i.when }}</span>
+      <div><strong>{{ i.what }}</strong><br>{{ i.where }}{% if i.detail %}<br><span class="detail">{{ i.detail }}</span>{% endif %}{% if i.link %}<br><a href="{{ i.link | relative_url }}">{{ i.link_text }}</a>{% endif %}</div>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+{%- endfor %}

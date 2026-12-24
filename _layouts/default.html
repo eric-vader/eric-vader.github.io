@@ -1,85 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ site.lang }}">
 <head>
-
-{% seo title=false %}
-
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-139914752-1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'UA-139914752-1');
-    </script>
-
-    {% if page.url == "/" %}
-        <title>{{ site.title }}</title>
-    {% else %}
-        <title>{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
-    {% endif %}
-    
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="author" content="{{ site.author }}">
-
-    {% if page.url == "/404.html" %}
-        <meta http-equiv="refresh" content="5; url=/">
-    {% endif %}
-    {% if page.url %}
-        {% assign url = site.url | append: site.baseurl | append: page.url %}
-    {% else %}
-        {% assign url = site.url | append: site.baseurl | append: page.url %}
-    {% endif %}
-
-    <link href='https://fonts.googleapis.com/css?family=Inconsolata:400,700' rel='stylesheet' type='text/css'>
-    <link rel="alternate" type="application/rss+xml" title="{{ site.title }} RSS" href="/feed.xml" />
-    <link rel="stylesheet" href="{{ site.baseurl }}/css/main.css">
-
-    {% if site.favicon == true %}
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-        <link rel="manifest" href="/site.webmanifest">
-        <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#4e4e4e">
-        <meta name="msapplication-TileColor" content="#ffffff">
-        <meta name="theme-color" content="#ffffff">
-    {% endif %}
-    <script>
-    function resizeIframe(obj) {
-        obj.style.height = obj.contentWindow.document.documentElement.scrollHeight + 'px';
-    }
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <meta name="theme-color" content="#ef7c00">
+  <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
+  <link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/familjen-grotesk-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 </head>
 <body>
-    <div class="wrapper">
-        <div class="navbar">
-            <div class="container">
-                {% if site.ins_logo %}
-                    <img id="ins-logo" src="{{ site.ins_logo }}" />
-                {% endif %}
-                <a id="author-name" class="alignable pull-left" href="/">{{ site.title }}</a>
-                <ul id="navlist" class="alignable pull-right navbar-ul">
-                    {% for x in site.nav %}
-                        {% if x.name == "Resume" %}
-                            <li class="alignable pull-left nav-list"><a target="_blank" href="/{{ x.link }}">{{ x.name }}</a>
-                        {% else %}
-                            <li class="alignable pull-left nav-list"><a href="/{{ x.link }}">{{ x.name }}</a>
-                        {% endif %}
-                        {% if forloop.last == false %}
-                            /
-                        {% endif %}
-                            </li>
-                    {% endfor %}
-                </ul>
-            </div>
-        </div>
-
-        <div class="container content">
-            {{ content }}
-        </div>
-        
-    </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="name" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Eric Han</a>
+    <nav aria-label="Main">
+      {%- for item in site.nav %}
+      {%- assign here = page.url | remove: '.html' %}
+      <a href="{{ item.link | relative_url }}"{% if here == item.link %} aria-current="page"{% endif %}>{{ item.name }}</a>
+      {%- endfor %}
+    </nav>
+  </header>
+  <main id="main">
+{{ content }}
+  </main>
+  <footer class="foot">
+    <p class="foot-name">Eric Han</p>
+    <p>Lecturer, School of Computing<br>National University of Singapore</p>
+    <p><a href="{{ '/contact' | relative_url }}">Contact</a> <a href="https://www.linkedin.com/in/eric-han-lw/">LinkedIn</a> <a href="https://github.com/eric-vader">GitHub</a></p>
+  </footer>
+  {% for script in page.scripts %}<script src="{{ script | relative_url }}" defer></script>
+  {% endfor %}
 </body>
-<footer>
-</footer>
+</html>
