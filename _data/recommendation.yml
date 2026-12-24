@@ -1,14 +1,18 @@
-# The recommendation request page (/recommendation).
+# The recommendation request page (/recommendation) and your inbox (/inbox).
 #
-# Where requests go. This site is public and stores nothing, so pick one:
-#   email:    the form writes an email to this address and the student sends it
-#             from their own mail app. The address is visible on the page.
-#   form_url: a Google Form (or similar). The page then shows a button to it in
-#             place of the form below, and answers land in your private sheet.
-# With both empty, the student copies the finished request and sends it to
-# you themselves.
+# Students log in with Telegram and their requests are stored in Firebase,
+# where only you can read them. To turn that on, follow firebase/README.md and
+# fill in the settings below. None of them is a secret.
+#
+# While api_key is empty, the page shows a form that writes the request as an
+# email for the student to send. Set `email` to have it addressed for them; the
+# address is then visible on the page.
+firebase:
+  api_key: ""
+  project_id: ""
+telegram_client_id: ""   # a number, from BotFather
+provider_id: oidc.telegram
 email: ""
-form_url: ""
 
 heading: Ask for a recommendation
 body: |
@@ -20,8 +24,15 @@ body: |
 notice_days: 14
 notice: That’s less than two weeks away. You can still ask, but check that I’ve said yes before you count on it.
 
+# While the login is off.
 privacy: This page doesn’t save or send anything itself. What you type goes only into the message you send me.
 attach: Attach your CV, your transcript and a draft of your personal statement if you have one.
+
+# Once the login is on.
+login_note: Telegram shares your name, username, photo and Telegram ID. It doesn’t share your phone number, and you won’t need a new password.
+login_privacy: Only I can read your request. I clear out old ones after the deadline, and you can withdraw yours at any time.
+login_attach: Send me your CV, transcript and draft personal statement separately. If you don’t have them yet, send them when you do.
+keep_days: 90   # opening the inbox deletes requests this long past their deadline
 
 # type: text, email, url, date, textarea, select, or course (a list built from
 # courses.yml). Add `optional: true` where an answer isn't required.

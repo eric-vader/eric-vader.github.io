@@ -1,0 +1,43 @@
+rules_version = '2';
+
+// Who may do what with recommendation requests. This file is what keeps them
+// private, so run `npm test` in this folder after any change.
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // Eric: anyone listed in the "admins" collection, which can only be edited
+    // in the Firebase console.
+    function isAdmin() {
+      return request.auth != null && exists(/databases/$(db)/documents/admins/$(request.auth.uid));
+    }
+    function isStudent() {
+      return request.auth != null && request.auth.token.firebase.sign_in_provider == 'oidc.telegram';
+    }
+    function text(value, max) {
+      return value is string && value.size() <= max;
+    }
+
+    match /requests/{id} {
+      allow read, delete: if isAdmin() || (isStudent() && resource.data.uid == request.auth.uid);
+
+      // The ID ends in 0 to 4, which limits each student to five requests.
+      allow create: if isStudent()
+        && id.matches(request.auth.uid + '_[0-4]')
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'deadline', 'message', 'telegram', 'status', 'reply', 'created'])
+        && request.resource.data.uid == request.auth.uid
+        && text(request.resource.data.name, 200) && request.resource.data.name.size() > 0
+        && request.resource.data.deadline is string && request.resource.data.deadline.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && text(request.resource.data.message, 6000)
+        && request.resource.data.telegram is string && request.resource.data.telegram.matches('[A-Za-z0-9_]{0,64}')
+        && request.resource.data.status == 'new'
+        && request.resource.data.reply == ''
+        && request.resource.data.created == request.time;
+
+      // Only Eric answers, and only the answer can change.
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'reply'])
+        && request.resource.data.status in ['new', 'accepted', 'declined', 'done']
+        && text(request.resource.data.reply, 1000);
+    }
+  }
+}

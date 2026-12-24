@@ -3,16 +3,29 @@ title: Ask for a recommendation
 description: How former students of Eric Han can ask for a recommendation letter.
 scripts: [/assets/js/recommendation.js]
 ---
-{% assign r = site.data.recommendation %}
+{% assign r = site.data.recommendation %}{% if r.firebase.api_key != "" %}{% assign live = true %}{% endif %}
 <section class="page-head">
   <h1>{{ r.heading }}</h1>
   {{ r.body | markdownify }}
 </section>
-<section class="band">
-  {%- if r.form_url != "" %}
-  <p>{{ r.attach }}</p>
-  <p><a class="btn" href="{{ r.form_url }}">Open the request form</a></p>
-  {%- else %}
+{%- if live %}
+{% include firebase-config.html %}
+<section class="band" id="login">
+  <h2>Log in to send or check a request</h2>
+  <p>{{ r.login_note }}</p>
+  <p><button id="telegram" type="button" disabled>Log in with Telegram</button></p>
+  <p id="login-status" role="status">Loading…</p>
+</section>
+<section class="band sky" id="mine" hidden>
+  <h2 tabindex="-1">Your requests</h2>
+  <p>Logged in as <strong id="who"></strong>. <button class="text" id="logout" type="button">Log out</button></p>
+  <p id="mine-status" role="status"></p>
+  <ul class="requests" id="requests"></ul>
+</section>
+{%- endif %}
+<section class="band" id="new"{% if live %} hidden{% endif %}>
+  {%- if live %}
+  <h2>New request</h2>{% endif %}
   <form id="request" class="request" data-email="{{ r.email }}" data-notice="{{ r.notice_days }}" novalidate>
     {%- for f in r.fields %}
     <div class="field{% if f.type == 'textarea' %} wide{% endif %}">
@@ -38,10 +51,12 @@ scripts: [/assets/js/recommendation.js]
     {%- endfor %}
     <p class="wide" id="notice" role="status" hidden>{{ r.notice }}</p>
     <div class="wide">
-      <p class="hint">{{ r.privacy }}</p>
-      <button type="submit">{% if r.email != "" %}Write the email{% else %}Write the request{% endif %}</button>
+      <p class="hint">{% if live %}{{ r.login_privacy }}{% else %}{{ r.privacy }}{% endif %}</p>
+      <button type="submit">{% if live %}Send the request{% elsif r.email != "" %}Write the email{% else %}Write the request{% endif %}</button>
     </div>
+    <p class="wide error" id="send-error" role="alert"></p>
   </form>
+  {%- unless live %}
   <div id="ready" class="ready" tabindex="-1" hidden>
     <h2>Your request is ready, but not sent yet</h2>
     <p>{% if r.email != "" %}Your mail app should have opened with it filled in. If it didn’t, copy the text below and email it to <strong>{{ r.email }}</strong>.{% else %}Copy the text below and email it to me at the NUS address you know from class.{% endif %} {{ r.attach }}</p>
@@ -49,6 +64,6 @@ scripts: [/assets/js/recommendation.js]
     <button id="copy" type="button">Copy the request</button> <button id="edit" class="line" type="button">Change something</button>
     <p id="copied" role="status"></p>
   </div>
+  {%- endunless %}
   <noscript><p>This form needs JavaScript. You can also just email me with the answers to the questions above.</p></noscript>
-  {%- endif %}
 </section>

@@ -16,7 +16,7 @@ and the site stays as it was.
 | Courses | `_data/courses.yml` |
 | Papers | `_data/papers.yml` |
 | Experience, education, awards, service | `_data/history.yml` |
-| Recommendation requests: where they go, questions, wording | `_data/recommendation.yml` |
+| Recommendation requests: questions, wording and login settings | `_data/recommendation.yml` |
 | Student comments | `_data/feedback.yml` |
 | Student ratings | `_data/ratings.yml` |
 | Research notes | `_data/notes.yml` |
@@ -61,6 +61,7 @@ bundle exec jekyll serve    # http://localhost:4000
 | Colours, type and spacing | `assets/css/site.css` |
 | The black box on the home page | `assets/js/box.js` |
 | The recommendation form | `assets/js/recommendation.js` |
+| Telegram login, stored requests and your inbox | `firebase/README.md` has the setup; code is in `assets/js/requests*.js` and `inbox.js` |
 | The gradient descent demo | `assets/js/descent.js` |
 | The attack demo | `assets/js/attack.js` |
 | Gaussian process maths shared by the demos | `assets/js/gp.js` |

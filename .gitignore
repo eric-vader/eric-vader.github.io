@@ -85,3 +85,8 @@ tags
 
 ### macOS ###
 .DS_Store
+
+# Firebase tools
+firebase/node_modules/
+.firebase/
+*-debug.log

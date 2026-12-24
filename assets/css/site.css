@@ -185,8 +185,17 @@ address { font-style: normal; font-size: 1.16rem; }
 .error { color: light-dark(#b3261e, #ff9a90); font-weight: 600; font-size: 1rem; margin: 4px 0 0; }
 .error:empty { display: none; }
 #notice { background: var(--mark); padding: 14px 18px; margin: 0; max-width: none; }
-.request button, .ready button { border-color: var(--ink); }
-.ready { max-width: 760px; } .ready:focus { outline: none; }
+.ready button, #login button { border-color: var(--ink); }
+.requests:empty { display: none; }
+.requests li { padding: 22px 0; border-top: 3px solid var(--ink); }
+.requests h2 { font-size: 1.6rem; }
+.message { white-space: pre-wrap; overflow-wrap: anywhere; }
+.requests details { border: 0; margin: 0; }
+.answer { display: grid; gap: 16px; max-width: 640px; }
+button.text { background: none; border: 0; padding: 0 4px; color: inherit !important; text-decoration: underline; }
+.requests button.line { background: transparent; color: var(--ink) !important; border-color: var(--ink); }
+.request button, .answer button { border-color: var(--ink); }
+.ready { max-width: 760px; } .ready:focus, #mine h2:focus { outline: none; }
 .ready pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: inherit; }
 .ready .line { background: transparent; color: var(--ink) !important; }
 

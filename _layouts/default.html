@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% seo %}
+  {% seo %}{% if page.robots %}
+  <meta name="robots" content="{{ page.robots }}">{% endif %}
   <meta name="theme-color" content="#ef7c00">
   <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32">
@@ -32,6 +33,6 @@
     <p>{% for l in me.footer_links %}<a href="{{ l.url | relative_url }}">{{ l.text }}</a> {% endfor %}</p>
   </footer>
   {% for script in page.scripts %}<script src="{{ script | relative_url }}" defer></script>
-  {% endfor %}
+  {% endfor %}{% if page.module %}<script type="module" src="{{ page.module | relative_url }}"></script>{% endif %}
 </body>
 </html>

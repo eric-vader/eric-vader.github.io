@@ -28,4 +28,4 @@ nav:
 plugins:
   - jekyll-seo-tag
 
-exclude: [README.md, LICENSE, Gemfile, Gemfile.lock, bin, jekyll.yml, vendor]
+exclude: [README.md, LICENSE, Gemfile, Gemfile.lock, bin, jekyll.yml, vendor, firebase]
