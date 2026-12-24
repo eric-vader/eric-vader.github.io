@@ -3,9 +3,10 @@ title: Research
 description: Eric Han's research on Bayesian optimization in high dimensions, adversarial attacks on Gaussian process bandits, and defending language models against jailbreaks.
 scripts: [/assets/js/gp.js, /assets/js/attack.js]
 ---
+{% assign me = site.data.profile %}{% capture strong_name %}<strong>{{ me.name }}</strong>{% endcapture %}{% assign t = site.data.text.research %}
 <section class="page-head">
-  <h1>Finding the best point of something you can’t see</h1>
-  <p>I work on Bayesian optimization: searching a black-box function when each look is expensive. Two questions run through my papers. Does it still work with many variables, and does it still work when someone is trying to break it?</p>
+  <h1>{{ t.heading }}</h1>
+  {{ t.body | markdownify }}
 </section>
 
 <section class="band demo-band">
@@ -29,7 +30,7 @@ scripts: [/assets/js/gp.js, /assets/js/attack.js]
     <p class="venue">{{ p.venue }}</p>
     <div>
       <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
-      <p>{{ p.authors | replace: "Eric Han", "<strong>Eric Han</strong>" }}</p>
+      <p>{{ p.authors | replace: me.name, strong_name }}</p>
       <p>{{ p.about }}</p>
       {%- if p.figure %}{% include {{ p.figure }} %}{% endif %}
       {%- if p.links %}
@@ -41,8 +42,8 @@ scripts: [/assets/js/gp.js, /assets/js/attack.js]
 </section>
 
 <section class="band sky">
-  <h2>Research notes</h2>
-  <p class="lede">Notebooks I wrote while learning this field, with code and interactive plots.</p>
+  <h2>{{ t.notes.heading }}</h2>
+  <p class="lede">{{ t.notes.body }}</p>
   <ul class="notes">
     {%- for n in site.data.notes %}
     <li><a href="{{ '/research/' | append: n.file | relative_url | uri_escape }}">{{ n.title }}</a><span>{{ n.about }}</span></li>

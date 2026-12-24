@@ -173,8 +173,25 @@ dl { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 12px 16px; 
 dt { color: var(--quiet); } dd { margin: 0; }
 address { font-style: normal; font-size: 1.16rem; }
 
+.request { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px clamp(24px, 4vw, 56px); max-width: 920px; }
+.wide { grid-column: 1 / -1; }
+[hidden] { display: none !important; }
+.field { display: flex; flex-direction: column; }
+.field label { font-weight: 600; } .field label span { font-weight: 400; }
+.field input, .field select, .field textarea { font: inherit; color: inherit; width: 100%; min-height: 48px; padding: 10px 12px; margin-top: auto; border: 2px solid var(--quiet); border-radius: 3px; background: var(--bg); }
+.field textarea { resize: vertical; }
+.field [aria-invalid=true] { border-color: light-dark(#b3261e, #ff9a90); }
+.hint { color: var(--quiet); font-size: 1rem; margin: 0 0 6px; }
+.error { color: light-dark(#b3261e, #ff9a90); font-weight: 600; font-size: 1rem; margin: 4px 0 0; }
+.error:empty { display: none; }
+#notice { background: var(--mark); padding: 14px 18px; margin: 0; max-width: none; }
+.request button, .ready button { border-color: var(--ink); }
+.ready { max-width: 760px; } .ready:focus { outline: none; }
+.ready pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: inherit; }
+.ready .line { background: transparent; color: var(--ink) !important; }
+
 .foot { background: var(--nus-blue); color: #f6f0ec; display: grid; grid-template-columns: 1fr 1fr auto; gap: 16px 32px; padding: 44px var(--pad); }
-.foot p { margin: 0; } .foot a { color: inherit; margin-right: 20px; } .foot a:last-child { margin: 0; }
+.foot p { margin: 0; max-width: none; } .foot p:last-child { display: flex; flex-wrap: wrap; gap: 0 20px; } .foot a { color: inherit; }
 .foot :focus-visible { outline-color: #fff; }
 .foot-name { font-weight: 700; font-size: 1.35rem; }
 
@@ -193,7 +210,7 @@ address { font-style: normal; font-size: 1.16rem; }
   .with-photo { grid-template-columns: minmax(0, 1fr); }
   .with-photo div { padding-bottom: 0; }
   .with-photo img { max-width: 260px; }
-  .notes, .history li { grid-template-columns: minmax(0, 1fr); }
+  .notes, .history li, .request { grid-template-columns: minmax(0, 1fr); }
   .courses > li { grid-template-columns: minmax(0, 1fr); } .courses .runs { grid-column: 1; }
   .role { display: block; } .score i { display: none; }
 }

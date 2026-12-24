@@ -2,13 +2,13 @@
 title: About
 description: Eric Han's experience, education, awards and service. Lecturer at the NUS School of Computing, PhD in Computer Science.
 ---
+{% assign me = site.data.profile %}{% assign t = site.data.text.about %}
 <section class="page-head with-photo">
   <div>
-    <h1>About Eric</h1>
-    <p>I’m a Lecturer in the Department of Computer Science at NUS. I started as a graduate tutor in 2018, finished a PhD in machine learning in January 2024, and joined the faculty that July.</p>
-    <p>I also run CS-Revision, a summer programme that rebuilds programming fundamentals for computing students after their first year.</p>
+    <h1>{{ t.heading }}</h1>
+    {{ t.body | markdownify }}
   </div>
-  <img src="{{ '/assets/eric-han.jpg' | relative_url }}" width="450" height="450" alt="Eric Han, smiling, arms folded, in a dark suit">
+  <img src="{{ me.photo | relative_url }}" width="450" height="450" alt="{{ me.photo_alt }}">
 </section>
 {%- for group in site.data.history %}
 <section class="band history{% cycle '', ' sky' %}">

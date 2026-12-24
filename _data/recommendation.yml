@@ -1,0 +1,44 @@
+# The recommendation request page (/recommendation).
+#
+# Where requests go. This site is public and stores nothing, so pick one:
+#   email:    the form writes an email to this address and the student sends it
+#             from their own mail app. The address is visible on the page.
+#   form_url: a Google Form (or similar). The page then shows a button to it in
+#             place of the form below, and answers land in your private sheet.
+# With both empty, the student copies the finished request and sends it to
+# you themselves.
+email: ""
+form_url: ""
+
+heading: Ask for a recommendation
+body: |
+  If I taught you, I’m glad to hear where you’re going next. Tell me what it’s for and remind me of the work you did, so I can write about you and not about the course.
+
+  Asking doesn’t guarantee a yes. If I don’t know your work well enough to help you, I’ll say so early.
+
+# Warn, but don't block, when the deadline is closer than this many days.
+notice_days: 14
+notice: That’s less than two weeks away. You can still ask, but check that I’ve said yes before you count on it.
+
+privacy: This page doesn’t save or send anything itself. What you type goes only into the message you send me.
+attach: Attach your CV, your transcript and a draft of your personal statement if you have one.
+
+# type: text, email, url, date, textarea, select, or course (a list built from
+# courses.yml). Add `optional: true` where an answer isn't required.
+fields:
+  - { id: name, label: Your name, type: text, autocomplete: name, hint: As it appeared in class }
+  - { id: reply, label: Your email, type: email, autocomplete: email }
+  - { id: course, label: Course you took with me, type: course }
+  - { id: term, label: When you took it, type: text, hint: "For example, AY24/25 S1" }
+  - id: purpose
+    label: What it’s for
+    type: select
+    options: [Graduate school, Job or internship, Scholarship or award, Student exchange, Something else]
+  - { id: where, label: Programme or role, type: text, hint: "For example, MSc in Computer Science at NUS" }
+  - { id: deadline, label: Deadline, type: date }
+  - id: how
+    label: How it’s submitted
+    type: select
+    options: [They will email Eric a link, Eric uploads it to a website, Eric gives me a letter, Not sure yet]
+  - { id: work, label: Work you’re proud of from the course, type: textarea, hint: "A project, a problem you cracked, how you helped your team" }
+  - { id: note, label: Anything else, type: textarea, optional: true }

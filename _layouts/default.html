@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{% assign me = site.data.profile %}<!DOCTYPE html>
 <html lang="{{ site.lang }}">
 <head>
   <meta charset="utf-8">
@@ -15,7 +15,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
-    <a class="name" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Eric Han</a>
+    <a class="name" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{{ me.name }}</a>
     <nav aria-label="Main">
       {%- for item in site.nav %}
       {%- assign here = page.url | remove: '.html' %}
@@ -27,9 +27,9 @@
 {{ content }}
   </main>
   <footer class="foot">
-    <p class="foot-name">Eric Han</p>
-    <p>Lecturer, School of Computing<br>National University of Singapore</p>
-    <p><a href="{{ '/contact' | relative_url }}">Contact</a> <a href="https://www.linkedin.com/in/eric-han-lw/">LinkedIn</a> <a href="https://github.com/eric-vader">GitHub</a></p>
+    <p class="foot-name">{{ me.name }}</p>
+    <p>{{ me.role }}, {{ me.school }}<br>{{ me.university }}</p>
+    <p>{% for l in me.footer_links %}<a href="{{ l.url | relative_url }}">{{ l.text }}</a> {% endfor %}</p>
   </footer>
   {% for script in page.scripts %}<script src="{{ script | relative_url }}" defer></script>
   {% endfor %}

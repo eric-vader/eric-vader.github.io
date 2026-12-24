@@ -1,0 +1,54 @@
+---
+title: Ask for a recommendation
+description: How former students of Eric Han can ask for a recommendation letter.
+scripts: [/assets/js/recommendation.js]
+---
+{% assign r = site.data.recommendation %}
+<section class="page-head">
+  <h1>{{ r.heading }}</h1>
+  {{ r.body | markdownify }}
+</section>
+<section class="band">
+  {%- if r.form_url != "" %}
+  <p>{{ r.attach }}</p>
+  <p><a class="btn" href="{{ r.form_url }}">Open the request form</a></p>
+  {%- else %}
+  <form id="request" class="request" data-email="{{ r.email }}" data-notice="{{ r.notice_days }}" novalidate>
+    {%- for f in r.fields %}
+    <div class="field{% if f.type == 'textarea' %} wide{% endif %}">
+      <label for="f-{{ f.id }}">{{ f.label }}{% if f.optional %} <span>(optional)</span>{% endif %}</label>
+      {%- if f.hint %}<p class="hint" id="h-{{ f.id }}">{{ f.hint }}</p>{% endif %}
+      {%- capture attrs %}id="f-{{ f.id }}" name="{{ f.id }}" data-label="{{ f.label }}"{% unless f.optional %} required{% endunless %} aria-describedby="{% if f.hint %}h-{{ f.id }} {% endif %}e-{{ f.id }}"{% endcapture %}
+      {%- if f.type == "textarea" %}
+      <textarea {{ attrs }} rows="4" maxlength="500"></textarea>
+      {%- elsif f.type == "select" or f.type == "course" %}
+      <select {{ attrs }}>
+        <option value="">Choose one</option>
+        {%- if f.type == "course" %}{% for area in site.data.courses %}
+        <optgroup label="{{ area.area }}">{% for c in area.courses %}
+          <option>{{ c.code }} {{ c.name }}</option>{% endfor %}
+        </optgroup>{% endfor %}{% else %}{% for o in f.options %}
+        <option>{{ o }}</option>{% endfor %}{% endif %}
+      </select>
+      {%- else %}
+      <input type="{{ f.type }}" {{ attrs }}{% if f.autocomplete %} autocomplete="{{ f.autocomplete }}"{% endif %} maxlength="200">
+      {%- endif %}
+      <p class="error" id="e-{{ f.id }}"></p>
+    </div>
+    {%- endfor %}
+    <p class="wide" id="notice" role="status" hidden>{{ r.notice }}</p>
+    <div class="wide">
+      <p class="hint">{{ r.privacy }}</p>
+      <button type="submit">{% if r.email != "" %}Write the email{% else %}Write the request{% endif %}</button>
+    </div>
+  </form>
+  <div id="ready" class="ready" tabindex="-1" hidden>
+    <h2>Your request is ready, but not sent yet</h2>
+    <p>{% if r.email != "" %}Your mail app should have opened with it filled in. If it didn’t, copy the text below and email it to <strong>{{ r.email }}</strong>.{% else %}Copy the text below and email it to me at the NUS address you know from class.{% endif %} {{ r.attach }}</p>
+    <pre id="message" tabindex="0"></pre>
+    <button id="copy" type="button">Copy the request</button> <button id="edit" class="line" type="button">Change something</button>
+    <p id="copied" role="status"></p>
+  </div>
+  <noscript><p>This form needs JavaScript. You can also just email me with the answers to the questions above.</p></noscript>
+  {%- endif %}
+</section>

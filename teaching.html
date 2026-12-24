@@ -3,9 +3,10 @@ title: Teaching
 description: How Eric Han teaches machine learning, software engineering and programming at NUS, with every course since 2018.
 scripts: [/assets/js/descent.js]
 ---
+{% assign me = site.data.profile %}{% assign t = site.data.text.teaching %}
 <section class="page-head">
-  <h1>Build it before you import it</h1>
-  <p>Working code used to show that someone understood the problem. Now a library, a copied pattern or an AI assistant can produce it without them. So in my courses you derive the algorithm, write it yourself, and only then call the library.</p>
+  <h1>{{ t.heading }}</h1>
+  {{ t.body | markdownify }}
 </section>
 
 <section class="band demo-band">
@@ -28,16 +29,14 @@ scripts: [/assets/js/descent.js]
 
 <section class="band split three">
   <div>
-    <h2>Curiosity does the work</h2>
-    <p>People learn best when they want to know. I can’t make anyone curious, but I can build a class where it’s easy to be.</p>
+    <h2>{{ t.approach.heading }}</h2>
+    {{ t.approach.body | markdownify }}
   </div>
   <div>
-    <h3>Make it safe to be wrong</h3>
-    <p>Class is relaxed and questions are welcome at any time, in the room or by text.</p>
-    <h3>Keep it going after class</h3>
-    <p>Students argue the problem out with a neighbour, then get more practice if they want it.</p>
-    <h3>Give everyone a way in</h3>
-    <p>Scaffolding comes first and fades as the work gets harder. Courses for working adults are planned around jobs and families.</p>
+    {%- for p in t.approach.points %}
+    <h3>{{ p.heading }}</h3>
+    {{ p.body | markdownify }}
+    {%- endfor %}
   </div>
 </section>
 
@@ -69,7 +68,7 @@ scripts: [/assets/js/descent.js]
     {%- endfor %}
   </div>
   <details>
-    <summary>Student ratings, AY2018/19 to AY2024/25</summary>
+    <summary>{{ t.ratings.heading }}</summary>
     <table>
       <caption>Teacher score out of 5, and how many respondents nominated me for a teaching award.</caption>
       <thead><tr><th>Semester</th><th>Course</th><th>Score</th><th>Nominations</th></tr></thead>
@@ -79,6 +78,6 @@ scripts: [/assets/js/descent.js]
         {%- endfor %}
       </tbody>
     </table>
-    <p>CS3244 as a course was rated 3.8 out of 5 in AY24/25 S1, against 3.7, 3.7 and 3.6 in earlier runs.</p>
+    {{ t.ratings.note | markdownify }}
   </details>
 </section>

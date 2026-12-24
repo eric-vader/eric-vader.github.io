@@ -1,0 +1,33 @@
+# Who you are and how to reach you. Used in the header, home page, contact page
+# and footer. If your name or job changes, also update the title and
+# description in _config.yml, which search engines show.
+name: Eric Han
+role: Lecturer
+department: Department of Computer Science
+school: School of Computing
+university: National University of Singapore
+photo: /assets/eric-han.jpg
+photo_alt: Eric Han, smiling, arms folded, in a dark suit
+
+# The home page lists every course in courses.yml that has a run in this term.
+current_term: AY26/27 S1
+
+# Contact page, in this order. Add or remove lines freely.
+# For an email line: { label: Email, text: you@example.com, url: "mailto:you@example.com" }
+contact:
+  - { label: Phone, text: +65 6601 7892, url: "tel:+6566017892" }
+  - { label: LinkedIn, text: eric-han-lw, url: "https://www.linkedin.com/in/eric-han-lw/" }
+  - { label: GitHub, text: eric-vader, url: "https://github.com/eric-vader" }
+  - { label: NUS page, text: comp.nus.edu.sg/~ehan, url: "https://www.comp.nus.edu.sg/~ehan/" }
+
+office:
+  - AS6-04-27
+  - NUS School of Computing
+  - 11 Computing Drive
+  - Singapore 117416
+
+footer_links:
+  - { text: Contact, url: /contact }
+  - { text: Recommendations, url: /recommendation }
+  - { text: LinkedIn, url: "https://www.linkedin.com/in/eric-han-lw/" }
+  - { text: GitHub, url: "https://github.com/eric-vader" }
