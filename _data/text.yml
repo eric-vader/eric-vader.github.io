@@ -22,7 +22,7 @@ teaching:
   ratings:
     heading: Student ratings
     mine: Student rating
-    scale: out of 5
+    scale: / 5
     department: Department average
     nominations: Award nominations
     answers: Responses
