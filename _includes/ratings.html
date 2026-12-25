@@ -20,10 +20,9 @@ Entries with `dept` also draw the department average. The plot runs from 3.5 to 
   {%- assign x = average | times: 1.0 | divided_by: answered %}{% assign theirs = theirs | push: x %}
   {%- assign x = nominated | times: 100.0 | divided_by: answered | round %}{% assign shares = shares | push: x %}{% assign answers = answers | push: answered %}
 {%- endfor %}
-<p>{{ t.body }}</p>
 <div class="ratings" style="--terms: {{ terms.size }}">
   <div class="plot" aria-hidden="true">
-    <p><span class="key">{{ t.mine }}</span>{% if dept %} <span class="key dept">{{ t.department }}</span>{% endif %}</p>
+    <p><span class="key">{{ t.mine }}</span>{% if dept %} <span class="key dept">{{ t.department }}</span>{% endif %} <span class="key dots"><i></i><i></i><i></i>{{ t.feedback }}</span></p>
     <svg viewBox="0 0 {{ terms.size }} 1.5" preserveAspectRatio="none">
       {%- if dept %}<polyline class="dept" points="{% for s in theirs %}{{ forloop.index | minus: 0.5 }},{{ 5 | minus: s }} {% endfor %}"/>{% endif %}
       <polyline points="{% for s in mine %}{{ forloop.index | minus: 0.5 }},{{ 5 | minus: s }} {% endfor %}"/>

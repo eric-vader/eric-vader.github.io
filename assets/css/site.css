@@ -100,13 +100,14 @@ dd { margin: 0; }
 .pill:only-child:not(.lecture) { grid-column: 2; }
 
 /* Student ratings: a column per semester under one line, each a link to that semester on the timeline */
-.ratings { --high: 230px; --dot: 1.8px; display: grid; grid-template-columns: repeat(var(--terms), minmax(0, 1fr)); margin: 24px 0 0; padding: 0; border: 0; }
-.plot { grid-area: 1 / 1 / 2 / -1; } .plot p { display: flex; justify-content: center; gap: 24px; height: 24px; margin: 0 0 32px; max-width: none; line-height: 24px; }
+.ratings { --high: 230px; --dot: 1.8px; --key: 24px; display: grid; grid-template-columns: repeat(var(--terms), minmax(0, 1fr)); margin: 24px 0 0; padding: 0; border: 0; }
+.plot { grid-area: 1 / 1 / 2 / -1; } .plot p { display: flex; justify-content: center; gap: 0 28px; height: var(--key); margin: 0 0 32px; max-width: none; line-height: 24px; }
 .plot svg { display: block; width: 100%; height: var(--high); overflow: visible; }
 .plot polyline { fill: none; stroke: var(--blue); stroke-width: 2.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .plot .dept { stroke: var(--quiet); stroke-width: 1.5px; stroke-dasharray: 6 4; }
 .key::before { content: ""; display: inline-block; width: 24px; margin-right: 8px; border-top: 3px solid var(--blue); vertical-align: middle; } .key.dept::before { border-top: 2px dashed var(--quiet); }
-.ratings a { text-decoration: none; color: inherit; grid-area: 1 / var(--col); position: relative; z-index: 1; margin-top: 36px; padding: 20px 0 10px; text-align: center; cursor: pointer; }
+.key.dots::before { display: none; } .key i { display: inline-block; width: var(--w, 8px); height: var(--w, 8px); margin-right: 4px; border-radius: 50%; background: var(--blue); vertical-align: middle; } .key i:nth-child(2) { --w: 13px; } .key i:nth-child(3) { --w: 18px; margin-right: 8px; }
+.ratings a { text-decoration: none; color: inherit; grid-area: 1 / var(--col); position: relative; z-index: 1; margin-top: calc(var(--key) + 12px); padding: 20px 0 10px; text-align: center; cursor: pointer; }
 .score { display: block; position: relative; height: var(--high); }
 .score { --size: max(8px, calc(var(--dot) * sqrt(var(--n)))); }
 .score::after { content: ""; position: absolute; left: 50%; bottom: var(--at); width: var(--size); height: var(--size); border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 2px var(--bg); transform: translate(-50%, 50%); }
@@ -179,7 +180,7 @@ textarea { resize: vertical; }
   .tag > span { display: block; } .tag i { display: block; }
   .tag .pills { display: flex; margin-top: 4px; } .pill { min-width: 0; }
   .entry > div { padding-left: 0; }
-  .ratings { --high: 190px; --dot: 1.2px; } .score b, .when { font-stretch: 75%; letter-spacing: -.02em; }
+  .ratings { --high: 190px; --dot: 1.2px; --key: 72px; } .ratings:not(:has(.dept)) { --key: 48px; } .plot p { flex-direction: column; align-items: center; } .score b, .when { font-stretch: 75%; letter-spacing: -.02em; }
   .when b { width: min-content; height: 36px; margin: 0 auto; line-height: 18px; white-space: normal; }
 }
 @media (max-width: 380px) { #contact dl { grid-template-columns: 7rem minmax(0, 1fr); } .top nav { gap: 0 16px; } }
