@@ -60,6 +60,7 @@ bundle exec jekyll serve    # http://localhost:4000
 | To change | Edit |
 |---|---|
 | Layout of a page | `index.html`, `teaching.html`, `research.html`, `about.html`, `recommendation.html` |
+| The EH mark | `_includes/mark.html`, and `favicon.svg` with the PNG icons made from it |
 | Colours, type and spacing | `assets/css/site.css` |
 | Login, stored requests and your inbox | `firebase/README.md` has the setup; code is in `assets/js/recommendation.js`, `requests-store.js` and `inbox.js` |
 

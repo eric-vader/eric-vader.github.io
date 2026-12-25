@@ -15,7 +15,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
-    <a class="name" href="{{ '/' | relative_url }}">{{ me.name }}</a>
+    <a class="name" href="{{ '/' | relative_url }}">{% include mark.html %}<span class="sr">{{ me.name }}</span></a>
     <nav aria-label="Main">
       {%- for item in site.nav %}
       {%- assign here = page.url | remove: '.html' %}
