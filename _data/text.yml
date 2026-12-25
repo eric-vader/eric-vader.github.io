@@ -2,8 +2,11 @@
 # paragraphs, and write links as [words](/address).
 
 home:
+  # The openings of the Teaching and Research excerpts below, joined
   body: |
-    I teach [machine learning and software engineering](/teaching) to full-time students, and to working adults doing their degree part-time. My [research](/research) is in Bayesian optimization and machine learning security.
+    My core belief is that genuine learning begins when students step out of the black box: they derive the algorithm, build the model, and write the system themselves.
+
+    My primary research interest lies in scaling Machine Learning (ML) models to accommodate higher dimensions and large datasets. I am also interested in addressing robustness in ML systems.
   timeline:
     heading: Courses and papers
     recent_years: 2   # the Teaching and Research pages show every year
@@ -26,8 +29,9 @@ teaching:
     all: Show all semesters
 
 research:
+  # An excerpt from my research statement (2024)
   body: |
-    My PhD was on Bayesian optimization, a way to find the best settings for something when every try is slow or expensive. I now also work on defending language models against jailbreaks.
+    My primary research interest lies in scaling Machine Learning (ML) models to accommodate higher dimensions and large datasets, with a particular focus on scaling Bayesian Optimization. In addition, I am also interested in addressing robustness in ML systems, exploring how these models can remain effective and reliable under various operational conditions and adversarial scenarios.
 
 about:
   timeline: Experience, education, awards and service
