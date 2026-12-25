@@ -1,24 +1,44 @@
-{%- comment %} Student ratings from ratings.yml, laid out like the timelines, with each score drawn on a 1 to 5 scale. An entry with `dept` also gets a mark at the department average. {% endcomment %}
-{%- assign rs = site.data.ratings %}{% assign terms = rs | map: "term" | uniq %}
-{%- assign years = "" | split: "" %}
-{%- for term in terms %}{% assign y = term | split: " " | first %}{% assign years = years | push: y %}{% endfor %}
-{%- assign years = years | uniq %}
-<p>{{ site.data.text.teaching.ratings.body | replace: "FIRST", years.last | replace: "LAST", years.first }}{% if rs.first.dept %} {{ site.data.text.teaching.ratings.average }}{% endif %}</p>
-<ol class="timeline ratings">
-  <li class="scale" aria-hidden="true"><span><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></span></li>
-{%- for year in years %}
-  <li>
-    <h3>{{ year | remove: "AY" }}</h3>
-    <dl>
-      {%- for term in terms %}{% assign y = term | split: " " | first %}{% if y == year %}{% assign rows = rs | where: "term", term %}
-      <dt>{{ term | remove_first: year | strip | replace: "S1", "Semester 1" | replace: "S2", "Semester 2" }}</dt>
-      <dd>
-        {%- for r in rows %}
-        <div class="entry {% if r.role == 'Lecture' %}lead{% else %}tut{% endif %}"><p class="tag"><b>{{ r.code }}</b><span><i>{{ r.role }}</i> <span class="track" style="--at: {{ r.score | minus: 1 | times: 25 }}%">{% if r.dept %}<span class="avg" style="--at: {{ r.dept | minus: 1 | times: 25 }}%"></span>{% endif %}</span> <strong>{{ r.score }}{% if r.dept %}<span class="sr">, department average {{ r.dept }}</span>{% endif %}</strong> <i>{{ r.nominated }} of {{ r.answered }}<span class="sr"> nominated me,</span></i> <i class="share">{{ r.nominated | times: 100.0 | divided_by: r.answered | round }}%</i></span></p></div>
-        {%- endfor %}
-      </dd>
-      {%- endif %}{% endfor %}
-    </dl>
-  </li>
+{%- comment %}
+Student ratings from ratings.yml as one chart over time, oldest semester first. Above,
+a dot for each class on a 3 to 5 scale, sized by how many students answered. Below, a
+bar for the share who nominated me for a teaching award. Each column is a radio button
+that shows its classes under the chart. Entries with `dept` also mark the department average.
+{% endcomment %}
+{%- assign t = site.data.text.teaching.ratings %}
+{%- assign rs = site.data.ratings %}{% assign terms = rs | map: "term" | uniq | reverse %}
+{%- assign first = terms.first | split: " " | first %}{% assign last = terms.last | split: " " | first %}
+<p>{{ t.body | replace: "FIRST", first | replace: "LAST", last }}{% if rs.first.dept %} {{ t.average }}{% endif %}</p>
+<fieldset class="ratings" style="--terms: {{ terms.size }}">
+  <legend class="sr">Semester</legend>
+  <div class="axes" aria-hidden="true">
+    <b>{{ t.score }}</b><div class="scores"><i style="--at: 100%">5</i><i style="--at: 50%">4</i><i style="--at: 0%">3</i></div>
+    <b>{{ t.nominations }}</b><div class="shares"><i style="--at: 100%">100%</i><i style="--at: 50%">50%</i><i style="--at: 0%">0</i></div>
+  </div>
+{%- assign before = "" %}
+{%- for term in terms %}
+  {%- assign year = term | split: " " | first %}{% assign sem = term | remove_first: year | strip %}
+  {%- assign name = sem | replace: "S1", "Semester 1" | replace: "S2", "Semester 2" %}
+  {%- assign rows = rs | where: "term", term %}{% assign scores = rows | map: "score" | uniq %}{% assign depts = rows | map: "dept" | compact | uniq %}
+  {%- assign nominated = 0 %}{% assign answered = 0 %}{% for r in rows %}{% assign nominated = nominated | plus: r.nominated %}{% assign answered = answered | plus: r.answered %}{% endfor %}
+  {%- assign share = nominated | times: 100.0 | divided_by: answered | round %}
+  <input class="sr" type="radio" name="semester" id="ratings-{{ forloop.index }}"{% if forloop.last %} checked{% endif %}>
+  <label for="ratings-{{ forloop.index }}" style="--col: {{ forloop.index }}">
+    <span class="sr">{{ name }}, {{ year }}</span>
+    <span class="scores" aria-hidden="true">
+      {%- for d in depts %}<i class="avg" style="--at: {{ d | minus: 3 | times: 50 }}%"></i>{% endfor %}
+      {%- for s in scores %}<i class="dots" style="--at: {{ s | minus: 3 | times: 50 }}%">{% for r in rows %}{% if r.score == s %}<i style="--n: {{ r.answered }}"></i>{% endif %}{% endfor %}</i>{% endfor -%}
+    </span>
+    <span class="shares" aria-hidden="true"><i style="--at: {{ share }}%"></i></span>
+    <span class="when" aria-hidden="true">{{ sem | replace: "Special Term", "ST" }}{% if year != before %}<b>{{ year | remove: "AY" | replace: "/", "/<wbr>" }}</b>{% endif %}</span>
+  </label>
+  <div class="classes">
+    <h3>{{ name }}, {{ year }}</h3>
+    <ul>
+      {%- for r in rows %}
+      <li><b>{{ r.code }}</b><span class="pill{% if r.role == 'Lecture' %} lecture{% endif %}">{{ r.role }}</span><span><strong>{{ r.score }}</strong>{% if r.dept %} <span class="quiet">department {{ r.dept }}</span>{% endif %}</span><span><strong>{{ r.nominated | times: 100.0 | divided_by: r.answered | round }}%</strong> <span class="quiet">{{ r.nominated }} of {{ r.answered }}<span class="wide"> nominated me</span></span></span></li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- assign before = year %}
 {%- endfor %}
-</ol>
+</fieldset>

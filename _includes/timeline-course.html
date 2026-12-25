@@ -2,7 +2,7 @@
 {%- assign others = "" | split: "" %}
 {%- for r in c.runs %}{% unless r.term == run.term %}{% assign w = r.term | remove: "AY" | split: " " %}{% assign sem = r.term | remove_first: "AY" | remove_first: w[0] | strip | replace: "S1", "Semester 1" | replace: "S2", "Semester 2" | append: ", " | append: w[0] %}{% assign others = others | push: sem %}{% endunless %}{% endfor %}
 <details class="entry {{ include.kind }}">
-  <summary class="tag"><b>{{ c.code }}</b><span><span>{{ c.name }}</span> <i>{{ run.role | capitalize }}</i></span></summary>
+  <summary class="tag"><b>{{ c.code }}</b><span><span>{{ c.name }}</span> <i class="pills">{% assign roles = run.role | split: " and " %}{% for role in roles %}<span class="pill{% if role == 'Lecture' %} lecture{% endif %}">{{ role }}</span> {% endfor %}</i></span></summary>
   <div>
     {%- if run.did %}<p>{{ run.did }}.</p>{% endif %}
     {%- if c.note %}<p>{{ c.note }}</p>{% endif %}
