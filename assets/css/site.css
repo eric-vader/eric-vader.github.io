@@ -60,9 +60,11 @@ section > :last-child { margin-bottom: 0; }
 .pub { --label: light-dark(#a35200, #ff9d3d); }  /* NUS Orange, darkened to read as text */
 .tag { display: flex; max-width: none; min-height: 0; margin: 0; padding: 0; font-size: 1rem; font-weight: 400; line-height: 24px; font-stretch: 88%; }
 .tag > b { flex: none; width: 8rem; padding: 12px 0; font-weight: 700; color: var(--label); }
-.tag > b.logo { display: flex; align-items: center; padding: 0; }
-.logo img { display: block; max-height: 36px; object-fit: contain; }
-.repeat img { opacity: 0; }
+.tag > b.logo { padding: 4px 16px 4px 0; }
+/* Every logo sits in the same tile, white in dark mode too since logos are drawn for white */
+.plate { display: grid; place-items: center; width: 112px; height: 40px; background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+.plate img { display: block; }
+.repeat .plate { opacity: 0; }
 .tag > span { flex: 1; position: relative; display: flex; justify-content: space-between; gap: 0 20px; padding: 12px 34px 12px 0; }
 .tag i { flex: none; font-style: normal; color: var(--quiet); }
 summary { cursor: pointer; list-style: none; }
@@ -78,8 +80,6 @@ summary:hover > span > span { text-decoration: underline; text-decoration-color:
 .more { margin-top: 32px; }
 
 .links { display: flex; flex-wrap: wrap; gap: 0 22px; }
-.notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 64px; }
-.notes span { display: block; }
 dl { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 8px 0; margin: 0; }
 dd { margin: 0; }
 
@@ -96,12 +96,6 @@ dd { margin: 0; }
 .scale span { grid-column: 3; position: relative; height: 24px; margin: 0 calc(4.5rem + 16px + 34px) 0 calc(8rem + 5rem + 16px); }
 .scale i { position: absolute; width: 2em; margin-left: -1em; text-align: center; font-style: normal; }
 .scale i:nth-child(2) { left: 25%; } .scale i:nth-child(3) { left: 50%; } .scale i:nth-child(4) { left: 75%; } .scale i:nth-child(5) { left: 100%; }
-
-/* Logos are drawn for white, so in dark mode they sit on a white plate */
-@media (prefers-color-scheme: dark) {
-  .tag > b.logo:not(.repeat) { padding: 4px 16px 4px 0; }
-  .logo:not(.repeat) img { width: 112px; height: 40px; max-height: none; padding: 4px 8px; background: #fff; border-radius: 4px; }
-}
 
 /* Recommendation login and inbox */
 button { font: 600 1rem/1.2 Mona, system-ui, sans-serif; min-height: 46px; padding: 10px 18px; border: 1px solid var(--fill); border-radius: 4px; background: var(--fill); color: #fff; cursor: pointer; }
@@ -132,14 +126,13 @@ textarea { resize: vertical; }
 
 @media (max-width: 760px) {
   .top nav { gap: 0 22px; }
-  .notes { grid-template-columns: minmax(0, 1fr); }
   .timeline { display: block; }
   .timeline > li { display: block; margin-bottom: 32px; }
   .timeline h3 { line-height: 32px; margin-bottom: 4px; }
   .timeline dl { display: block; padding-left: 16px; }
   .timeline dt { padding: 0; line-height: 32px; }
   .timeline dt:not(:first-of-type) { padding-top: 8px; } .timeline dt:not(:first-of-type) + dd { border: 0; }
-  .tag > b, .tag > b.logo { width: 7.5rem; } .tag > b.logo { align-items: flex-start; padding-top: 12px; }
+  .tag > b, .tag > b.logo { width: 7.5rem; } .tag > b.logo { padding: 8px 8px 8px 0; }
   .tag > span { display: block; } .tag i { display: block; }
   .entry > div { padding-left: 0; }
   .ratings .tag > b { width: 5rem; }

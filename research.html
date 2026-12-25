@@ -10,15 +10,5 @@ description: Eric Han's papers on Bayesian optimization, adversarial attacks on 
 
 <section>
   <h2>Papers</h2>
-{% include timeline.html show="papers" %}
-</section>
-
-<section>
-  <h2>Notes</h2>
-  <p>{{ t.notes }}</p>
-  <ul class="notes">
-    {%- for n in site.data.notes %}
-    <li><a href="{{ '/research/' | append: n.file | relative_url | uri_escape }}">{{ n.title }}</a> <span class="quiet">{{ n.about }}</span></li>
-    {%- endfor %}
-  </ul>
+{% include timeline-papers.html %}
 </section>

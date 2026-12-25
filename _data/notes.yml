@@ -1,7 +1,0 @@
-- { title: Introduction, file: Introduction.html, about: Gaussian process regression with the GPy library }
-- { title: Kernels, file: Kernel.html, about: "Stationary and non-stationary kernels, and what each assumes" }
-- { title: Feature selection, file: Feature Selection.html, about: Choosing features with reinforcement learning and a compact Q-table }
-- { title: Curse of dimensionality, file: Curse of Dimensionality.html, about: Why adding features stops helping }
-- { title: Combinatorial Bayesian optimization, file: Combinatorial Bayesian Optimization.html, about: A literature review of methods for discrete spaces }
-- { title: Message passing with DIRECT, file: DIRECT-MP.html, about: Taking message passing beyond a fixed grid }
-- { title: Learning kernel hyper-parameters, file: Gradient based optimization of kernel hyper-parameters.html, about: "How earlier papers learn them, and using gradients instead" }

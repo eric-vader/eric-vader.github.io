@@ -26,7 +26,6 @@ research:
     My PhD was on Bayesian optimization, a way to find the best settings for something when every try is slow or expensive. I worked on what to do when there are many settings to choose, and on what happens when someone tampers with the results.
 
     I now also work on defending language models against jailbreaks.
-  notes: Notebooks I wrote during my PhD, with code and interactive plots.
 
 about:
   timeline: Experience, education, awards and service
