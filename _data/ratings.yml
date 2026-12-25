@@ -1,5 +1,89 @@
 # Generated from the full record in the private dossier repository.
 # Change it there and run `make site`, or the next run will undo your edit.
+- term: AY26/27 S1
+  code: TIC2002
+  role: Tutorial
+  score: 4.5
+  nominated: 10
+  answered: 18
+- term: AY26/27 S1
+  code: TIC2002
+  role: Lecture
+  score: 4.6
+  nominated: 10
+  answered: 18
+- term: AY26/27 S1
+  code: TCX3221
+  role: Tutorial
+  score: 4.5
+  nominated: 8
+  answered: 15
+- term: AY26/27 S1
+  code: TCX3221
+  role: Lecture
+  score: 4.6
+  nominated: 9
+  answered: 15
+- term: AY26/27 S1
+  code: TCX2004
+  role: Lecture
+  score: 4.3
+  nominated: 38
+  answered: 76
+- term: AY26/27 S1
+  code: CS3244
+  role: Lecture
+  score: 4.3
+  nominated: 20
+  answered: 134
+- term: AY25/26 Special Term
+  code: TCX2006
+  role: Lecture
+  score: 4.2
+  nominated: 13
+  answered: 26
+- term: AY25/26 S2
+  code: TIC2002
+  role: Tutorial
+  score: 5.0
+  nominated: 1
+  answered: 1
+- term: AY25/26 S2
+  code: TIC2002
+  role: Lecture
+  score: 5.0
+  nominated: 2
+  answered: 2
+- term: AY25/26 S2
+  code: TCX3221
+  role: Tutorial
+  score: 4.6
+  nominated: 7
+  answered: 13
+- term: AY25/26 S2
+  code: TCX3221
+  role: Lecture
+  score: 4.6
+  nominated: 7
+  answered: 13
+- term: AY25/26 S1
+  code: TCX2004
+  role: Tutorial
+  score: 4.3
+  nominated: 5
+  answered: 16
+- term: AY25/26 S1
+  code: TCX2004
+  role: Lecture
+  score: 4.2
+  nominated: 20
+  answered: 53
+- term: AY25/26 S1
+  code: CS3244
+  role: Lecture
+  score: 4.3
+  nominated: 17
+  answered: 135
 - term: AY24/25 S2
   code: CS3230
   role: Tutorial

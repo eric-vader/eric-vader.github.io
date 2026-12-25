@@ -101,7 +101,7 @@ dd { margin: 0; }
 .ratings tbody::before { content: ""; display: block; height: 10px; }
 .ratings th b { display: inline-block; min-width: 5rem; font-weight: 650; }
 .ratings th span { color: var(--quiet); }
-.ratings th:nth-last-child(2), .ratings td:nth-last-child(2) { width: 60%; padding: 0 44px 0 12px; }
+.ratings th:nth-last-child(2), .ratings td:nth-last-child(2) { width: 60%; padding: 0 60px 0 12px; }
 .ratings td:last-child, .ratings th:last-child { padding-right: 0; }
 .scale { position: relative; display: block; height: 24px; }
 .scale i { position: absolute; width: 2em; margin-left: -1em; text-align: center; font-style: normal; }

@@ -12,6 +12,7 @@ photo_alt: Eric Han
 # Contact details on the home page, in this order. Add or remove lines freely.
 # For an email line: { label: Email, text: you@example.com, url: "mailto:you@example.com" }
 contact:
+  - { label: Email, text: eric_han@nus.edu.sg, url: "mailto:eric_han@nus.edu.sg" }
   - { label: Phone, text: +65 6601 7639, url: "tel:+6566017639" }
   - { label: LinkedIn, text: eric-han-lw, url: "https://www.linkedin.com/in/eric-han-lw/" }
   - { label: GitHub, text: eric-vader, url: "https://github.com/eric-vader" }

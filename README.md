@@ -7,7 +7,7 @@ Personal website of Eric Han. GitHub Pages builds it with Jekyll from `master`.
 Courses, papers, history and student ratings come from the full record, which
 is also what the CV is built from. It lives in the private dossier repository, in
 `record/`. Edit it there and run `make site`: that writes only the entries
-marked `site: true` into `_data/` here. This repository is public, so nothing
+marked `site: true` into `_data/` here, and rebuilds the public CV, `misc/cv.pdf`. This repository is public, so nothing
 hidden should be added to it.
 
 The rest you edit here. You can do it in the browser: open the file on GitHub,
