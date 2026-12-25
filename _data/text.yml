@@ -2,11 +2,9 @@
 # paragraphs, and write links as [words](/address).
 
 home:
-  # The openings of the Teaching and Research excerpts below, joined
+  # The openings of the Teaching and Research excerpts below, as one paragraph
   body: |
-    My core belief is that genuine learning begins when students step out of the black box: they derive the algorithm, build the model, and write the system themselves.
-
-    My primary research interest lies in scaling Machine Learning (ML) models to accommodate higher dimensions and large datasets. I am also interested in addressing robustness in ML systems.
+    My core belief is that genuine [learning](/teaching) begins when students step out of the black box: they derive the algorithm, build the model, and write the system themselves. My [research](/research) interest lies in scaling machine learning models to higher dimensions and large datasets, and in making them robust.
   timeline:
     heading: Courses and papers
     recent_years: 2   # the Teaching and Research pages show every year
