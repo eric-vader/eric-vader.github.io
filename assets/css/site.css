@@ -99,7 +99,7 @@ dd { margin: 0; }
 
 /* What I did in a course, in two columns: lectures first and in blue, then the rest */
 .pill { display: inline-block; min-width: 5.5rem; padding: 0 10px; border-radius: 12px; background: var(--soft); line-height: 24px; text-align: center; color: var(--quiet); white-space: nowrap; }
-.pill.lecture { background: var(--tint); color: var(--blue); font-weight: 700; }
+.pill.lecture { background: var(--tint); color: var(--blue); }
 .tag .pills { display: grid; grid-template-columns: repeat(2, 5.5rem); gap: 6px; align-items: start; }
 .pill b { margin-left: 3px; font-weight: 700; color: var(--ink); }
 .tag .scored { grid-template-columns: repeat(2, 7.25rem); }
