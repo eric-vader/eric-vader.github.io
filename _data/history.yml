@@ -1,3 +1,4 @@
+# Entries marked `earlier: true` fold away at the end of their section.
 - title: Experience
   items:
     - when: Jul 2024 to now
@@ -10,22 +11,27 @@
       what: Graduate Tutor
       where: NUS School of Computing
     - when: Dec 2017 to Apr 2018
+      earlier: true
       what: Quality control IT project
       where: Scanteak
       detail: Web and Android app.
     - when: May to Aug 2016
+      earlier: true
       what: Software Engineering Intern
       where: Church of Singapore (Bukit Timah)
       detail: Designed and deployed a church management system.
     - when: May to Dec 2015
+      earlier: true
       what: Research Intern
       where: A*STAR Institute of High Performance Computing
       detail: Autonomous machine learning, and a cloud platform for building models together.
     - when: Jan to Jul 2013
+      earlier: true
       what: Research Intern
       where: A*STAR Institute of High Performance Computing
       detail: "Route My Day: recommending routes and places to visit."
     - when: Feb 2011 to Dec 2012
+      earlier: true
       what: First Sergeant, Trainer
       where: Singapore Army
 - title: Education

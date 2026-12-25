@@ -20,9 +20,10 @@ function card(r) {
     if (!sure) { sure = true; drop.textContent = 'Delete for good?'; return; }
     try { await remove(r.id); await show(); } catch (error) { console.error(error); note.textContent = 'That wasn’t deleted. Try again.'; }
   });
-  const about = el('p', {}, `Due ${day(r.deadline)}. `);
+  const about = el('p', {}, `Sent ${day(r.created)}. `);
+  if (r.email) about.append(el('a', { href: `mailto:${encodeURIComponent(r.email)}`, textContent: r.email }));
   if (r.telegram) about.append(el('a', { href: `https://t.me/${encodeURIComponent(r.telegram)}`, textContent: `@${r.telegram}` }));
-  return el('li', {}, el('h2', { textContent: r.name }), about, el('p', { className: 'message', textContent: r.message }),
+  return el('li', {}, el('h2', { textContent: r.name || r.email || 'Telegram user' }), about, el('p', { className: 'message', textContent: r.message }),
     el('div', { className: 'answer' },
       el('div', { className: 'field' }, el('label', { htmlFor: status.id, textContent: 'Status' }), status),
       el('div', { className: 'field' }, el('label', { htmlFor: reply.id, textContent: 'Message to the student' }), reply),
@@ -31,13 +32,13 @@ function card(r) {
 
 async function show() {
   let rows = await all();
-  const cutoff = new Date(Date.now() - (Number(config.keepDays) || 90) * 864e5).toISOString().slice(0, 10);
-  const old = rows.filter(r => r.deadline < cutoff);
-  await Promise.all(old.map(r => remove(r.id)));
+  const cutoff = Date.now() - (Number(config.keepDays) || 180) * 864e5;
   const closed = r => r.status === 'declined' || r.status === 'done';
-  rows = rows.filter(r => !old.includes(r)).sort((a, b) => closed(a) - closed(b) || a.deadline.localeCompare(b.deadline));
+  const old = rows.filter(r => closed(r) && r.created.toMillis() < cutoff);
+  await Promise.all(old.map(r => remove(r.id)));
+  rows = rows.filter(r => !old.includes(r)).sort((a, b) => closed(a) - closed(b) || a.created.toMillis() - b.created.toMillis());
   const open = rows.filter(r => !closed(r)).length;
-  say(`${open} open, ${rows.length - open} closed.${old.length ? ` Deleted ${old.length} long past the deadline.` : ''}`);
+  say(`${open} open, ${rows.length - open} closed.${old.length ? ` Deleted ${old.length} old.` : ''}`);
   $('requests').replaceChildren(...rows.map(card));
   $('inbox').hidden = !rows.length;
 }

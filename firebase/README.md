@@ -1,6 +1,7 @@
-# Turning on the Telegram login
+# Turning on the login
 
-Students log in with Telegram, and their requests go into Firestore. There is
+Students log in with Telegram or with a link sent to their email, then write you
+one message. The messages go into Firestore. There is
 no server to run. `firestore.rules` decides who can read what: students see only
 their own requests, and only you see them all. `functions/index.js` sends you a
 Telegram message for each new request.
@@ -10,7 +11,8 @@ Telegram.
 
 **Cost.** This uses the pay-as-you-go Blaze plan. Firebase treats Telegram as an
 OpenID Connect login: the first [50 students a month](https://firebase.google.com/pricing)
-are free, then there is a small fee for each. The database and the alerts should
+are free, then there is a small fee for each. Email logins are counted
+separately, with a far larger free allowance. The database and the alerts should
 stay inside the free allowance at this size. Your own Google login doesn't count
 towards the 50.
 
@@ -37,7 +39,9 @@ towards the 50.
    changed later, and the alert function is set to run in the same place.
 4. Open **Authentication** and upgrade to **Authentication with Identity
    Platform**.
-5. Under **Sign-in method**, turn on **Google**.
+5. Under **Sign-in method**, turn on **Google** (for you) and **Email/Password**
+   with **Email link (passwordless sign-in)** (for students). Nobody uses a
+   password: Firebase only offers the link together with that setting.
 6. Under **Sign-in method**, add **OpenID Connect**:
    - Flow: **implicit**. The page gets a signed token from Telegram's own login
      button and hands it to Firebase, so Firebase never runs a flow itself.
@@ -67,7 +71,8 @@ again.
 ## 4. Connect the site
 
 In `_data/recommendation.yml`, fill in `api_key`, `project_id` and
-`telegram_client_id`, and commit. The API key isn't a secret: it only says which
+`telegram_client_id`, and commit. The recommendation links then appear on the
+site. If you leave `telegram_client_id` empty, the page offers email only. The API key isn't a secret: it only says which
 project the page talks to.
 
 ## 5. Make yourself the inbox owner
@@ -81,12 +86,15 @@ Then send a test request from the site. The alert should reach you on Telegram.
 
 ## Good to know
 
-- A login proves which Telegram account is asking, not that its owner took your
-  course. Check the name against your class list.
-- The alert shows the student's name and deadline. The rest stays in the inbox.
+- A login proves which Telegram account or email address is asking, not that its
+  owner took your course. Check the name against your class list.
+- The alert says who is asking. The message itself stays in the inbox.
   If an alert fails, the request is still saved, and the reason is in the
   function's log.
-- Requests are deleted `keep_days` after their deadline, when you open the inbox.
+- Firebase sends the login emails from its own address. You can change the sender
+  name and wording under **Authentication**, **Templates**.
+- Requests you've declined or submitted are deleted after `keep_days`, when you
+  open the inbox.
 
 ## Changing things
 

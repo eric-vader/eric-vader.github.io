@@ -3,26 +3,28 @@
 
 home:
   body: |
-    I teach [machine learning and software engineering](/teaching), to undergraduates and to working adults studying part-time. My [research](/research) is on Bayesian optimization and adversarial machine learning.
+    I teach [machine learning and software engineering](/teaching) to full-time students, and to working adults doing their degree part-time. My [research](/research) is in Bayesian optimization and machine learning security.
   timeline:
-    heading: What I’ve taught and published at NUS
+    heading: Courses and papers
     recent_years: 2   # older years fold away under “Earlier”
-  recommendation: >-
-    If you took a course with me, you can [ask for a recommendation](/recommendation).
+  # Shown once the login is on, see recommendation.yml
+  recommendation: Ask for a recommendation
 
 teaching:
   body: |
-    I joined the faculty in July 2024. Before that I taught tutorials, labs and recitations at NUS for six years, as a graduate tutor and then a teaching assistant.
+    I became a Lecturer in July 2024. Before that I spent six years at NUS as a graduate tutor and then a teaching assistant, running tutorials, labs and recitations.
 
-    In my courses, students usually implement a method themselves before they use a library for it. The part-time courses cover the same ground, with the workload planned around a full-time job.
+    In my courses, you usually write a method yourself before you use a library for it, so that you know what the library is doing.
   ratings: >-
     Teacher score out of 5, and how many respondents nominated me for a teaching award.
 
 research:
   body: |
-    Bayesian optimization looks for the best input to a function that is expensive to evaluate, such as the settings of a machine learning model. My PhD was on making it work with many variables, and on what happens when an attacker tampers with the results. I now also work on defending language models against jailbreaks.
-  notes: Notebooks from my PhD, with code and interactive plots.
+    My PhD was on Bayesian optimization, a way to find the best settings for something when every try is slow or expensive. I worked on what to do when there are many settings to choose, and on what happens when someone tampers with the results.
+
+    I now also work on defending language models against jailbreaks.
+  notes: Notebooks I wrote during my PhD, with code and interactive plots.
 
 about:
   body: |
-    I started teaching at NUS as a graduate tutor in 2018, completed my PhD in January 2024 and became a Lecturer that July. I also run CS-Revision, a summer programme for computing students who want to revise programming after their first year.
+    I came to NUS as an undergraduate in 2013, stayed for a PhD, and started teaching along the way. I’ve been a Lecturer since July 2024. I also run CS-Revision, a summer programme that helps computing students go over programming again after their first year.

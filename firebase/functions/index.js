@@ -11,11 +11,12 @@ export const alertEric = onDocumentCreated(
   // The region must match the Firestore database. maxInstances caps the cost.
   { document: 'requests/{id}', region: 'asia-southeast1', secrets: [botToken], maxInstances: 2 },
   async event => {
-    const { name, deadline } = event.data.data();
+    const { name, email, telegram } = event.data.data();
+    const who = [name, telegram && `@${telegram}`, email].filter(Boolean).join(', ') || 'Someone on Telegram';
     const response = await fetch(`${api}/bot${botToken.value().trim()}/sendMessage`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ chat_id: chatId.value(), text: `${name} asked for a recommendation, due ${deadline}.\n${inbox}` }),
+      body: JSON.stringify({ chat_id: chatId.value(), text: `New recommendation request from ${who}.\n${inbox}` }),
     });
     // The request itself is already saved, so a failed alert loses nothing.
     if (!response.ok) console.error('Telegram did not accept the alert:', response.status, await response.text());

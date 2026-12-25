@@ -28,7 +28,7 @@
   courses:
     - code: TCX2004
       name: Introduction to Application Development
-      note: For part-time adult learners. Designed from scratch.
+      note: For part-time adult learners. I designed this course from scratch.
       runs:
         - { term: AY26/27 S1, role: Lecture }
         - { term: AY25/26 S1, role: Lecture and Tutorial }

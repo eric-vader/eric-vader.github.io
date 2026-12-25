@@ -16,7 +16,7 @@ and the site stays as it was.
 | Courses | `_data/courses.yml` |
 | Papers | `_data/papers.yml` |
 | Experience, education, awards, service | `_data/history.yml` |
-| Recommendation requests: questions, wording and login settings | `_data/recommendation.yml` |
+| Recommendation page: wording and login settings | `_data/recommendation.yml` |
 | Student ratings | `_data/ratings.yml` |
 | Research notes | `_data/notes.yml` |
 | Menu, search-engine title and description | `_config.yml` |
@@ -61,8 +61,7 @@ bundle exec jekyll serve    # http://localhost:4000
 |---|---|
 | Layout of a page | `index.html`, `teaching.html`, `research.html`, `about.html`, `recommendation.html` |
 | Colours, type and spacing | `assets/css/site.css` |
-| The recommendation form | `assets/js/recommendation.js` |
-| Telegram login, stored requests and your inbox | `firebase/README.md` has the setup; code is in `assets/js/requests*.js` and `inbox.js` |
+| Login, stored requests and your inbox | `firebase/README.md` has the setup; code is in `assets/js/recommendation.js`, `requests-store.js` and `inbox.js` |
 
 `teaching/`, `research/`, `publications/` and `misc/` hold files that slides and
 other sites link to. Keep their paths.

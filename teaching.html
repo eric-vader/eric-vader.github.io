@@ -19,7 +19,7 @@ description: Courses Eric Han has taught at the NUS School of Computing since 20
         {%- if c.note %}<br>{{ c.note }}{% endif %}
         <ul class="runs">
           {%- for r in c.runs %}
-          <li>{{ r.term }} <span>{{ r.role | downcase }}</span></li>
+          <li class="{% if r.role contains 'Lecture' %}lead{% else %}tut{% endif %}">{{ r.term }} {{ r.role | downcase }}</li>
           {%- endfor %}
         </ul>
       </div>

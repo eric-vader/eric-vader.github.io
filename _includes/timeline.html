@@ -27,9 +27,13 @@ line per semester. Years older than `recent` are folded away.
         <a class="{{ k }}" href="{{ '/teaching' | relative_url }}#{{ c.code | slugify }}"><b>{{ c.code }}</b> {{ c.name }}<span class="sr">, {{ run.role | downcase }}</span></a>
         {%- endif %}{% endif %}{% endfor %}{% endfor %}{% endfor %}
         {%- assign papers = site.data.papers | where: "term", term %}
+        {%- if papers.size > 0 %}
+        <div class="pubs">
         {%- for p in papers %}
         <a class="pub" href="{{ p.url | relative_url }}"><b>{{ p.short }}</b> {{ p.title }}</a>
         {%- endfor %}
+        </div>
+        {%- endif %}
       </dd>
       {%- endif %}{% endfor %}
     </dl>

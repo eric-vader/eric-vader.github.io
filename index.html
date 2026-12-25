@@ -2,12 +2,10 @@
 ---
 {% assign me = site.data.profile %}{% assign t = site.data.text.home %}
 <section class="hello">
+  <h1 class="sr">{{ me.name }}</h1>
   <div class="id">
     <img src="{{ me.photo | relative_url }}" width="84" height="84" alt="{{ me.photo_alt }}">
-    <div>
-      <h1>{{ me.name }}</h1>
-      <p>{{ me.title }}</p>
-    </div>
+    <p><strong>{{ me.title }}</strong><br>{{ me.workplace }}</p>
   </div>
   {{ t.body | markdownify }}
 </section>
@@ -18,18 +16,15 @@
 {% include timeline.html recent=t.timeline.recent_years %}
 </section>
 
-<section class="pair">
-  <div id="contact">
-    <h2>Contact</h2>
-    <dl>
-      {%- for c in me.contact %}
-      <dt>{{ c.label }}</dt><dd><a href="{{ c.url }}">{{ c.text }}</a></dd>
-      {%- endfor %}
-      <dt>Office</dt><dd>{{ me.office | join: "<br>" }}</dd>
-    </dl>
-  </div>
-  <div>
-    <h2>Former students</h2>
-    {{ t.recommendation | markdownify }}
-  </div>
+<section id="contact">
+  <h2>Contact</h2>
+  <dl>
+    {%- for c in me.contact %}
+    <dt>{{ c.label }}</dt><dd><a href="{{ c.url }}">{{ c.text }}</a></dd>
+    {%- endfor %}
+    <dt>Office</dt><dd>{{ me.office | join: "<br>" }}</dd>
+    {%- if site.data.recommendation.firebase.api_key != "" %}
+    <dt>Former students</dt><dd><a href="{{ '/recommendation' | relative_url }}">{{ t.recommendation }}</a></dd>
+    {%- endif %}
+  </dl>
 </section>

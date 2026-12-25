@@ -1,69 +1,41 @@
 ---
 title: Ask for a recommendation
-description: How former students of Eric Han can ask for a recommendation letter.
-scripts: [/assets/js/recommendation.js]
+description: Former students of Eric Han can log in here to ask for a recommendation.
 ---
-{% assign r = site.data.recommendation %}{% if r.firebase.api_key != "" %}{% assign live = true %}{% endif %}
+{% assign r = site.data.recommendation %}
 <section class="intro">
   <h1>{{ r.heading }}</h1>
-  {{ r.body | markdownify }}
-</section>
-{%- if live %}
+{%- if r.firebase.api_key == "" %}
+  <p>{{ r.closed }}</p>
+{%- else %}
 {% include firebase-config.html %}
-<section id="login">
-  <h2>Log in to send or check a request</h2>
-  <p>{{ r.login_note }}</p>
-  <p><button id="telegram" type="button" disabled>Log in with Telegram</button></p>
-  <p id="login-status" role="status">Loading…</p>
-</section>
-<section id="mine" hidden>
-  <h2 tabindex="-1">Your requests</h2>
-  <p>Logged in as <strong id="who"></strong>. <button class="text" id="logout" type="button">Log out</button></p>
-  <p id="mine-status" role="status"></p>
-  <ul class="requests" id="requests"></ul>
-</section>
-{%- endif %}
-<section id="new"{% if live %} hidden{% endif %}>
-  {%- if live %}
-  <h2>New request</h2>{% endif %}
-  <form id="request" class="request" data-email="{{ r.email }}" data-notice="{{ r.notice_days }}" novalidate>
-    {%- for f in r.fields %}
-    <div class="field{% if f.type == 'textarea' %} wide{% endif %}">
-      <label for="f-{{ f.id }}">{{ f.label }}{% if f.optional %} <span>(optional)</span>{% endif %}</label>
-      {%- if f.hint %}<p class="hint" id="h-{{ f.id }}">{{ f.hint }}</p>{% endif %}
-      {%- capture attrs %}id="f-{{ f.id }}" name="{{ f.id }}" data-label="{{ f.label }}"{% unless f.optional %} required{% endunless %} aria-describedby="{% if f.hint %}h-{{ f.id }} {% endif %}e-{{ f.id }}"{% endcapture %}
-      {%- if f.type == "textarea" %}
-      <textarea {{ attrs }} rows="4" maxlength="500"></textarea>
-      {%- elsif f.type == "select" or f.type == "course" %}
-      <select {{ attrs }}>
-        <option value="">Choose one</option>
-        {%- if f.type == "course" %}{% for area in site.data.courses %}
-        <optgroup label="{{ area.area }}">{% for c in area.courses %}
-          <option>{{ c.code }} {{ c.name }}</option>{% endfor %}
-        </optgroup>{% endfor %}{% else %}{% for o in f.options %}
-        <option>{{ o }}</option>{% endfor %}{% endif %}
-      </select>
-      {%- else %}
-      <input type="{{ f.type }}" {{ attrs }}{% if f.autocomplete %} autocomplete="{{ f.autocomplete }}"{% endif %} maxlength="200">
-      {%- endif %}
-      <p class="error" id="e-{{ f.id }}"></p>
-    </div>
-    {%- endfor %}
-    <p class="wide" id="notice" role="status" hidden>{{ r.notice }}</p>
-    <div class="wide">
-      <p class="hint">{% if live %}{{ r.login_privacy }}{% else %}{{ r.privacy }}{% endif %}</p>
-      <button type="submit">{% if live %}Send the request{% elsif r.email != "" %}Write the email{% else %}Write the request{% endif %}</button>
-    </div>
-    <p class="wide error" id="send-error" role="alert"></p>
-  </form>
-  {%- unless live %}
-  <div id="ready" class="ready" tabindex="-1" hidden>
-    <h2>Your request is ready, but not sent yet</h2>
-    <p>{% if r.email != "" %}Your mail app should have opened with it filled in. If it didn’t, copy the text below and email it to <strong>{{ r.email }}</strong>.{% else %}Copy the text below and email it to me at the NUS address you know from class.{% endif %} {{ r.attach }}</p>
-    <pre id="message" tabindex="0"></pre>
-    <button id="copy" type="button">Copy the request</button> <button id="edit" class="line" type="button">Change something</button>
-    <p id="copied" role="status"></p>
+  <div id="login" class="login">
+    {%- if r.telegram_client_id != "" %}
+    <button id="telegram" type="button" disabled>Log in with Telegram</button>
+    <p class="or">or</p>
+    {%- endif %}
+    <form id="email-form">
+      <label for="email">Your email</label>
+      <input id="email" type="email" autocomplete="email" required maxlength="200">
+      <button id="email-go" type="submit" class="line">Email me a login link</button>
+    </form>
+    <p id="login-status" role="status"></p>
+    <noscript><p>Logging in needs JavaScript.</p></noscript>
   </div>
-  {%- endunless %}
-  <noscript><p>This form needs JavaScript. You can also just email me with the answers to the questions above.</p></noscript>
+  <div id="mine" hidden>
+    <p>Logged in as <strong id="who"></strong>. <button class="text" id="logout" type="button">Log out</button></p>
+    <form id="write" class="write">
+      <label for="message">{{ r.prompt }}</label>
+      <textarea id="message" rows="6" maxlength="3000" required aria-describedby="privacy"></textarea>
+      <p class="hint" id="privacy">{{ r.privacy }}</p>
+      <button id="send" type="submit">Send to Eric</button>
+    </form>
+    <p id="mine-status" role="status"></p>
+    <section id="sent" hidden>
+      <h2>Your requests</h2>
+      <ul class="requests" id="requests"></ul>
+    </section>
+  </div>
+  <script type="module" src="{{ '/assets/js/recommendation.js' | relative_url }}"></script>
+{%- endif %}
 </section>

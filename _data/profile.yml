@@ -2,7 +2,8 @@
 # footer. If your job changes, also update the title and
 # description in _config.yml, which search engines show.
 name: Eric Han
-title: Lecturer, NUS School of Computing
+title: Lecturer
+workplace: NUS School of Computing   # under your title, beside the photo
 school: School of Computing
 university: National University of Singapore
 photo: /assets/eric-han.jpg   # square, cropped close to your face
@@ -21,6 +22,5 @@ office:
   - NUS School of Computing
 
 footer_links:
-  - { text: Ask for a recommendation, url: /recommendation }
   - { text: LinkedIn, url: "https://www.linkedin.com/in/eric-han-lw/" }
   - { text: GitHub, url: "https://github.com/eric-vader" }

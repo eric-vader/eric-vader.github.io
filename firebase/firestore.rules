@@ -11,7 +11,10 @@ service cloud.firestore {
       return request.auth != null && exists(/databases/$(db)/documents/admins/$(request.auth.uid));
     }
     function isStudent() {
-      return request.auth != null && request.auth.token.firebase.sign_in_provider == 'oidc.telegram';
+      return request.auth != null && (
+        request.auth.token.firebase.sign_in_provider == 'oidc.telegram'
+        // An email login. Only an emailed link proves the address is theirs.
+        || (request.auth.token.firebase.sign_in_provider == 'password' && request.auth.token.email_verified == true));
     }
     function text(value, max) {
       return value is string && value.size() <= max;
@@ -23,11 +26,11 @@ service cloud.firestore {
       // The ID ends in 0 to 4, which limits each student to five requests.
       allow create: if isStudent()
         && id.matches(request.auth.uid + '_[0-4]')
-        && request.resource.data.keys().hasOnly(['uid', 'name', 'deadline', 'message', 'telegram', 'status', 'reply', 'created'])
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'email', 'message', 'telegram', 'status', 'reply', 'created'])
         && request.resource.data.uid == request.auth.uid
-        && text(request.resource.data.name, 200) && request.resource.data.name.size() > 0
-        && request.resource.data.deadline is string && request.resource.data.deadline.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
-        && text(request.resource.data.message, 6000)
+        && text(request.resource.data.name, 200)
+        && request.resource.data.email == request.auth.token.get('email', '')
+        && text(request.resource.data.message, 3000) && request.resource.data.message.size() > 0
         && request.resource.data.telegram is string && request.resource.data.telegram.matches('[A-Za-z0-9_]{0,64}')
         && request.resource.data.status == 'new'
         && request.resource.data.reply == ''
