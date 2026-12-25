@@ -17,7 +17,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 20px; }
-body { margin: 0 auto; max-width: 1200px; padding: 0 clamp(20px, 5vw, 56px); background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 Mona, system-ui, sans-serif; }
+body { margin: 0 auto; max-width: 1072px; padding: 0 clamp(20px, 5vw, 56px); background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 Mona, system-ui, sans-serif; }
 h1 { font-size: var(--large); line-height: 1.2; font-weight: 700; letter-spacing: -.02em; margin: 0 0 .5em; }
 h2 { font-size: var(--large); line-height: 1.25; font-weight: 650; letter-spacing: -.01em; margin: 0 0 1em; }
 p { margin: 0 0 1em; max-width: 64ch; }
@@ -149,6 +149,16 @@ textarea { resize: vertical; }
 .foot p { margin: 0; max-width: none; }
 .foot p:last-child { display: flex; flex-wrap: wrap; gap: 0 20px; }
 
+/* With room beside it, the menu sits halfway down the left margin, and the content stays in the middle of the screen */
+@media (min-width: 1100px) {
+  body { max-width: 1280px; padding: 0 160px; }
+  main { padding-top: 64px; }
+  .top { position: fixed; top: 50%; left: max(24px, calc(50vw - 616px)); flex-direction: column; gap: 20px; padding: 0; transform: translateY(-50%); }
+  .top nav { flex-direction: column; border-left: 1px solid var(--line); }
+  .top nav a { min-height: 36px; margin-left: -1px; padding-left: 14px; border-left: 3px solid transparent; color: var(--quiet); }
+  .top nav a:hover { border-color: var(--pale); color: var(--ink); text-decoration: none; }
+  .top nav [aria-current] { border-color: var(--blue); font-weight: 650; color: var(--ink); text-decoration: none; }
+}
 @media (max-width: 760px) {
   .top nav { gap: 0 22px; }
   .timeline { display: block; }
