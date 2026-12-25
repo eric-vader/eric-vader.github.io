@@ -156,9 +156,10 @@ textarea { resize: vertical; }
 
 /* With room beside it, the menu sits halfway down the right margin, and the content stays in the middle of the screen */
 @media (min-width: 1100px) {
-  body { max-width: 1280px; padding: 0 160px; }
+  /* A page shorter than the screen sits in the middle of it, level with the menu */
+  body { display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; max-width: 1280px; min-height: 100vh; padding: 0 160px; }
   .top { justify-content: center; }
-  .foot { flex-direction: column; align-items: center; }
+  .foot { flex-direction: column; align-items: center; padding-bottom: 28px; }
   .top nav { position: fixed; z-index: 1; top: 50%; right: max(24px, calc(50vw - 616px)); flex-direction: column; border-right: 1px solid var(--line); transform: translateY(-50%); }
   .top nav a { justify-content: flex-end; min-height: 36px; margin-right: -1px; padding-right: 14px; border-right: 3px solid transparent; color: var(--quiet); }
   .top nav a:hover { border-color: var(--pale); color: var(--ink); text-decoration: none; }
