@@ -20,6 +20,7 @@ teaching:
   ratings:
     heading: Student ratings
     body: Every rating students gave my teaching from FIRST to LAST, out of 5. On the right is how many of the students who answered nominated me for a teaching award.
+    average: The dot is my score, and the small line is the department average that semester.
 
 research:
   body: |

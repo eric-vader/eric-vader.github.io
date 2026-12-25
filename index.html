@@ -13,7 +13,7 @@
 </section>
 
 <section>
-  <h2>{{ t.timeline.heading }}</h2>
+  <h2 class="sr">{{ t.timeline.heading }}</h2>
 {% include timeline.html recent=t.timeline.recent_years %}
   <p class="more">{{ t.timeline.more | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
 </section>

@@ -1,9 +1,9 @@
-{%- comment %} Student ratings from ratings.yml, laid out like the timelines, with each score drawn on a 1 to 5 scale. {% endcomment %}
+{%- comment %} Student ratings from ratings.yml, laid out like the timelines, with each score drawn on a 1 to 5 scale. An entry with `dept` also gets a mark at the department average. {% endcomment %}
 {%- assign rs = site.data.ratings %}{% assign terms = rs | map: "term" | uniq %}
 {%- assign years = "" | split: "" %}
 {%- for term in terms %}{% assign y = term | split: " " | first %}{% assign years = years | push: y %}{% endfor %}
 {%- assign years = years | uniq %}
-<p>{{ site.data.text.teaching.ratings.body | replace: "FIRST", years.last | replace: "LAST", years.first }}</p>
+<p>{{ site.data.text.teaching.ratings.body | replace: "FIRST", years.last | replace: "LAST", years.first }}{% if rs.first.dept %} {{ site.data.text.teaching.ratings.average }}{% endif %}</p>
 <ol class="timeline ratings">
   <li class="scale" aria-hidden="true"><span><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></span></li>
 {%- for year in years %}
@@ -14,7 +14,7 @@
       <dt>{{ term | remove_first: year | strip | replace: "S1", "Semester 1" | replace: "S2", "Semester 2" }}</dt>
       <dd>
         {%- for r in rows %}
-        <div class="entry {% if r.role == 'Lecture' %}lead{% else %}tut{% endif %}"><p class="tag"><b>{{ r.code }}</b><span><i>{{ r.role }}</i> <span class="track" style="--at: {{ r.score | minus: 1 | times: 25 }}%"><strong>{{ r.score }}</strong></span> <i>{{ r.nominated }} of {{ r.answered }}<span class="sr"> nominated me</span></i></span></p></div>
+        <div class="entry {% if r.role == 'Lecture' %}lead{% else %}tut{% endif %}"><p class="tag"><b>{{ r.code }}</b><span><i>{{ r.role }}</i> <span class="track" style="--at: {{ r.score | minus: 1 | times: 25 }}%">{% if r.dept %}<span class="avg" style="--at: {{ r.dept | minus: 1 | times: 25 }}%"></span>{% endif %}</span> <strong>{{ r.score }}{% if r.dept %}<span class="sr">, department average {{ r.dept }}</span>{% endif %}</strong> <i>{{ r.nominated }} of {{ r.answered }}<span class="sr"> nominated me,</span></i> <i class="share">{{ r.nominated | times: 100.0 | divided_by: r.answered | round }}%</i></span></p></div>
         {%- endfor %}
       </dd>
       {%- endif %}{% endfor %}
