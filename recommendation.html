@@ -1,0 +1,41 @@
+---
+title: Ask for a recommendation
+description: Former students of Eric Han can log in here to ask for a recommendation.
+---
+{% assign r = site.data.recommendation %}
+<section class="intro">
+  <h1>{{ r.heading }}</h1>
+{%- if r.firebase.api_key == "" %}
+  <p>{{ r.closed }}</p>
+{%- else %}
+{% include firebase-config.html %}
+  <div id="login" class="login">
+    {%- if r.telegram_client_id != "" %}
+    <button id="telegram" type="button" disabled>Log in with Telegram</button>
+    <p class="or">or</p>
+    {%- endif %}
+    <form id="email-form">
+      <label for="email">Your email</label>
+      <input id="email" type="email" autocomplete="email" required maxlength="200">
+      <button id="email-go" type="submit" class="line">Email me a login link</button>
+    </form>
+    <p id="login-status" role="status"></p>
+    <noscript><p>Logging in needs JavaScript.</p></noscript>
+  </div>
+  <div id="mine" hidden>
+    <p>Logged in as <strong id="who"></strong>. <button class="text" id="logout" type="button">Log out</button></p>
+    <form id="write" class="write">
+      <label for="message">{{ r.prompt }}</label>
+      <textarea id="message" rows="6" maxlength="3000" required aria-describedby="privacy"></textarea>
+      <p class="hint" id="privacy">{{ r.privacy }}</p>
+      <button id="send" type="submit">Send to Eric</button>
+    </form>
+    <p id="mine-status" role="status"></p>
+    <section id="sent" hidden>
+      <h2>Your requests</h2>
+      <ul class="requests" id="requests"></ul>
+    </section>
+  </div>
+  <script type="module" src="{{ '/assets/js/recommendation.js' | relative_url }}"></script>
+{%- endif %}
+</section>

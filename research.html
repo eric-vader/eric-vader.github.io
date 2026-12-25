@@ -1,0 +1,14 @@
+---
+title: Research
+description: Eric Han's papers on Bayesian optimization, adversarial attacks on Gaussian process bandits, and defending language models against jailbreaks.
+---
+{% assign t = site.data.text.research %}
+<section class="intro">
+  <h1 class="sr">Research</h1>
+  {{ t.body | markdownify }}
+</section>
+
+<section>
+  <h2 class="sr">Papers</h2>
+{% include timeline-papers.html %}
+</section>

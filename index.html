@@ -1,0 +1,25 @@
+---
+---
+{% assign me = site.data.profile %}{% assign t = site.data.text.home %}
+<section class="hello">
+  {{ t.body | markdownify }}
+</section>
+
+<section>
+  <h2 class="sr">{{ t.timeline.heading }}</h2>
+{% include timeline.html recent=t.timeline.recent_years %}
+  <p class="more">{{ t.timeline.more | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <dl>
+    {%- for c in me.contact %}
+    <dt>{{ c.label }}</dt><dd><a href="{{ c.url }}">{{ c.text }}</a></dd>
+    {%- endfor %}
+    <dt>Office</dt><dd>{{ me.office | join: "<br>" }}</dd>
+    {%- if site.data.recommendation.firebase.api_key != "" %}
+    <dt>Former students</dt><dd><a href="{{ '/recommendation' | relative_url }}">{{ t.recommendation }}</a></dd>
+    {%- endif %}
+  </dl>
+</section>

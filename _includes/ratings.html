@@ -1,0 +1,49 @@
+{%- comment %}
+Student ratings from ratings.yml, oldest semester first: a line with my average score each
+semester, weighted by how many students answered,
+which also sets the size of the dot, and the share who nominated me for a
+teaching award. Each column has a tooltip and
+picks its semester on the timeline below (see teaching.html).
+Entries with `dept` also draw the department average. The plot runs from 3.5 to 5.
+{% endcomment %}
+{%- assign words = site.data.text.teaching.ratings %}
+{%- assign rs = site.data.ratings %}{% assign terms = rs | map: "term" | uniq | reverse %}{% assign dept = rs.first.dept %}
+{%- assign mine = "" | split: "" %}{% assign theirs = "" | split: "" %}{% assign shares = "" | split: "" %}{% assign answers = "" | split: "" %}
+{%- for term in terms %}
+  {%- assign rows = rs | where: "term", term %}{% assign score = 0 %}{% assign average = 0 %}{% assign nominated = 0 %}{% assign answered = 0 %}
+  {%- for r in rows %}
+    {%- assign x = r.score | times: r.answered %}{% assign score = score | plus: x %}
+    {%- assign x = r.dept | times: r.answered %}{% assign average = average | plus: x %}
+    {%- assign nominated = nominated | plus: r.nominated %}{% assign answered = answered | plus: r.answered %}
+  {%- endfor %}
+  {%- assign x = score | times: 1.0 | divided_by: answered %}{% assign mine = mine | push: x %}
+  {%- assign x = average | times: 1.0 | divided_by: answered %}{% assign theirs = theirs | push: x %}
+  {%- assign x = nominated | times: 100.0 | divided_by: answered | round %}{% assign shares = shares | push: x %}{% assign answers = answers | push: answered %}
+{%- endfor %}
+<div class="ratings" style="--terms: {{ terms.size }}">
+  <div class="plot" aria-hidden="true">
+    <p><span class="key">{{ words.mine }} {{ words.scale }}</span>{% if dept %} <span class="key dept">{{ words.department }}</span>{% endif %} <span class="key dots"><i></i><i></i><i></i>{{ words.answers }}</span></p>
+    <svg viewBox="0 0 {{ terms.size }} 1.5" preserveAspectRatio="none">
+      {%- if dept %}<polyline class="dept" points="{% for s in theirs %}{{ forloop.index | minus: 0.5 }},{{ 5 | minus: s }} {% endfor %}"/>{% endif %}
+      <polyline points="{% for s in mine %}{{ forloop.index | minus: 0.5 }},{{ 5 | minus: s }} {% endfor %}"/>
+    </svg>
+  </div>
+{%- assign before = "" %}
+{%- for term in terms %}
+  {%- assign year = term | split: " " | first %}{% assign sem = term | remove_first: year | strip %}
+  {%- assign name = sem | replace: "S1", "Semester 1" | replace: "S2", "Semester 2" %}
+  {%- assign score = mine[forloop.index0] %}{% assign average = theirs[forloop.index0] %}
+  <a href="#{{ term | slugify }}" style="--col: {{ forloop.index }}">
+    <span aria-hidden="true" class="score{% if dept and score < average %} under{% endif %}" style="--at: {{ score | minus: 3.5 | divided_by: 1.5 | times: 100 | round: 1 }}%; --n: {{ answers[forloop.index0] }}"><b>{{ score | round: 1 }}</b></span>
+    <span class="when"><b>{% if year != before %}{{ year | remove: "AY" | replace: "/", "/<wbr>" }}{% endif %}</b><span aria-hidden="true">{{ sem | replace: "Special Term", "ST" }}</span><span class="sr">{{ name }}, {{ year }}</span></span>
+    <span class="tip{% if forloop.index > 7 %} left{% endif %}">
+      <span class="title" aria-hidden="true">{{ name }}, {{ year | remove: "AY" }}</span>
+      <span><b>{{ score | round: 1 }}</b> {{ words.mine | downcase }}</span>
+      {%- if dept %}<span><b>{{ average | round: 1 }}</b> {{ words.department | downcase }}</span>{% endif %}
+      <span><b>{{ shares[forloop.index0] }}%</b> {{ words.nominations | downcase }}</span>
+      <span><b>{{ answers[forloop.index0] }}</b> {{ words.answers | downcase }}</span>
+    </span>
+  </a>
+  {%- assign before = year %}
+{%- endfor %}
+</div>

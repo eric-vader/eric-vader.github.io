@@ -1,61 +1,30 @@
-title: "Dr. Eric Han"
-description: A PhD's resume, Research Notes and Teaching Notes.
+title: Eric Han
+description: Eric Han is a Lecturer at the NUS School of Computing. Courses in machine learning and software engineering, and research in Bayesian optimization and machine learning security.
 author: Eric Han
-url: "https://eric-han.com"
+url: https://eric-han.com
 baseurl: ""
+lang: en
 
-logo: eh.png
+image: /assets/social.png
 social:
   name: Eric Han
   links:
-    - https://sg.linkedin.com/in/eric-han-lw
+    - https://www.linkedin.com/in/eric-han-lw/
     - https://github.com/eric-vader
-    - https://bitbucket.org/eric_vader
 
 defaults:
-  -
-    scope:
-      path: "*"
+  - scope:
+      path: ""
     values:
-      layout: "default"
-
-markdown: kramdown
-#ins_logo: "./NUS_logo.jpg"
-mathjax: true
-
-favicon: yes
-
-footer: yes
-footer_url: "https://github.com/ankitsultana"
-footer_text: "Page design by Ankit Sultana"
-
-sass:
-    style: compressed
-    sass_dir: _sass
+      layout: default
+      image: /assets/social.png
 
 nav:
- - name: "About"
-   link: ""
- - name: "Contact"
-   link: "contact"
- - name: "Research"
-   link: "research"
- - name: "Teaching"
-   link: "teaching"
-#  - name: "Gallery"
-#    link: "gallery"
-
-collections:
-  steps:
-    title: Steps
-    output: false
-  research:
-    title: Research
-    output: false
+  - { name: Teaching, link: /teaching }
+  - { name: Research, link: /research }
+  - { name: Background, link: /background }
 
 plugins:
   - jekyll-seo-tag
 
-img_path: img
-
-# whitelist: [jekyll-analytics]
+exclude: [README.md, LICENSE, Gemfile, Gemfile.lock, bin, jekyll.yml, vendor, firebase]

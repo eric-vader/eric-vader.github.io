@@ -1,0 +1,202 @@
+@font-face { font-family: Mona; src: url(../fonts/mona-sans-latin-wdth-normal.woff2) format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
+
+/* One text size and one letter width everywhere, set on body. Emphasis is bold or blue, never a new size. */
+/* NUS Blue leads: the line, course codes, links and buttons. The rest is neutral. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #15181d);
+  --ink: light-dark(#1b1f24, #e8eaed);
+  --quiet: light-dark(#59616a, #a3abb5);
+  --line: light-dark(#d5dae0, #343b44);
+  --blue: light-dark(#003d7c, #7db2ee);    /* NUS Blue, for links and lines */
+  --fill: light-dark(#003d7c, #3273bb);    /* the same blue behind white text */
+  --tint: light-dark(#dbe7f4, #24405f);
+  --soft: light-dark(#eef1f4, #272d35);
+  --pale: light-dark(#a9c6e4, #2c4a6b);
+  --bad: light-dark(#b3261e, #ff9a90);
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 20px; }
+body { margin: 0 auto; max-width: 1072px; padding: 0 clamp(20px, 5vw, 56px); background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 Mona, system-ui, sans-serif; font-stretch: 88%; }
+h1, h2, h3, button { font-size: inherit; font-stretch: inherit; font-weight: 700; }
+h1, h2 { line-height: 1.6; margin: 0 0 1em; }
+p { margin: 0 0 1em; max-width: 64ch; }
+a { color: inherit; text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: .22em; }
+a:hover { color: var(--blue); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+strong { font-weight: 700; }
+section { padding: 0 0 clamp(48px, 7vw, 80px); }
+section > :last-child { margin-bottom: 0; }
+.quiet, dt { color: var(--quiet); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[hidden] { display: none !important; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 9; background: var(--bg); padding: 10px 14px; }
+
+.top { display: flex; justify-content: space-between; gap: 0 28px; padding: 20px 0 clamp(20px, 4vw, 48px); }
+.top nav { display: flex; gap: 0 28px; }
+.top a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.top nav [aria-current] { font-weight: 700; color: var(--blue); }
+.top a:hover, .top nav [aria-current] { text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: .4em; }
+.mark { display: block; fill: currentColor; }
+.mark .out { fill: var(--blue); }
+
+.id { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 24px; text-align: left; }
+/* Everything outside the timelines is centered, so that no page leans to one side */
+.hello, .intro { text-align: center; } .hello > p, .intro > p { margin-inline: auto; text-wrap: balance; }
+.login, .write, .requests { margin-inline: auto; } .write, .requests { max-width: 640px; text-align: left; }
+.write button { display: block; margin-inline: auto; } #mine > p, #sent, .write .hint { text-align: center; max-width: none; }
+.more { max-width: none; text-align: center; }
+#contact h2 { text-align: center; } #contact dl { max-width: 24rem; margin-inline: auto; } #contact dd { text-align: right; }
+.id img { flex: none; width: 84px; height: 84px; object-fit: cover; border-radius: 50%; }
+.id p { color: var(--quiet); line-height: 1.45; margin: 0; }
+.id h1 { line-height: 1.45; margin: 0; }
+.intro, .hello { padding-bottom: clamp(32px, 4vw, 48px); }
+
+/* The timeline: year, line, semester, entries. The year and semester sit the same
+   distance from the line. */
+.timeline { --gap: 22px; display: grid; grid-template-columns: max-content max-content minmax(0, 1fr); row-gap: 32px; }
+.timeline > li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+.timeline h3, .timeline dt { line-height: 48px; }
+.timeline h3 { margin: 0; padding-right: var(--gap); }
+.timeline dt { scroll-margin-top: 20px; } .timeline dt:target { font-weight: 700; color: var(--ink); }
+.timeline dl { grid-column: 2 / -1; grid-template-columns: subgrid; gap: 0; border-left: 3px solid var(--blue); }
+.timeline dt { padding: 0 32px 0 var(--gap); }
+.timeline dt:not(:first-of-type), .timeline dt:not(:first-of-type) + dd, .entry + .entry { border-top: 1px solid var(--line); }
+.tag { display: flex; max-width: none; min-height: 0; margin: 0; padding: 0; font-weight: 400; line-height: 24px; }
+.tag > b { flex: none; width: 8rem; padding: 12px 0; font-weight: 700; color: var(--blue); }
+.tag > span { flex: 1; position: relative; display: flex; justify-content: space-between; gap: 0 20px; padding: 12px 34px 12px 0; }
+.tag i { flex: none; font-style: normal; color: var(--quiet); }
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+/* The plus, which loses its upright when open */
+summary > span::before, summary > span::after { content: ""; position: absolute; right: 2px; top: 23px; width: 12px; height: 2px; background: var(--quiet); }
+summary > span::after { transform: rotate(90deg); transition: transform .15s; }
+[open] > summary > span::after { transform: none; }
+summary:hover > span::before, summary:hover > span::after { background: var(--blue); }
+summary:hover > span > span { text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: .22em; }
+.entry > div { padding: 0 34px 18px 8rem; line-height: 1.55; }
+/* Opening an entry swaps its label for its logo, in the same spot. Logos are drawn for white, so dark mode adds a white plate. */
+.tag > b { position: relative; }
+.logo { display: none; position: absolute; top: calc(24px + var(--y, 0px)); left: var(--x, 0px); transform: translateY(-50%); }
+.logo img { display: block; }
+[open] .logo { display: block; }
+[open] b > span:has(+ .logo) { opacity: 0; }
+@media (prefers-color-scheme: dark) { .logo { left: 0; padding: 5px 8px; background: #fff; border-radius: 4px; } }
+/* Side by side, labels and logos sit flush right, next to their titles. On a phone they stay left, above the text. */
+@media (min-width: 761px) {
+  .tag > b { padding-right: 24px; text-align: right; }
+  .logo { left: auto; right: calc(24px - var(--right, 0px)); }
+}
+.entry > div p { margin: 0 0 6px; } .entry > div p:last-child { margin: 0; }
+.more { margin-top: 32px; }
+
+.links { display: flex; flex-wrap: wrap; gap: 0 22px; }
+dl { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 8px 0; margin: 0; }
+dd { margin: 0; }
+
+/* What I did in a course, in two columns: lectures first and in blue, then the rest */
+.pill { display: inline-block; min-width: 5.5rem; padding: 0 10px; border-radius: 12px; background: var(--soft); line-height: 24px; text-align: center; color: var(--quiet); white-space: nowrap; }
+.pill.lecture { background: var(--tint); color: var(--blue); }
+.tag .pills { display: grid; grid-template-columns: repeat(2, 5.5rem); gap: 6px; align-items: start; }
+.pill b { margin-left: 3px; font-weight: 400; color: var(--ink); }
+.tag .scored { grid-template-columns: repeat(2, 7.25rem); }
+.pill:first-child:not(.lecture, :has(~ .pill)) { grid-column: 2; }
+
+/* A course's responses and nominations: a tooltip on its ratings, above them so that it never hides the next row.
+   Touch screens get the same numbers as a table in the opened entry, as does an entry with nothing else to show. */
+.tag .pills { position: relative; }
+.tag .numbers { width: max-content; top: auto; bottom: calc(100% + 8px); left: auto; right: 0; grid-template-columns: auto repeat(var(--roles), auto); gap: 0 20px; }
+.tag .numbers > * { white-space: nowrap; } .tip.numbers b { min-width: 0; }
+.tag:focus-visible .numbers { display: grid; }
+@media (hover: hover) {
+  .tag .pills:hover .numbers { display: grid; }
+  .scored:hover .pill { box-shadow: 0 0 0 1px var(--blue); }
+  .figures:not(:only-child) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+}
+.figures { border-collapse: collapse; margin: 0 0 14px; line-height: 32px; } .figures:last-child { margin: 0; }
+.figures th, .figures td { padding: 0 14px 0 0; white-space: nowrap; font-weight: 400; text-align: left; }
+.figures th { color: var(--quiet); } .figures:not(.two) thead { display: none; }
+
+/* A student's comment, on the same soft grey as the pills */
+blockquote { margin: 0; padding: 14px 20px 14px 30px; border-radius: 12px; background: var(--soft); text-wrap: pretty; }
+p + blockquote { margin-top: 10px; }
+blockquote::before, blockquote::after { font-weight: 700; color: var(--blue); }
+blockquote::before { content: "\201c"; float: left; margin-left: -.6rem; } blockquote::after { content: "\201d"; margin-left: 2px; }
+
+/* Student ratings: a column per semester under one line, each a link to that semester on the timeline */
+.ratings { --high: 230px; --dot: 1.8px; --key: 24px; display: grid; grid-template-columns: repeat(var(--terms), minmax(0, 1fr)); margin: 24px 0 0; padding: 0; border: 0; }
+.plot { grid-area: 1 / 1 / 2 / -1; } .plot p { display: flex; justify-content: center; gap: 0 28px; height: var(--key); margin: 0 0 32px; max-width: none; line-height: 24px; }
+.plot svg { display: block; width: 100%; height: var(--high); overflow: visible; }
+.plot polyline { fill: none; stroke: var(--blue); stroke-width: 2.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.plot .dept { stroke: var(--quiet); stroke-width: 1.5px; stroke-dasharray: 6 4; }
+.key::before { content: ""; display: inline-block; width: 24px; margin-right: 8px; border-top: 3px solid var(--blue); vertical-align: middle; } .key.dept::before { border-top: 2px dashed var(--quiet); }
+.key.dots::before { display: none; } .key i { display: inline-block; width: var(--w, 8px); height: var(--w, 8px); margin-right: 4px; border-radius: 50%; background: var(--blue); vertical-align: middle; } .key i:nth-child(2) { --w: 13px; } .key i:nth-child(3) { --w: 18px; margin-right: 8px; }
+.ratings a { text-decoration: none; color: inherit; grid-area: 1 / var(--col); position: relative; z-index: 1; margin-top: calc(var(--key) + 12px); padding: 20px 0 10px; text-align: center; cursor: pointer; }
+.score { display: block; position: relative; height: var(--high); }
+.score { --size: max(8px, calc(var(--dot) * sqrt(var(--n)))); }
+.score::after { content: ""; position: absolute; left: 50%; bottom: var(--at); width: var(--size); height: var(--size); border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 2px var(--bg); transform: translate(-50%, 50%); }
+.score b { position: absolute; z-index: 1; left: 50%; bottom: calc(var(--at) + var(--size) / 2 + 4px); padding: 0 2px; background: var(--bg); transform: translateX(-50%); line-height: 20px; font-weight: 700; }
+.score.under b { bottom: calc(var(--at) - var(--size) / 2 - 24px); }
+.when { padding-top: 16px; }
+.when { display: block; line-height: 22px; } .when > span { color: var(--quiet); }
+.when b { display: block; height: 22px; font-weight: 700; white-space: nowrap; }
+.ratings a:hover { box-shadow: inset 0 -3px var(--pale); }
+.ratings [aria-pressed=true], .ratings [aria-pressed=true]:hover { box-shadow: inset 0 -3px var(--blue); } .ratings [aria-pressed=true] .when, .ratings [aria-pressed=true] .when > span { color: var(--blue); font-weight: 700; }
+.timeline.one dt, .timeline.one dt:not(:first-of-type) + dd { border-top: 0; }
+.ratings a:focus-visible { outline: 3px solid var(--blue); outline-offset: -1px; }
+/* Hovering or tabbing to a semester shows its numbers beside the point; the timeline has them for each class */
+.tip { display: none; position: absolute; z-index: 2; top: 8px; left: calc(100% + 4px); padding: 12px 16px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); box-shadow: 0 4px 16px light-dark(rgb(0 61 124 / .12), rgb(0 0 0 / .5)); line-height: 24px; text-align: left; white-space: nowrap; pointer-events: none; }
+.tip.left { left: auto; right: calc(100% + 4px); }
+.tip > span { display: block; color: var(--quiet); } .tip b { display: inline-block; min-width: 2.75rem; font-weight: 700; color: var(--ink); }
+.tip > .title { font-weight: 700; color: var(--ink); }
+.ratings a:hover, .ratings a:focus-visible { z-index: 2; }
+.ratings a:focus-visible .tip { display: block; }
+@media (hover: hover) { .ratings a:hover .tip { display: block; } .ratings:has(a:hover) a:not(:hover) .tip { display: none; } }
+.ratings a:hover .score::before, .ratings a:focus-visible .score::before, .ratings [aria-pressed=true] .score::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px solid var(--line); }
+
+/* Recommendation login and inbox */
+button { font: inherit; font-weight: 700; line-height: 1.2; min-height: 46px; padding: 10px 18px; border: 1px solid var(--fill); border-radius: 4px; background: var(--fill); color: #fff; cursor: pointer; }
+button:hover { background: color-mix(in srgb, var(--fill) 85%, #000); }
+button:disabled { opacity: .5; cursor: default; }
+button.line, button.line:hover { background: none; border-color: var(--blue); color: var(--blue); }
+button.text, button.text:hover { background: none; border: 0; padding: 0 4px; color: var(--blue); text-decoration: underline; font-weight: 400; }
+.field { display: flex; flex-direction: column; }
+.field label { font-weight: 700; }
+.login input, .write textarea, .field select, .field textarea { font: inherit; color: inherit; width: 100%; min-height: 46px; padding: 9px 12px; border: 1px solid light-dark(#81888f, #7d858f); border-radius: 4px; background: var(--bg); }
+textarea { resize: vertical; }
+.login { max-width: 400px; } .login button { width: 100%; }
+.login form { display: grid; gap: 8px; } .login input + button { margin-top: 6px; }
+.or { text-align: center; color: var(--quiet); margin: 14px 0 6px; }
+#login-status { margin: 18px 0 0; }
+.write { max-width: 640px; } .write label { display: block; font-weight: 700; margin-bottom: 12px; }
+.hint { color: var(--quiet); margin: 8px 0 16px; }
+#mine-status { margin: 18px 0 0; } #sent { margin: 40px 0 0; }
+.requests li { padding: 20px 0; }
+.requests:empty { display: none; }
+.message { white-space: pre-wrap; overflow-wrap: anywhere; }
+.answer { display: grid; gap: 16px; max-width: 640px; }
+
+.foot { display: flex; justify-content: center; padding: 16px 0 40px; color: var(--quiet); }
+.foot p { margin: 0; max-width: none; }
+.foot p:last-child { display: flex; flex-wrap: wrap; gap: 0 20px; }
+
+@media (max-width: 760px) {
+  .top nav { gap: 0 22px; }
+  .timeline { display: block; }
+  .timeline > li { display: block; margin-bottom: 32px; }
+  .timeline h3 { line-height: 32px; margin-bottom: 4px; }
+  .timeline dl { display: block; padding-left: 16px; }
+  .timeline dt { padding: 0; line-height: 32px; }
+  .timeline dt:not(:first-of-type) { padding-top: 8px; } .timeline dt:not(:first-of-type) + dd { border: 0; }
+  .tag > b { width: 7.5rem; }
+  .tag > span { display: block; } .tag i { display: block; }
+  .tag .pills { display: flex; flex-wrap: wrap; margin-top: 4px; } .pill { flex: none; min-width: 0; padding: 0 8px; }
+  .entry > div { padding-left: 0; }
+  .ratings { --high: 190px; --dot: 1.2px; --key: 72px; } .ratings:not(:has(.dept)) { --key: 48px; } .plot p { flex-direction: column; align-items: center; } .score b, .when { font-stretch: 75%; letter-spacing: -.02em; }
+  .when b { width: min-content; height: 36px; margin: 0 auto; line-height: 18px; white-space: normal; }
+}
+@media (max-width: 380px) { #contact dl { grid-template-columns: 7rem minmax(0, 1fr); } .top nav { gap: 0 16px; } }
+@media print { .top nav, .foot, button { display: none; } }

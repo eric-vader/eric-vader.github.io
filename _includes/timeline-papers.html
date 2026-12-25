@@ -1,0 +1,25 @@
+{%- comment %} The Research timeline: papers.yml by the year at the end of each `venue`, newest first. {% endcomment %}
+{%- assign years = "" | split: "" %}
+{%- for p in site.data.papers %}{% assign y = p.venue | split: " " | last %}{% assign years = years | push: y %}{% endfor %}
+{%- assign years = years | uniq %}{% assign kinds = "Paper,Thesis" | split: "," %}
+<ol class="timeline">
+{%- for year in years %}
+  <li>
+    <h3>{{ year }}</h3>
+    <dl>
+      {%- for kind in kinds %}
+      {%- capture entries %}
+        {%- for p in site.data.papers %}{% assign y = p.venue | split: " " | last %}{% assign k = "Paper" %}{% if p.short == "PhD" %}{% assign k = "Thesis" %}{% endif %}
+        {%- if y == year and k == kind %}
+        {% include timeline-paper.html paper=p %}
+        {%- endif %}{% endfor %}
+      {%- endcapture %}
+      {%- if entries contains "<details" %}
+      <dt>{{ kind }}</dt>
+      <dd>{{ entries }}</dd>
+      {%- endif %}
+      {%- endfor %}
+    </dl>
+  </li>
+{%- endfor %}
+</ol>

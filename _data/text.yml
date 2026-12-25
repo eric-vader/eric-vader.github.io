@@ -1,0 +1,39 @@
+# The words on each page. A `body` takes Markdown: leave a blank line between
+# paragraphs, and write links as [words](/address).
+
+home:
+  # The openings of the Teaching and Research excerpts below, as one paragraph
+  body: |
+    My core belief is that genuine [learning](/teaching) begins when students step out of the black box: they derive the algorithm, build the model, and write the system themselves. My [research](/research) interest lies in scaling machine learning models to higher dimensions and large datasets, and in making them robust.
+  timeline:
+    heading: Courses and papers
+    recent_years: 2   # the Teaching and Research pages show every year
+    more: See all my [teaching](/teaching) and [research](/research).
+  # Shown once the login is on, see recommendation.yml
+  recommendation: Ask for a recommendation
+
+teaching:
+  # An excerpt from my teaching philosophy statement, word for word
+  body: |
+    My core belief is that genuine learning begins when students step out of the black box. When the physicist Richard Feynman died, his blackboard read: “What I cannot create, I do not understand.” My courses hold students to the same standard: they derive the algorithm, build the model, and write the system themselves. Understanding earned this way outlasts any single course and equips students to weather technological change.
+  timeline: Courses by semester
+  ratings:
+    heading: Student ratings
+    mine: Student rating
+    scale: / 5
+    department: Department average
+    nominations: Award nominations
+    answers: Responses
+    all: Show all semesters
+
+research:
+  # An excerpt from my research statement (2024)
+  body: |
+    My primary research interest lies in scaling Machine Learning (ML) models to accommodate higher dimensions and large datasets, with a particular focus on scaling Bayesian Optimization. In addition, I am also interested in addressing robustness in ML systems, exploring how these models can remain effective and reliable under various operational conditions and adversarial scenarios.
+
+background:
+  timeline: Experience, education, awards and service
+  body: |
+    I run CS-Revision, a summer programme that helps computing students go over programming again after their first year.
+
+    [Download my full CV](/misc/cv.pdf) (PDF)

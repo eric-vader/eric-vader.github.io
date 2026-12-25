@@ -1,0 +1,23 @@
+# The recommendation page (/recommendation) and your inbox (/inbox).
+#
+# Students log in with Telegram or an emailed link, then write you one message.
+# Messages are stored in Firebase, where only you can read them all. To turn it
+# on, follow firebase/README.md and fill in the settings below. None of them is
+# a secret.
+#
+# While api_key is empty, the site doesn't link to the page.
+firebase:
+  api_key: ""
+  project_id: ""
+telegram_client_id: ""   # a number, from BotFather. Leave empty for email only.
+provider_id: oidc.telegram
+
+heading: Ask for a recommendation
+closed: This isn’t open yet. For now, please ask me in person or by email.
+
+# After logging in, above the message box.
+prompt: Tell me your full name, the course you took with me, what the recommendation is for, and when it’s due.
+privacy: Only I can read what you send, and you can delete it at any time.
+sent: Sent. I’ll reply here, so come back and check.
+
+keep_days: 180   # opening the inbox deletes answered requests older than this

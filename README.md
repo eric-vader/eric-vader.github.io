@@ -1,60 +1,51 @@
-# Researcher
+# eric-han.com
 
-### [Demo Website](http://ankitsultana.com/researcher)
+Personal website of Eric Han. GitHub Pages builds it with Jekyll from `master`.
 
-A clean, single column, monospace resume template built for jekyll
+## Update the content
 
-### Installation
+Courses, papers, history and student ratings come from the full record, which
+is also what the CV is built from. It lives in the private dossier repository, in
+`record/`. Edit it there and run `make site`: that writes only the entries
+marked `site: true` into `_data/` here, and rebuilds the public CV, `misc/cv.pdf`. This repository is public, so nothing
+hidden should be added to it.
 
-Simply fork the repository and edit away.
+The rest you edit here. You can do it in the browser: open the file on GitHub,
+press the pencil, edit, commit to `master`. GitHub rebuilds the site by itself.
+If a file has a mistake in it, the build fails and the site stays as it was.
 
-#### Installation via remote themes
+| To change | Edit |
+|---|---|
+| Name, photo, contact details, office | `_data/profile.yml` |
+| The words on every page | `_data/text.yml` |
+| Courses | `record/courses.yml` in the dossier, then `make site` |
+| Papers | `record/papers.yml` in the dossier, then `make site` |
+| Experience, education, awards, service | `record/history.yml` in the dossier, then `make site` |
+| Recommendation page: wording and login settings | `_data/recommendation.yml` |
+| Student ratings | `record/ratings.yml` in the dossier, then `make site` |
+| Logos in opened timeline entries | `_data/logos.yml` |
+| Menu, search-engine title and description | `_config.yml` |
 
-* Just setting `remote_theme: ankitsultana/researcher@gem` in `_config.yml` should work. Although in that case, I am not sure how
-you would build your site locally for testing. If you know how, open up an issue and let me know.
-* For more info, [refer this](https://blog.github.com/2017-11-29-use-any-theme-with-github-pages/).
+If a value contains a colon followed by a space, or starts with a symbol, put
+it in quotes.
 
-### Customization
+## Run it locally
 
-* You can edit the `.md` (markdown) files as you see fit. You can also add some other markdown file, say `foo.md` in the root directory of the repository. It will then be accessible like so `{{ url of your website }}/foo`.
-
-* You can of course remove `contact.md` if you don't want it
-
-* To set the heading, edit the `title` variable in `_config.yml`
-
-* To edit the `links` mentioned on the navigation bar, you can edit `_config.yml`. For example:
-
-```
-nav:
- - name: "About"
-   link: "/researcher/"
- - name: "Resume"
-   link: "resume.pdf"
- - name: "Contact"
-   link: "contact"
-```
-
-* You can change the accent (color of hyperlinks) by editing the `accent` variable in `_sass/vars.scss`
-
-* You can setup google analytics, by setting `tracking_id` in `_config.yml`
-
-* To add a profile picture, make sure to give the image tag the class `profile-picture`. In other words,do it like so:
-
-```html
-<img class="profile-picture" src="sherlock.jpg">
+```sh
+bundle install
+bundle exec jekyll serve    # http://localhost:4000
 ```
 
-* You can remove/customize the footer as you like by setting the
-appropriate variables in `_config.yml`
+## Change the design
 
-* (New in v1.2.0) You can add institute logo at the top, by setting `ins_logo` in `_config.yml`. If you want
-to adjust the logo's size, try setting `max-height` in `#ins-logo` in file `./_sass/_style.scss` to the desired
-value
+| To change | Edit |
+|---|---|
+| Layout of a page | `index.html`, `teaching.html`, `research.html`, `background.html`, `recommendation.html` |
+| The EH mark | `_includes/mark.html`, and `favicon.svg` with the PNG icons made from it |
+| Colours, type and spacing | `assets/css/site.css` |
+| Login, stored requests and your inbox | `firebase/README.md` has the setup; code is in `assets/js/recommendation.js`, `requests-store.js` and `inbox.js` |
 
-![Institute Logo Image Sample](https://github.com/ankitsultana/assets/raw/master/ins-logo-sample.png)
+`teaching/`, `research/`, `publications/` and `misc/` hold files that slides and
+other sites link to. Keep their paths.
 
-**Note:** Customizing the accent color might cause merge conflicts if you later try to merge from `bk2dcradle/researcher` to fetch updates/patches etc. (applicable only if you have forked).
-
-### License
-
-[GNU GPL v3](https://github.com/bk2dcradle/researcher/blob/gh-pages/LICENSE)
+The font is self-hosted under the SIL Open Font License (`assets/fonts/`).
