@@ -20,7 +20,7 @@ teaching:
     mine: Student rating
     scale: out of 5
     department: Department average
-    nominations: award nominations
+    nominations: Award nominations
     answers: Responses
     all: Show all semesters
 

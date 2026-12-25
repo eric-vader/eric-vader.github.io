@@ -40,7 +40,7 @@ Entries with `dept` also draw the department average. The plot runs from 3.5 to 
       <span class="title" aria-hidden="true">{{ name }}, {{ year | remove: "AY" }}</span>
       <span><b>{{ score | round: 1 }}</b> {{ t.mine | downcase }}</span>
       {%- if dept %}<span><b>{{ average | round: 1 }}</b> {{ t.department | downcase }}</span>{% endif %}
-      <span><b>{{ shares[forloop.index0] }}%</b> {{ t.nominations }}</span>
+      <span><b>{{ shares[forloop.index0] }}%</b> {{ t.nominations | downcase }}</span>
       <span><b>{{ answers[forloop.index0] }}</b> {{ t.answers | downcase }}</span>
     </span>
   </a>
