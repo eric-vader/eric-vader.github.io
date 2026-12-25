@@ -44,7 +44,12 @@ section > :last-child { margin-bottom: 0; }
 
 .hello > p { font-size: var(--large); line-height: 1.45; max-width: 34em; text-wrap: pretty; }
 .id { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 24px; text-align: left; }
-.hello { text-align: center; } .hello > p { margin-inline: auto; text-wrap: balance; }
+/* Everything outside the timelines is centered, so that no page leans to one side */
+.hello, .intro { text-align: center; } .hello > p, .intro > p { margin-inline: auto; text-wrap: balance; }
+.login, .write, .requests { margin-inline: auto; } .write, .requests { max-width: 640px; text-align: left; }
+.write button { display: block; margin-inline: auto; } #mine > p, #sent, .write .hint { text-align: center; max-width: none; }
+.more { max-width: none; text-align: center; }
+#contact h2 { text-align: center; } #contact dl { width: fit-content; margin-inline: auto; }
 .id img { flex: none; width: 84px; height: 84px; object-fit: cover; border-radius: 50%; }
 .id p { color: var(--quiet); line-height: 1.45; margin: 0; }
 .id h1 { line-height: 1.4; font-weight: 650; letter-spacing: 0; margin: 0; }
@@ -97,7 +102,7 @@ dd { margin: 0; }
 
 /* Student ratings: a column per semester under one line, each a link to that semester on the timeline */
 .ratings { --high: 230px; --dot: 1.8px; display: grid; grid-template-columns: repeat(var(--terms), minmax(0, 1fr)); margin: 24px 0 0; padding: 0; border: 0; font-stretch: 88%; }
-.plot { grid-area: 1 / 1 / 2 / -1; } .plot p { display: flex; gap: 24px; height: 24px; margin: 0 0 32px; max-width: none; line-height: 24px; }
+.plot { grid-area: 1 / 1 / 2 / -1; } .plot p { display: flex; justify-content: center; gap: 24px; height: 24px; margin: 0 0 32px; max-width: none; line-height: 24px; }
 .plot svg { display: block; width: 100%; height: var(--high); overflow: visible; }
 .plot polyline { fill: none; stroke: var(--blue); stroke-width: 2.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .plot .dept { stroke: var(--quiet); stroke-width: 1.5px; stroke-dasharray: 6 4; }
@@ -152,6 +157,8 @@ textarea { resize: vertical; }
 /* With room beside it, the menu sits halfway down the right margin, and the content stays in the middle of the screen */
 @media (min-width: 1100px) {
   body { max-width: 1280px; padding: 0 160px; }
+  .top { justify-content: center; }
+  .foot { flex-direction: column; align-items: center; }
   .top nav { position: fixed; z-index: 1; top: 50%; right: max(24px, calc(50vw - 616px)); flex-direction: column; border-right: 1px solid var(--line); transform: translateY(-50%); }
   .top nav a { justify-content: flex-end; min-height: 36px; margin-right: -1px; padding-right: 14px; border-right: 3px solid transparent; color: var(--quiet); }
   .top nav a:hover { border-color: var(--pale); color: var(--ink); text-decoration: none; }
