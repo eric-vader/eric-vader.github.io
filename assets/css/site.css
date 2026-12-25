@@ -72,11 +72,11 @@ summary:hover > span > span { text-decoration: underline; text-decoration-color:
 .entry > div { padding: 0 34px 18px 8rem; line-height: 1.55; }
 /* Opening an entry swaps its label for its logo, in the same spot. Logos are drawn for white, so dark mode adds a white plate. */
 .tag > b { position: relative; }
-.logo { display: none; position: absolute; top: 24px; left: 0; transform: translateY(-50%); }
+.logo { display: none; position: absolute; top: calc(24px + var(--y, 0px)); left: var(--x, 0px); transform: translateY(-50%); }
 .logo img { display: block; }
 [open] .logo { display: block; }
 [open] b > span:has(+ .logo) { opacity: 0; }
-@media (prefers-color-scheme: dark) { .logo { padding: 5px 8px; background: #fff; border-radius: 4px; } }
+@media (prefers-color-scheme: dark) { .logo { left: 0; padding: 5px 8px; background: #fff; border-radius: 4px; } }
 .entry > div p { margin: 0 0 6px; } .entry > div p:last-child { margin: 0; }
 .more { margin-top: 32px; }
 
