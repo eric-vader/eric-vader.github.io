@@ -22,7 +22,7 @@ Entries with `dept` also draw the department average. The plot runs from 3.5 to 
 {%- endfor %}
 <div class="ratings" style="--terms: {{ terms.size }}">
   <div class="plot" aria-hidden="true">
-    <p><span class="key">{{ t.mine }}</span>{% if dept %} <span class="key dept">{{ t.department }}</span>{% endif %} <span class="key dots"><i></i><i></i><i></i>{{ t.feedback }}</span></p>
+    <p><span class="key">{{ t.mine }} {{ t.scale }}</span>{% if dept %} <span class="key dept">{{ t.department }}</span>{% endif %} <span class="key dots"><i></i><i></i><i></i>{{ t.answers }}</span></p>
     <svg viewBox="0 0 {{ terms.size }} 1.5" preserveAspectRatio="none">
       {%- if dept %}<polyline class="dept" points="{% for s in theirs %}{{ forloop.index | minus: 0.5 }},{{ 5 | minus: s }} {% endfor %}"/>{% endif %}
       <polyline points="{% for s in mine %}{{ forloop.index | minus: 0.5 }},{{ 5 | minus: s }} {% endfor %}"/>
@@ -41,7 +41,7 @@ Entries with `dept` also draw the department average. The plot runs from 3.5 to 
       <span><b>{{ score | round: 1 }}</b> {{ t.mine | downcase }}</span>
       {%- if dept %}<span><b>{{ average | round: 1 }}</b> {{ t.department | downcase }}</span>{% endif %}
       <span><b>{{ shares[forloop.index0] }}%</b> {{ t.nominations }}</span>
-      <span><b>{{ answers[forloop.index0] }}</b> {{ t.answers }}</span>
+      <span><b>{{ answers[forloop.index0] }}</b> {{ t.answers | downcase }}</span>
     </span>
   </a>
   {%- assign before = year %}

@@ -19,11 +19,11 @@ teaching:
   timeline: Courses by semester
   ratings:
     heading: Student ratings
-    mine: My student rating, out of 5
+    mine: Student rating
+    scale: out of 5
     department: Department average
-    feedback: Amount of feedback
     nominations: nominated me for a teaching award
-    answers: feedback forms filled in
+    answers: Responses
 
 research:
   body: |
