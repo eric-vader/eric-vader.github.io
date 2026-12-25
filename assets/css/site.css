@@ -48,7 +48,7 @@ section > :last-child { margin-bottom: 0; }
 .login, .write, .requests { margin-inline: auto; } .write, .requests { max-width: 640px; text-align: left; }
 .write button { display: block; margin-inline: auto; } #mine > p, #sent, .write .hint { text-align: center; max-width: none; }
 .more { max-width: none; text-align: center; }
-#contact h2 { text-align: center; } #contact dl { width: fit-content; margin-inline: auto; }
+#contact h2 { text-align: center; } #contact dl { max-width: 24rem; margin-inline: auto; } #contact dd { text-align: right; }
 .id img { flex: none; width: 84px; height: 84px; object-fit: cover; border-radius: 50%; }
 .id p { color: var(--quiet); line-height: 1.45; margin: 0; }
 .id h1 { line-height: 1.45; margin: 0; } .id a { font-weight: 700; color: var(--ink); text-decoration: none; } .id a:hover { color: var(--blue); }
