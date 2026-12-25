@@ -153,19 +153,19 @@ textarea { resize: vertical; }
 .foot p { margin: 0; max-width: none; }
 .foot p:last-child { display: flex; flex-wrap: wrap; gap: 0 20px; }
 
-/* With room beside it, the mark and the menu sit together halfway down the right margin */
+/* With room beside it, the mark and the menu sit together halfway down the right margin, drawn like a year of the timeline */
 @media (min-width: 1180px) {
   /* The content is in the exact middle of the screen, level with the menu; the footer stays at the bottom */
   body { display: grid; grid-template: 1fr auto minmax(auto, 1fr) / minmax(0, 1fr); box-sizing: border-box; max-width: 1312px; min-height: 100vh; padding: 0 176px; }
   main { grid-row: 2; }
   main > :last-child, main > :last-child > :last-child { margin-bottom: 0; padding-bottom: 0; }
   .foot { grid-row: 3; align-self: end; justify-content: center; padding: 28px 0 20px; }
-  .top { position: fixed; z-index: 1; top: 50%; left: min(50vw + 512px, 100vw - 160px); flex-direction: column; gap: 12px; padding: 0; transform: translateY(-50%); }
-  .top .name { padding-left: 18px; }
-  .top nav { flex-direction: column; gap: 4px; }
-  .top nav a { min-width: 128px; padding: 0 18px; border-radius: 4px; font-weight: 700; }
-  .top nav a:hover { background: var(--tint); color: var(--blue); text-decoration: none; }
-  .top nav [aria-current], .top nav [aria-current]:hover { background: var(--fill); color: #fff; text-decoration: none; }
+  .top { position: fixed; z-index: 1; top: 50%; left: min(50vw + 512px, 100vw - 160px); flex-direction: column; gap: 0; width: 136px; padding: 0 0 0 22px; border-left: 3px solid var(--blue); transform: translateY(-50%); }
+  .top .name { min-height: 56px; }
+  .top nav { flex-direction: column; gap: 0; }
+  .top nav a { min-height: 48px; border-top: 1px solid var(--line); color: var(--quiet); }
+  .top nav a:hover, .top nav [aria-current] { color: var(--blue); text-decoration: none; }
+  .top nav [aria-current] { font-weight: 700; }
 }
 @media (max-width: 760px) {
   .top nav { gap: 0 22px; }
