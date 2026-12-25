@@ -16,10 +16,8 @@ contact:
   - { label: NUS page, text: comp.nus.edu.sg/~ehan, url: "https://www.comp.nus.edu.sg/~ehan/" }
 
 office:
-  - AS6-04-27
+  - COM2-03-26
   - NUS School of Computing
-  - 11 Computing Drive
-  - Singapore 117416
 
 footer_links:
   - { text: Ask for a recommendation, url: /recommendation }
