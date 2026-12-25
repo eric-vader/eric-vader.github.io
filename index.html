@@ -2,13 +2,6 @@
 ---
 {% assign me = site.data.profile %}{% assign t = site.data.text.home %}
 <section class="hello">
-  <div class="id">
-    <img src="{{ me.photo | relative_url }}" width="84" height="84" alt="{{ me.photo_alt }}">
-    <div>
-      <h1>{{ me.name }}</h1>
-      <p>{{ me.title }}<br>{{ me.workplace }}</p>
-    </div>
-  </div>
   {{ t.body | markdownify }}
 </section>
 
