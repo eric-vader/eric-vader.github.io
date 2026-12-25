@@ -2,7 +2,7 @@
 {%- comment %} An opened entry shows a student's comment, or what I did if there isn't one. With `scores`, each role shows its rating, and with a tooltip for how many answered and how many nominated me for a teaching award. Touch screens have no tooltips, so there the opened entry shows those numbers. Never repeat there what the row or the timeline already shows; an entry with nothing to add doesn't open. {% endcomment %}
 {%- assign plain = c.code | remove: "/" %}{% assign rated = "" | split: "" %}
 {%- if include.scores %}{% assign rows = site.data.ratings | where: "term", run.term %}{% for r in rows %}{% if plain contains r.code %}{% assign rated = rated | push: r %}{% endif %}{% endfor %}{% endif %}
-{%- assign roles = run.role | split: " and " %}{% assign t = site.data.text.teaching.ratings %}
+{%- assign roles = run.role | split: " and " %}{% assign words = site.data.text.teaching.ratings %}
 {%- capture heads %}{% endcapture %}{% capture answers %}{% endcapture %}{% capture nominations %}{% endcapture %}{% assign any = 0 %}
 {%- if rated.size > 0 %}{% for role in roles %}{% assign votes = 0 %}{% assign answered = 0 %}{% for r in rated %}{% if r.role == role %}{% assign votes = votes | plus: r.nominated %}{% assign answered = answered | plus: r.answered %}{% endif %}{% endfor %}{% assign any = any | plus: votes %}
 {%- capture heads %}{{ heads }}<th scope="col">{{ role }}</th>{% endcapture %}
@@ -10,7 +10,7 @@
 {%- capture nominations %}{{ nominations }}<td>{% if votes > 0 %}{{ votes }} ({{ votes | times: 100.0 | divided_by: answered | round }}%){% elsif answered > 0 %}0{% endif %}</td>{% endcapture %}
 {%- endfor %}{% endif %}
 {%- comment %} The same numbers as a tooltip. A summary can't hold a table, so they are spans there. {% endcomment %}
-{%- capture tip %}{% if rated.size > 0 %}<span class="tip numbers" aria-hidden="true" style="--roles: {{ roles.size }}">{% if roles.size > 1 %}<span></span>{{ heads }}{% endif %}<span>{{ t.answers }}</span>{{ answers }}{% if any > 0 %}<span>{{ t.nominations }}</span>{{ nominations }}{% endif %}</span>{% endif %}{% endcapture %}
+{%- capture tip %}{% if rated.size > 0 %}<span class="tip numbers" aria-hidden="true" style="--roles: {{ roles.size }}">{% if roles.size > 1 %}<span></span>{{ heads }}{% endif %}<span>{{ words.answers }}</span>{{ answers }}{% if any > 0 %}<span>{{ words.nominations }}</span>{{ nominations }}{% endif %}</span>{% endif %}{% endcapture %}
 {%- assign tip = tip | replace: '<th scope="col">', '<span>' | replace: '</th>', '</span>' | replace: '<td>', '<b>' | replace: '</td>', '</b>' %}
 {%- capture row %}<b>{{ c.code }}</b><span><span>{{ c.name }}</span> <i class="pills{% if include.scores %} scored{% endif %}">{% for role in roles %}{% assign score = 0 %}{% assign answered = 0 %}{% for r in rated %}{% if r.role == role %}{% assign x = r.score | times: r.answered %}{% assign score = score | plus: x %}{% assign answered = answered | plus: r.answered %}{% endif %}{% endfor -%}
     <span class="pill{% if role == 'Lecture' %} lecture{% endif %}">{{ role }}{% if answered > 0 %} <b>{{ score | times: 1.0 | divided_by: answered | round: 1 }}</b>{% endif %}</span> {% endfor %}{{ tip }}</i></span>{% endcapture %}
@@ -18,8 +18,8 @@
     {%- if rated.size > 0 %}
     <table class="figures{% if roles.size > 1 %} two{% endif %}">
       <thead><tr><td></td>{{ heads }}</tr></thead>
-      <tbody><tr><th scope="row">{{ t.answers }}</th>{{ answers }}</tr>
-      {%- if any > 0 %}<tr><th scope="row">{{ t.nominations }}</th>{{ nominations }}</tr>{% endif %}</tbody>
+      <tbody><tr><th scope="row">{{ words.answers }}</th>{{ answers }}</tr>
+      {%- if any > 0 %}<tr><th scope="row">{{ words.nominations }}</th>{{ nominations }}</tr>{% endif %}</tbody>
     </table>{% endif %}
     {%- if c.note %}
     <p>{{ c.note }}</p>{% endif %}
