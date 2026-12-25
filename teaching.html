@@ -27,7 +27,6 @@ description: Courses Eric Han has taught at the NUS School of Computing since 20
     const list = courses.querySelector('.timeline'), all = document.getElementById('all');
     const show = term => {
       const needed = scrollY + innerHeight;
-      document.body.style.gridTemplateRows = `${document.getElementById('main').offsetTop}px auto minmax(auto, 1fr)`;
       list.classList.toggle('one', !!term);
       all.hidden = !term;
       for (const p of picks) p.setAttribute('aria-pressed', p.hash.slice(1) === term);

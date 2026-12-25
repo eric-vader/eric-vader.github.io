@@ -156,14 +156,14 @@ textarea { resize: vertical; }
 .foot p { margin: 0; max-width: none; }
 .foot p:last-child { display: flex; flex-wrap: wrap; gap: 0 20px; }
 
-/* With room beside it, the mark and the menu sit together halfway down the right margin, drawn like a year of the timeline */
+/* With room beside it, the mark and the menu sit in the right margin, drawn like a year of the timeline */
 @media (min-width: 1180px) {
-  /* The content is in the exact middle of the screen, level with the menu; the footer stays at the bottom */
-  body { display: grid; grid-template: 1fr auto minmax(auto, 1fr) / minmax(0, 1fr); box-sizing: border-box; max-width: 1312px; min-height: 100vh; padding: 0 176px; }
-  main { grid-row: 2; }
+  /* Every page starts at the same height, level with the menu, and grows downwards; the footer is at the bottom */
+  :root { --start: clamp(72px, 12vh, 220px); }
+  body { display: flex; flex-direction: column; max-width: 1312px; min-height: 100vh; padding: var(--start) 176px 0; }
   main > :last-child, main > :last-child > :last-child { margin-bottom: 0; padding-bottom: 0; }
-  .foot { grid-row: 3; align-self: end; justify-content: center; padding: 28px 0 20px; }
-  .top { position: fixed; z-index: 1; top: 50%; left: min(50vw + 512px, 100vw - 160px); flex-direction: column; gap: 0; width: 136px; padding: 0 0 0 22px; border-left: 3px solid var(--blue); transform: translateY(-50%); }
+  .foot { justify-content: center; margin-top: auto; padding: 72px 0 20px; }
+  .top { position: fixed; z-index: 1; top: var(--start); left: min(50vw + 512px, 100vw - 160px); flex-direction: column; gap: 0; width: 136px; padding: 0 0 0 22px; border-left: 3px solid var(--blue); }
   .top .name { min-height: 56px; }
   .top nav { flex-direction: column; gap: 0; }
   .top nav a { min-height: 48px; border-top: 1px solid var(--line); color: var(--quiet); }
