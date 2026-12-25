@@ -11,7 +11,7 @@ and the site stays as it was.
 
 | To change | Edit |
 |---|---|
-| Name, post, photo, contact details, office, current term | `_data/profile.yml` |
+| Name, photo, contact details, office | `_data/profile.yml` |
 | The words on every page | `_data/text.yml` |
 | Courses | `_data/courses.yml` |
 | Papers | `_data/papers.yml` |
@@ -22,19 +22,21 @@ and the site stays as it was.
 | Menu, search-engine title and description | `_config.yml` |
 
 **New semester:** in `courses.yml`, add a line at the top of `runs` for each
-course, then set `current_term` in `profile.yml`. The home page and the
-teaching chart follow.
+course. The chart on the home
+page and the teaching page follow.
 
 ```yaml
       runs:
         - { term: AY26/27 S2, role: Lecture }
 ```
 
-**New paper:** add it at the top of `papers.yml`. The home page shows the
-first three.
+**New paper:** add it at the top of `papers.yml`. `term` and `short` put it on
+the home page chart.
 
 ```yaml
 - venue: "ICML 2027"
+  term: AY26/27 Special Term
+  short: ICML
   title: "Paper title"
   authors: "Eric Han, Co Author"
   url: "https://link-to-paper"

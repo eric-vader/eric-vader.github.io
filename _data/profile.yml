@@ -1,16 +1,11 @@
 # Who you are and how to reach you. Used in the header, home page and
-# footer. If your name or job changes, also update the title and
+# footer. If your job changes, update `home` in text.yml, and the title and
 # description in _config.yml, which search engines show.
 name: Eric Han
-role: Lecturer
-department: Department of Computer Science
 school: School of Computing
 university: National University of Singapore
 photo: /assets/eric-han.jpg
 photo_alt: Eric Han, smiling, arms folded, in a dark suit
-
-# The home page lists every course in courses.yml that has a run in this term.
-current_term: AY26/27 S1
 
 # Contact details on the home page, in this order. Add or remove lines freely.
 # For an email line: { label: Email, text: you@example.com, url: "mailto:you@example.com" }

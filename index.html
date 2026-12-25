@@ -1,7 +1,7 @@
 ---
 ---
 {% assign me = site.data.profile %}{% assign t = site.data.text.home %}
-<section class="intro">
+<section class="hello">
   <div>
     <h1>{{ me.name }}</h1>
     {{ t.body | markdownify }}
@@ -9,43 +9,22 @@
   <img src="{{ me.photo | relative_url }}" width="450" height="450" alt="{{ me.photo_alt }}">
 </section>
 
-<section class="row">
-  <h2>Teaching <span>{{ me.current_term }}</span></h2>
-  <div>
-    <ul class="now">
-      {%- for area in site.data.courses %}{% for c in area.courses %}{% assign now = c.runs | where: "term", me.current_term %}{% if now.size > 0 %}
-      <li><span class="code-no">{{ c.code }}</span> {{ c.name }}</li>
-      {%- endif %}{% endfor %}{% endfor %}
-    </ul>
-    <p><a href="{{ '/teaching' | relative_url }}">All courses</a></p>
-  </div>
+<section>
+{% include chart.html caption=t.chart %}
 </section>
 
-<section class="row">
-  <h2>Recent papers</h2>
-  <div>
-    <ul class="papers">
-      {%- for p in site.data.papers limit: t.papers %}
-      {% include paper.html paper=p %}
-      {%- endfor %}
-    </ul>
-    <p><a href="{{ '/research' | relative_url }}">All papers, slides and code</a></p>
-  </div>
-</section>
-
-<section class="row">
-  <h2>Former students</h2>
-  <div>{{ t.recommendation | markdownify }}</div>
-</section>
-
-<section class="row" id="contact">
-  <h2>Contact</h2>
-  <div>
+<section class="pair">
+  <div id="contact">
+    <h2>Contact</h2>
     <dl>
       {%- for c in me.contact %}
       <dt>{{ c.label }}</dt><dd><a href="{{ c.url }}">{{ c.text }}</a></dd>
       {%- endfor %}
       <dt>Office</dt><dd>{{ me.office | join: "<br>" }}</dd>
     </dl>
+  </div>
+  <div>
+    <h2>Former students</h2>
+    {{ t.recommendation | markdownify }}
   </div>
 </section>

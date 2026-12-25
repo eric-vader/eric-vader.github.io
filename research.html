@@ -4,29 +4,25 @@ description: Eric Han's papers on Bayesian optimization, adversarial attacks on 
 ---
 {% assign t = site.data.text.research %}
 <section class="intro">
-  <div>
-    <h1>Research</h1>
-    {{ t.body | markdownify }}
-  </div>
+  <h1>Research</h1>
+  {{ t.body | markdownify }}
 </section>
 
-<section class="row">
+<section>
   <h2>Papers</h2>
-  <ul class="papers">
+  <ul class="list">
     {%- for p in site.data.papers %}
-    {% include paper.html paper=p full=true %}
+    {% include paper.html paper=p %}
     {%- endfor %}
   </ul>
 </section>
 
-<section class="row">
+<section>
   <h2>Notes</h2>
-  <div>
-    <p>{{ t.notes }}</p>
-    <ul class="notes">
-      {%- for n in site.data.notes %}
-      <li><a href="{{ '/research/' | append: n.file | relative_url | uri_escape }}">{{ n.title }}</a> <span class="quiet">{{ n.about }}</span></li>
-      {%- endfor %}
-    </ul>
-  </div>
+  <p>{{ t.notes }}</p>
+  <ul class="notes">
+    {%- for n in site.data.notes %}
+    <li><a href="{{ '/research/' | append: n.file | relative_url | uri_escape }}">{{ n.title }}</a> <span class="quiet">{{ n.about }}</span></li>
+    {%- endfor %}
+  </ul>
 </section>

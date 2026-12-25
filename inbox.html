@@ -6,10 +6,8 @@ module: /assets/js/inbox.js
 ---
 {% if site.data.recommendation.firebase.api_key != "" %}{% include firebase-config.html %}{% endif %}
 <section class="intro">
-  <div>
-    <h1>Recommendation requests</h1>
-    <p id="summary" role="status">Only Eric can read these.</p>
-    <p><button id="login" type="button">Log in with Google</button> <button class="text" id="logout" type="button" hidden>Log out</button></p>
-  </div>
+  <h1>Recommendation requests</h1>
+  <p id="summary" role="status">Only Eric can read these.</p>
+  <p><button id="login" type="button">Log in with Google</button> <button class="text" id="logout" type="button" hidden>Log out</button></p>
 </section>
-<section class="block" id="inbox" hidden><ul class="requests" id="requests"></ul></section>
+<section id="inbox" hidden><ul class="requests" id="requests"></ul></section>

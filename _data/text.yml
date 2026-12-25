@@ -3,10 +3,8 @@
 
 home:
   body: |
-    I’m a Lecturer in the Department of Computer Science at the National University of Singapore. I teach machine learning and software engineering to undergraduates, and to working adults studying part-time.
-
-    My research is on Bayesian optimization and adversarial machine learning. I did my PhD at NUS, advised by [Jonathan Scarlett](https://www.comp.nus.edu.sg/~scarlett/).
-  papers: 3   # how many recent papers to show
+    I’m a Lecturer at the NUS School of Computing. I teach [machine learning and software engineering](/teaching), to undergraduates and to working adults studying part-time. My [research](/research) is on Bayesian optimization and adversarial machine learning.
+  chart: What I’ve taught and published at NUS, by semester
   recommendation: >-
     If you took a course with me, you can [ask for a recommendation](/recommendation).
 

@@ -1,0 +1,42 @@
+{%- comment %}
+The home page chart, drawn from courses.yml and papers.yml. Columns are S1 and
+S2 of every year, plus any special term used. Rows run from the course Eric
+first taught most recently down to the earliest.
+{% endcomment %}
+{%- assign terms = site.data.papers | map: "term" %}{% assign order = "" | split: "" %}
+{%- for area in site.data.courses %}{% for c in area.courses %}
+{%- assign ts = c.runs | map: "term" %}{% assign terms = terms | concat: ts %}
+{%- assign key = ts | sort | first | append: "|" | append: c.code %}{% assign order = order | push: key %}
+{%- endfor %}{% endfor %}
+{%- for term in terms %}{% assign y = term | split: " " | first %}{% assign both = y | append: " S1," | append: y | append: " S2" | split: "," %}{% assign terms = terms | concat: both %}{% endfor %}
+{%- assign terms = terms | uniq | sort %}{% assign order = order | sort | reverse %}
+<table class="chart" style="--n:{{ terms.size }}">
+  <caption>{{ include.caption }}</caption>
+  <thead>
+    <tr>
+      <td></td>
+      {%- assign last = "" %}
+      {%- for term in terms %}{% assign year = term | split: " " | first %}{% if year != last %}{% assign last = year %}{% assign span = 0 %}{% for x in terms %}{% assign y = x | split: " " | first %}{% if y == year %}{% assign span = span | plus: 1 %}{% endif %}{% endfor %}
+      <th scope="colgroup" colspan="{{ span }}">{{ year | remove: "AY" | split: "/" | first }}<span>/{{ year | split: "/" | last }}</span></th>
+      {%- endif %}{% endfor %}
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="published">
+      <th scope="row">Published</th>
+      {%- for term in terms %}{% assign p = site.data.papers | where: "term", term | first %}{% assign y = term | split: " " | first %}
+      <td{% if y != prev %} class="first"{% endif %}>{% if p %}<a href="{{ p.url | relative_url }}" title="{{ p.title }}, {{ p.venue }}" aria-label="{{ p.short }}: {{ p.title }}"><span>{{ p.short }}</span></a>{% endif %}</td>
+      {%- assign prev = y %}{% endfor %}
+    </tr>
+    {%- for key in order %}{% assign code = key | split: "|" | last %}
+    {%- for area in site.data.courses %}{% assign found = area.courses | where: "code", code | first %}{% if found %}{% assign c = found %}{% endif %}{% endfor %}
+    <tr>
+      <th scope="row"><b>{{ c.code }}</b> <span>{{ c.name }}</span></th>
+      {%- for term in terms %}{% assign run = c.runs | where: "term", term | first %}{% assign y = term | split: " " | first %}
+      <td{% if run %} title="{{ term }}: {{ run.role }}"{% endif %}{% if y != prev %} class="first"{% endif %}>{% if run %}<i class="{% if run.role contains 'Lecture' %}lead{% else %}tut{% endif %}"></i><span class="sr">{{ term }}: {{ run.role }}</span>{% endif %}</td>
+      {%- assign prev = y %}{% endfor %}
+    </tr>
+    {%- endfor %}
+  </tbody>
+</table>
+<p class="key"><span><i class="lead"></i>Lectures</span> <span><i class="tut"></i>Tutorials, labs or recitations</span> <span><i class="pub"></i>Papers and thesis</span></p>

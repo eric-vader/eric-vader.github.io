@@ -3,48 +3,32 @@ title: Teaching
 description: Courses Eric Han has taught at the NUS School of Computing since 2018, in machine learning, software engineering and programming.
 ---
 {% assign t = site.data.text.teaching %}
-{%- comment %} S1 and S2 of every year in courses.yml, plus any special term taught, oldest first. {% endcomment %}
-{%- assign terms = "" | split: "" %}
-{%- for area in site.data.courses %}{% for c in area.courses %}{% assign ts = c.runs | map: "term" %}{% assign terms = terms | concat: ts %}{% endfor %}{% endfor %}
-{%- for term in terms %}{% assign y = term | split: " " | first %}{% assign both = y | append: " S1," | append: y | append: " S2" | split: "," %}{% assign terms = terms | concat: both %}{% endfor %}
-{%- assign terms = terms | uniq | sort %}
 <section class="intro">
-  <div>
-    <h1>Teaching</h1>
-    {{ t.body | markdownify }}
-  </div>
+  <h1>Teaching</h1>
+  {{ t.body | markdownify }}
 </section>
-
-<section class="block">
-  <h2>Courses</h2>
-  <p class="key"><span><i class="lead"></i> Lectures</span> <span><i class="tut"></i> Tutorials, labs or recitations</span></p>
-  <table class="chart" style="--n:{{ terms.size }}">
-    <thead>
-      <tr>
-        <td></td>
-        {%- assign last = "" %}
-        {%- for term in terms %}{% assign year = term | split: " " | first %}{% if year != last %}{% assign last = year %}{% assign span = 0 %}{% for x in terms %}{% assign y = x | split: " " | first %}{% if y == year %}{% assign span = span | plus: 1 %}{% endif %}{% endfor %}
-        <th scope="colgroup" colspan="{{ span }}" style="--s:{{ span }}">{{ year | remove: "AY" | split: "/" | first }}<span>/{{ year | split: "/" | last }}</span></th>
-        {%- endif %}{% endfor %}
-      </tr>
-    </thead>
-    {%- for area in site.data.courses %}
-    <tbody>
-      <tr class="area"><th colspan="{{ terms.size | plus: 1 }}" scope="colgroup">{{ area.area }}</th></tr>
-      {%- for c in area.courses %}
-      <tr>
-        <th scope="row"><span class="code-no">{{ c.code }}</span> {{ c.name }}{% if c.note %} <span class="quiet">{{ c.note }}</span>{% endif %}</th>
-        {%- for term in terms %}{% assign run = c.runs | where: "term", term | first %}{% assign y = term | split: " " | first %}
-        <td{% if run %} title="{{ term }}: {{ run.role }}"{% endif %}{% if y != prev %} class="first"{% endif %}>{% if run %}<i class="{% if run.role contains 'Lecture' %}lead{% else %}tut{% endif %}"></i><span class="sr">{{ term }}: {{ run.role }}</span>{% endif %}</td>
-        {%- assign prev = y %}{% endfor %}
-      </tr>
-      {%- endfor %}
-    </tbody>
+{%- for area in site.data.courses %}
+<section>
+  <h2>{{ area.area }}</h2>
+  <ul class="list codes">
+    {%- for c in area.courses %}
+    <li>
+      <span class="side">{{ c.code }}</span>
+      <div>
+        <strong>{{ c.name }}</strong>
+        {%- if c.note %}<br>{{ c.note }}{% endif %}
+        <ul class="runs">
+          {%- for r in c.runs %}
+          <li>{{ r.term }} <span>{{ r.role | downcase }}</span></li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </li>
     {%- endfor %}
-  </table>
+  </ul>
 </section>
-
-<section class="block">
+{%- endfor %}
+<section>
   <details>
     <summary>Student ratings, {{ site.data.ratings.last.term | split: " " | first }} to {{ site.data.ratings.first.term | split: " " | first }}</summary>
     <table class="ratings">

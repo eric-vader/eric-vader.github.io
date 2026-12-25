@@ -1,5 +1,8 @@
-# Newest first. `links` are extra to the title link. The home page shows the first three.
+# Newest first. `term` and `short` place a paper on the home page chart; use the
+# semester or special term it came out in. `links` are extra to the title link. The home page shows the first three.
 - venue: "Findings of EMNLP 2026"
+  term: AY26/27 S1
+  short: EMNLP
   title: "CASCADE Against Jailbreaks: Combination Across Stages with Controlled Attack-Defense Evaluation"
   authors: "Jiale Luo, Eric Han"
   url: "https://aclanthology.org/2026.findings-emnlp.988/"
@@ -8,6 +11,8 @@
     - { name: Paper, url: "https://aclanthology.org/2026.findings-emnlp.988.pdf" }
     - { name: arXiv, url: "https://arxiv.org/abs/2609.21793" }
 - venue: "ICML 2022"
+  term: AY21/22 Special Term
+  short: ICML
   title: "Adversarial Attacks on Gaussian Process Bandits"
   authors: "Eric Han, Jonathan Scarlett"
   url: "https://proceedings.mlr.press/v162/han22f.html"
@@ -17,6 +22,8 @@
     - { name: Slides, url: "/publications/Adversarial Attacks on Gaussian Process Bandits/slides_Jun23.pdf" }
     - { name: Poster, url: "/publications/Adversarial Attacks on Gaussian Process Bandits/poster_2Jul.pdf" }
 - venue: "AAAI 2021"
+  term: AY20/21 S2
+  short: AAAI
   title: "High-Dimensional Bayesian Optimization via Tree-Structured Additive Models"
   authors: "Eric Han, Ishank Arora, Jonathan Scarlett"
   url: "https://ojs.aaai.org/index.php/AAAI/article/view/16933"
@@ -27,6 +34,8 @@
     - { name: Slides, url: "/publications/High-Dimensional Bayesian Optimization via Tree-Structured Additive Models/slides.pdf" }
     - { name: Poster, url: "/publications/High-Dimensional Bayesian Optimization via Tree-Structured Additive Models/poster.pdf" }
 - venue: "PhD thesis, 2024"
+  term: AY23/24 S2
+  short: PhD
   title: "Bayesian Optimization Techniques for High-Dimensional and Adversarial Settings"
   authors: "Eric Han, advised by Jonathan Scarlett"
   url: "/publications/HanLWE_30Jan2024.pdf"
