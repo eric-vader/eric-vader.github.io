@@ -10,7 +10,7 @@ photo_alt: Eric Han, smiling, arms folded, in a dark suit
 # Contact details on the home page, in this order. Add or remove lines freely.
 # For an email line: { label: Email, text: you@example.com, url: "mailto:you@example.com" }
 contact:
-  - { label: Phone, text: +65 6601 7892, url: "tel:+6566017892" }
+  - { label: Phone, text: +65 6601 7639, url: "tel:+6566017639" }
   - { label: LinkedIn, text: eric-han-lw, url: "https://www.linkedin.com/in/eric-han-lw/" }
   - { label: GitHub, text: eric-vader, url: "https://github.com/eric-vader" }
   - { label: NUS page, text: School of Computing profile, url: "https://www.comp.nus.edu.sg/cs/people/ehan/" }
