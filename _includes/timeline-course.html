@@ -1,11 +1,18 @@
 {%- assign c = include.course %}{% assign run = include.run %}
 {%- assign others = "" | split: "" %}
 {%- for r in c.runs %}{% unless r.term == run.term %}{% assign w = r.term | remove: "AY" | split: " " %}{% assign sem = r.term | remove_first: "AY" | remove_first: w[0] | strip | replace: "S1", "Semester 1" | replace: "S2", "Semester 2" | append: ", " | append: w[0] %}{% assign others = others | push: sem %}{% endunless %}{% endfor %}
+{%- comment %} With `scores`, each role shows its rating, and the opened entry says how many answered and nominated me. {% endcomment %}
+{%- assign plain = c.code | remove: "/" %}{% assign rated = "" | split: "" %}
+{%- if include.scores %}{% assign rows = site.data.ratings | where: "term", run.term %}{% for r in rows %}{% if plain contains r.code %}{% assign rated = rated | push: r %}{% endif %}{% endfor %}{% endif %}
 <details class="entry {{ include.kind }}">
-  <summary class="tag"><b>{{ c.code }}</b><span><span>{{ c.name }}</span> <i class="pills">{% assign roles = run.role | split: " and " %}{% for role in roles %}<span class="pill{% if role == 'Lecture' %} lecture{% endif %}">{{ role }}</span> {% endfor %}</i></span></summary>
+  <summary class="tag"><b>{{ c.code }}</b><span><span>{{ c.name }}</span> <i class="pills{% if include.scores %} scored{% endif %}">{% assign roles = run.role | split: " and " %}{% for role in roles %}{% assign score = 0 %}{% assign answered = 0 %}{% for r in rated %}{% if r.role == role %}{% assign x = r.score | times: r.answered %}{% assign score = score | plus: x %}{% assign answered = answered | plus: r.answered %}{% endif %}{% endfor -%}
+    <span class="pill{% if role == 'Lecture' %} lecture{% endif %}">{{ role }}{% if answered > 0 %} <b>{{ score | times: 1.0 | divided_by: answered | round: 1 }}</b>{% endif %}</span> {% endfor %}</i></span></summary>
   <div>
     {%- if run.did %}<p>{{ run.did }}.</p>{% endif %}
     {%- if c.note %}<p>{{ c.note }}</p>{% endif %}
+    {%- for role in roles %}{% for r in rated %}{% if r.role == role %}
+    <p>{% if r.code == c.code %}{{ role }}{% else %}{{ r.code }} {{ role | downcase }}{% endif %}: <strong>{{ r.score }}</strong> out of 5 from {{ r.answered }} {% if r.answered == 1 %}student{% else %}students{% endif %}. {{ r.nominated }} of them ({{ r.nominated | times: 100.0 | divided_by: r.answered | round }}%) nominated me for a teaching award.</p>
+    {%- endif %}{% endfor %}{% endfor %}
     <p class="quiet">{% if others.size > 0 %}Also taught in {{ others | join: "; " }}.{% else %}Taught once so far.{% endif %}</p>
   </div>
 </details>

@@ -18,11 +18,11 @@ to show its details.
     <h3>{{ year | remove: "AY" }}</h3>
     <dl>
       {%- for term in terms %}{% assign y = term | split: " " | first %}{% if y == year %}
-      <dt>{{ term | remove_first: year | strip | replace: "S1", "Semester 1" | replace: "S2", "Semester 2" }}</dt>
+      <dt{% if include.show == "courses" %} id="{{ term | slugify }}"{% endif %}>{{ term | remove_first: year | strip | replace: "S1", "Semester 1" | replace: "S2", "Semester 2" }}</dt>
       <dd>
         {%- for kind in kinds %}{% for area in site.data.courses %}{% for c in area.courses %}{% assign run = c.runs | where: "term", term | first %}
         {%- if run %}{% assign k = "tut" %}{% if run.role contains "Lecture" %}{% assign k = "lead" %}{% endif %}{% if k == kind %}
-        {% include timeline-course.html course=c run=run kind=k %}
+        {% include timeline-course.html course=c run=run kind=k scores=include.show %}
         {%- endif %}{% endif %}{% endfor %}{% endfor %}{% endfor %}
         {%- unless include.show == "courses" %}
         {%- assign papers = site.data.papers | where: "term", term %}

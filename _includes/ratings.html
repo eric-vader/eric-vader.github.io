@@ -1,13 +1,14 @@
 {%- comment %}
 Student ratings from ratings.yml, oldest semester first: a line with my average score each
-semester, weighted by how many students answered, and the share who nominated me for a
-teaching award. Each column is a radio button that shows its
-classes under the chart, with a tooltip for the semester.
+semester, weighted by how many students answered,
+which also sets the size of the dot, and the share who nominated me for a
+teaching award. Each column links to its semester on the
+timeline below, with a tooltip.
 Entries with `dept` also draw the department average. The plot runs from 3.5 to 5.
 {% endcomment %}
 {%- assign t = site.data.text.teaching.ratings %}
 {%- assign rs = site.data.ratings %}{% assign terms = rs | map: "term" | uniq | reverse %}{% assign dept = rs.first.dept %}
-{%- assign mine = "" | split: "" %}{% assign theirs = "" | split: "" %}{% assign shares = "" | split: "" %}
+{%- assign mine = "" | split: "" %}{% assign theirs = "" | split: "" %}{% assign shares = "" | split: "" %}{% assign answers = "" | split: "" %}
 {%- for term in terms %}
   {%- assign rows = rs | where: "term", term %}{% assign score = 0 %}{% assign average = 0 %}{% assign nominated = 0 %}{% assign answered = 0 %}
   {%- for r in rows %}
@@ -17,11 +18,10 @@ Entries with `dept` also draw the department average. The plot runs from 3.5 to 
   {%- endfor %}
   {%- assign x = score | times: 1.0 | divided_by: answered %}{% assign mine = mine | push: x %}
   {%- assign x = average | times: 1.0 | divided_by: answered %}{% assign theirs = theirs | push: x %}
-  {%- assign x = nominated | times: 100.0 | divided_by: answered | round %}{% assign shares = shares | push: x %}
+  {%- assign x = nominated | times: 100.0 | divided_by: answered | round %}{% assign shares = shares | push: x %}{% assign answers = answers | push: answered %}
 {%- endfor %}
 <p>{{ t.body }}</p>
-<fieldset class="ratings" style="--terms: {{ terms.size }}">
-  <legend class="sr">Semester</legend>
+<div class="ratings" style="--terms: {{ terms.size }}">
   <div class="plot" aria-hidden="true">
     <p><span class="key">{{ t.mine }}</span>{% if dept %} <span class="key dept">{{ t.department }}</span>{% endif %}</p>
     <svg viewBox="0 0 {{ terms.size }} 1.5" preserveAspectRatio="none">
@@ -34,32 +34,17 @@ Entries with `dept` also draw the department average. The plot runs from 3.5 to 
   {%- assign year = term | split: " " | first %}{% assign sem = term | remove_first: year | strip %}
   {%- assign name = sem | replace: "S1", "Semester 1" | replace: "S2", "Semester 2" %}
   {%- assign score = mine[forloop.index0] %}{% assign average = theirs[forloop.index0] %}
-  <input class="sr" type="radio" name="semester" id="ratings-{{ forloop.index }}"{% if forloop.last %} checked{% endif %}>
-  <label for="ratings-{{ forloop.index }}" style="--col: {{ forloop.index }}">
-    <span class="score{% if dept and score < average %} under{% endif %}" style="--at: {{ score | minus: 3.5 | divided_by: 1.5 | times: 100 | round: 1 }}%"><b>{{ score | round: 1 }}</b></span>
+  <a href="#{{ term | slugify }}" style="--col: {{ forloop.index }}">
+    <span aria-hidden="true" class="score{% if dept and score < average %} under{% endif %}" style="--at: {{ score | minus: 3.5 | divided_by: 1.5 | times: 100 | round: 1 }}%; --n: {{ answers[forloop.index0] }}"><b>{{ score | round: 1 }}</b></span>
     <span class="when"><b>{% if year != before %}{{ year | remove: "AY" | replace: "/", "/<wbr>" }}{% endif %}</b><span aria-hidden="true">{{ sem | replace: "Special Term", "ST" }}</span><span class="sr">{{ name }}, {{ year }}</span></span>
     <span class="tip{% if forloop.index > 7 %} left{% endif %}">
       <span class="title" aria-hidden="true">{{ name }}, {{ year | remove: "AY" }}</span>
       <span><b>{{ score | round: 1 }}</b> {{ t.mine | downcase }}</span>
       {%- if dept %}<span><b>{{ average | round: 1 }}</b> {{ t.department | downcase }}</span>{% endif %}
       <span><b>{{ shares[forloop.index0] }}%</b> {{ t.nominations }}</span>
+      <span><b>{{ answers[forloop.index0] }}</b> {{ t.answers }}</span>
     </span>
-  </label>
-  <div class="classes">
-    <table>
-      <caption>{{ name }}, {{ year | remove: "AY" }}</caption>
-      <thead><tr><th scope="col">Class</th><th scope="col">Score</th>{% if dept %}<th scope="col">Department</th>{% endif %}<th scope="col">Nominated me</th></tr></thead>
-      <tbody>
-        {%- assign rows = rs | where: "term", term %}{% assign codes = rows | map: "code" | uniq | sort %}{% assign roles = rows | map: "role" | uniq | sort %}
-        {%- for code in codes %}{% for role in roles %}{% for r in rows %}{% if r.code == code and r.role == role %}
-        <tr><th scope="row"><b>{{ r.code }}</b> <span class="pill{% if r.role == 'Lecture' %} lecture{% endif %}">{{ r.role }}</span></th><td><strong>{{ r.score }}</strong></td>{% if dept %}<td>{{ r.dept }}</td>{% endif %}<td>{{ r.nominated | times: 100.0 | divided_by: r.answered | round }}% <i>{{ r.nominated }} of {{ r.answered }}</i></td></tr>
-        {%- endif %}{% endfor %}{% endfor %}{% endfor %}
-      </tbody>
-      {%- if rows.size > 1 %}
-      <tfoot><tr><th scope="row">All classes</th><td>{{ score | round: 1 }}</td>{% if dept %}<td>{{ average | round: 1 }}</td>{% endif %}<td>{{ shares[forloop.index0] }}%</td></tr></tfoot>
-      {%- endif %}
-    </table>
-  </div>
+  </a>
   {%- assign before = year %}
 {%- endfor %}
-</fieldset>
+</div>

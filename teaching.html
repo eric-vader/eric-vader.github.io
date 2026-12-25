@@ -8,12 +8,12 @@ description: Courses Eric Han has taught at the NUS School of Computing since 20
   {{ t.body | markdownify }}
 </section>
 
-<section>
-  <h2 class="sr">{{ t.timeline }}</h2>
-{% include timeline.html show="courses" %}
+<section class="intro">
+  <h2 class="sr">{{ site.data.text.teaching.ratings.heading }}</h2>
+{% include ratings.html %}
 </section>
 
 <section>
-  <h2>{{ t.ratings.heading }}</h2>
-{% include ratings.html %}
+  <h2 class="sr">{{ site.data.text.teaching.timeline }}</h2>
+{% include timeline.html show="courses" %}
 </section>
