@@ -34,8 +34,8 @@
   <script>
     // Opening a row on a centered page grows it downwards, so the row stays under the pointer
     addEventListener('click', e => {
-      const top = document.querySelector('.top').offsetTop;
-      if (e.target.closest('summary') && top > 0) Object.assign(document.body.style, { justifyContent: 'start', paddingTop: top + 'px' });
+      const top = document.getElementById('main').offsetTop;
+      if (e.target.closest('summary') && getComputedStyle(document.body).justifyContent == 'center') Object.assign(document.body.style, { justifyContent: 'start', paddingTop: top + 'px' });
     }, true);
     addEventListener('resize', () => document.body.removeAttribute('style'));
   </script>

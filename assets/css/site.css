@@ -154,16 +154,18 @@ textarea { resize: vertical; }
 .foot p { margin: 0; max-width: none; }
 .foot p:last-child { display: flex; flex-wrap: wrap; gap: 0 20px; }
 
-/* With room beside it, the menu sits halfway down the right margin, and the content stays in the middle of the screen */
-@media (min-width: 1100px) {
+/* With room beside it, the mark and the menu sit together halfway down the right margin, drawn like a year of the timeline */
+@media (min-width: 1180px) {
   /* A page shorter than the screen sits in the middle of it, level with the menu */
-  body { display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; max-width: 1280px; min-height: 100vh; padding: 0 160px; }
-  .top { justify-content: center; }
-  .foot { flex-direction: column; align-items: center; padding-bottom: 28px; }
-  .top nav { position: fixed; z-index: 1; top: 50%; right: max(24px, calc(50vw - 616px)); flex-direction: column; border-right: 1px solid var(--line); transform: translateY(-50%); }
-  .top nav a { justify-content: flex-end; min-height: 36px; margin-right: -1px; padding-right: 14px; border-right: 3px solid transparent; color: var(--quiet); }
-  .top nav a:hover { border-color: var(--pale); color: var(--ink); text-decoration: none; }
-  .top nav [aria-current] { border-color: var(--blue); font-weight: 650; color: var(--ink); text-decoration: none; }
+  body { display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; max-width: 1312px; min-height: 100vh; padding: 0 176px; }
+  main { padding-top: 48px; }
+  .foot { flex-direction: column; align-items: center; }
+  .top { position: fixed; z-index: 1; top: 50%; right: max(16px, calc(50vw - 672px)); flex-direction: column; gap: 12px; padding: 0 0 0 14px; border-left: 3px solid var(--blue); transform: translateY(-50%); }
+  .top .name { padding-left: 12px; }
+  .top nav { flex-direction: column; gap: 4px; }
+  .top nav a { min-height: 44px; padding: 0 14px 0 12px; border-radius: 22px; font-size: var(--large); font-weight: 600; font-stretch: 85%; }
+  .top nav a:hover { color: var(--blue); text-decoration: none; }
+  .top nav [aria-current] { background: var(--tint); color: var(--blue); text-decoration: none; }
 }
 @media (max-width: 760px) {
   .top nav { gap: 0 22px; }
