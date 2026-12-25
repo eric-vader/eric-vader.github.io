@@ -24,6 +24,7 @@ teaching:
     department: Department average
     nominations: nominated me for a teaching award
     answers: Responses
+    all: Show all semesters
 
 research:
   body: |

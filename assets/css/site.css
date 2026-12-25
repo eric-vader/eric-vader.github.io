@@ -117,6 +117,8 @@ dd { margin: 0; }
 .when { display: block; line-height: 22px; } .when > span { color: var(--quiet); }
 .when b { display: block; height: 22px; font-weight: 700; white-space: nowrap; }
 .ratings a:hover { box-shadow: inset 0 -3px var(--pale); }
+.ratings [aria-pressed=true], .ratings [aria-pressed=true]:hover { box-shadow: inset 0 -3px var(--blue); } .ratings [aria-pressed=true] .when, .ratings [aria-pressed=true] .when > span { color: var(--blue); font-weight: 700; }
+.timeline.one dt, .timeline.one dt:not(:first-of-type) + dd { border-top: 0; }
 .ratings a:focus-visible { outline: 3px solid var(--blue); outline-offset: -1px; }
 /* Hovering or tabbing to a semester shows its numbers beside the point; the timeline has them for each class */
 .tip { display: none; position: absolute; z-index: 2; top: 8px; left: calc(100% + 4px); padding: 12px 16px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); box-shadow: 0 4px 16px light-dark(rgb(0 61 124 / .12), rgb(0 0 0 / .5)); line-height: 24px; text-align: left; white-space: nowrap; pointer-events: none; }
@@ -126,7 +128,7 @@ dd { margin: 0; }
 .ratings a:hover, .ratings a:focus-visible { z-index: 2; }
 .ratings a:focus-visible .tip { display: block; }
 @media (hover: hover) { .ratings a:hover .tip { display: block; } .ratings:has(a:hover) a:not(:hover) .tip { display: none; } }
-.ratings a:hover .score::before, .ratings a:focus-visible .score::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px solid var(--line); }
+.ratings a:hover .score::before, .ratings a:focus-visible .score::before, .ratings [aria-pressed=true] .score::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px solid var(--line); }
 
 /* Recommendation login and inbox */
 button { font: inherit; font-weight: 700; line-height: 1.2; min-height: 46px; padding: 10px 18px; border: 1px solid var(--fill); border-radius: 4px; background: var(--fill); color: #fff; cursor: pointer; }

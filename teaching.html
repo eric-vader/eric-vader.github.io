@@ -13,7 +13,42 @@ description: Courses Eric Han has taught at the NUS School of Computing since 20
 {% include ratings.html %}
 </section>
 
-<section>
+<section id="courses">
   <h2 class="sr">{{ site.data.text.teaching.timeline }}</h2>
 {% include timeline.html show="courses" %}
+  <p class="more" id="all" hidden><button class="text" type="button">{{ site.data.text.teaching.ratings.all }}</button></p>
 </section>
+
+<script>
+  // Picking a semester on the chart shows only its courses, opened. Picking it again shows them all.
+  // Without this script, a semester is a link to its place on the timeline.
+  {
+    const picks = [...document.querySelectorAll('.ratings a')], courses = document.getElementById('courses');
+    const list = courses.querySelector('.timeline'), all = document.getElementById('all');
+    const show = term => {
+      const needed = scrollY + innerHeight;
+      document.body.style.gridTemplateRows = `${document.getElementById('main').offsetTop}px auto minmax(auto, 1fr)`;
+      list.classList.toggle('one', !!term);
+      all.hidden = !term;
+      for (const p of picks) p.setAttribute('aria-pressed', p.hash.slice(1) === term);
+      for (const dt of list.querySelectorAll('dt')) {
+        const on = !term || dt.id === term;
+        dt.hidden = dt.nextElementSibling.hidden = !on;
+        for (const d of dt.nextElementSibling.querySelectorAll('details')) d.open = !!term && on;
+      }
+      for (const year of list.children) year.hidden = !year.querySelector('dt:not([hidden])');
+      // Keep the page tall enough that the chart doesn't move under the pointer
+      courses.style.minHeight = '';
+      const short = needed - document.documentElement.scrollHeight;
+      if (term && short > 0) courses.style.minHeight = courses.offsetHeight + short + 'px';
+      if (term) list.scrollIntoView({ block: 'nearest' });
+    };
+    for (const p of picks) {
+      p.setAttribute('role', 'button');
+      p.setAttribute('aria-pressed', false);
+      p.onclick = e => { e.preventDefault(); show(p.getAttribute('aria-pressed') === 'true' ? '' : p.hash.slice(1)); };
+      p.onkeydown = e => { if (e.key === ' ') { e.preventDefault(); p.click(); } };
+    }
+    all.onclick = () => { const p = picks.find(p => p.getAttribute('aria-pressed') === 'true'); show(''); p.focus({ preventScroll: true }); };
+  }
+</script>
