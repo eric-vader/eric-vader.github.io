@@ -156,11 +156,12 @@ textarea { resize: vertical; }
 
 /* With room beside it, the mark and the menu sit together halfway down the right margin, drawn like a year of the timeline */
 @media (min-width: 1180px) {
-  /* A page shorter than the screen sits in the middle of it, level with the menu */
-  body { display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; max-width: 1312px; min-height: 100vh; padding: 0 176px; }
-  main { padding-top: 48px; }
-  .foot { flex-direction: column; align-items: center; }
-  .top { position: fixed; z-index: 1; top: 50%; right: max(16px, calc(50vw - 672px)); flex-direction: column; gap: 12px; padding: 0 0 0 14px; border-left: 3px solid var(--blue); transform: translateY(-50%); }
+  /* The content is in the exact middle of the screen, level with the menu; the footer stays at the bottom */
+  body { display: grid; grid-template: 1fr auto minmax(auto, 1fr) / minmax(0, 1fr); box-sizing: border-box; max-width: 1312px; min-height: 100vh; padding: 0 176px; }
+  main { grid-row: 2; }
+  main > :last-child, main > :last-child > :last-child { margin-bottom: 0; padding-bottom: 0; }
+  .foot { grid-row: 3; align-self: end; justify-content: center; padding: 28px 0 20px; }
+  .top { position: fixed; z-index: 1; top: 50%; left: min(50vw + 512px, 100vw - 160px); flex-direction: column; gap: 12px; padding: 0 0 0 14px; border-left: 3px solid var(--blue); transform: translateY(-50%); }
   .top .name { padding-left: 12px; }
   .top nav { flex-direction: column; gap: 4px; }
   .top nav a { min-height: 44px; padding: 0 14px 0 12px; border-radius: 22px; font-size: var(--large); font-weight: 600; font-stretch: 85%; }

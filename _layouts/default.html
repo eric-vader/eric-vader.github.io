@@ -34,8 +34,7 @@
   <script>
     // Opening a row on a centered page grows it downwards, so the row stays under the pointer
     addEventListener('click', e => {
-      const top = document.getElementById('main').offsetTop;
-      if (e.target.closest('summary') && getComputedStyle(document.body).justifyContent == 'center') Object.assign(document.body.style, { justifyContent: 'start', paddingTop: top + 'px' });
+      if (e.target.closest('summary')) document.body.style.gridTemplateRows = `${document.getElementById('main').offsetTop}px auto minmax(auto, 1fr)`;
     }, true);
     addEventListener('resize', () => document.body.removeAttribute('style'));
   </script>
