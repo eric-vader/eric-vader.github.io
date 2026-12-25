@@ -1,0 +1,3 @@
+{%- comment %} The label at the start of a timeline entry. Opening the entry swaps it for its logo, if logos.yml has one. {% endcomment %}
+{%- assign logo = site.data.logos[include.short] -%}
+<b><span>{{ include.short }}</span>{% if logo %}<span class="logo"><img src="{{ logo.file | relative_url }}" width="{{ logo.width }}" alt=""></span>{% endif %}</b>

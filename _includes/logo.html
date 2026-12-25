@@ -1,3 +1,0 @@
-{%- comment %} The logo beside the details of an opened timeline entry, if logos.yml has one for its `short` label. {% endcomment %}
-{%- assign logo = site.data.logos[include.short] -%}
-{%- if logo %}<span class="logo"><img src="{{ logo.file | relative_url }}" width="{{ logo.width }}" alt="{{ logo.name }}" loading="lazy"></span>{% endif -%}

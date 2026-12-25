@@ -1,14 +1,14 @@
-# Logos shown when a timeline entry is opened, by the `short` label of the paper or
-# history entry. A label that isn't listed here has no logo. `width` is in pixels and
+# Logos that replace the `short` label of a paper or history entry when it's opened.
+# A label that isn't listed here stays as text. `width` is in pixels and
 # gives each logo about the same area, so that none looks bigger than the rest: the
 # square root of 2150 x width / height of the image, but at most 96 wide and 30 high.
 # Use official files, unaltered.
-NUS: { file: /img/nus_logo.svg, width: 66, name: NUS }
-PhD: { file: /img/nus_logo.svg, width: 66, name: NUS }
-EMNLP: { file: /img/emnlp_logo.png, width: 96, name: EMNLP }
-ICML: { file: /img/icml_logo.svg, width: 80, name: ICML }
-AAAI: { file: /img/aaai_logo.svg, width: 42, name: AAAI }
-IHPC: { file: /img/ihpc_logo.png, width: 80, name: A*STAR IHPC }
-"A*STAR": { file: /img/astar_logo.png, width: 75, name: A*STAR }
-USC: { file: /img/usc_logo.svg, width: 81, name: USC }
-Scanteak: { file: /img/scanteak_logo.png, width: 96, name: Scanteak }
+NUS: { file: /img/nus_logo.svg, width: 66 }
+PhD: { file: /img/nus_logo.svg, width: 66 }
+EMNLP: { file: /img/emnlp_logo.png, width: 96 }
+ICML: { file: /img/icml_logo.svg, width: 80 }
+AAAI: { file: /img/aaai_logo.svg, width: 42 }
+IHPC: { file: /img/ihpc_logo.png, width: 80 }
+"A*STAR": { file: /img/astar_logo.png, width: 75 }
+USC: { file: /img/usc_logo.svg, width: 81 }
+Scanteak: { file: /img/scanteak_logo.png, width: 96 }

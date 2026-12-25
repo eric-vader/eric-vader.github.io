@@ -70,11 +70,13 @@ summary > span::after { transform: rotate(90deg); transition: transform .15s; }
 summary:hover > span::before, summary:hover > span::after { background: var(--blue); }
 summary:hover > span > span { text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: .22em; }
 .entry > div { padding: 0 34px 18px 8rem; line-height: 1.55; }
-/* A logo sits under its label once the entry is open. Logos are drawn for white, so dark mode adds a white plate. */
-.entry > div:has(.logo) { position: relative; min-height: 58px; }
-.logo { position: absolute; top: 4px; left: 0; }
-@media (prefers-color-scheme: dark) { .logo { padding: 5px 8px; background: #fff; border-radius: 4px; } }
+/* Opening an entry swaps its label for its logo, in the same spot. Logos are drawn for white, so dark mode adds a white plate. */
+.tag > b { position: relative; }
+.logo { display: none; position: absolute; top: 24px; left: 0; transform: translateY(-50%); }
 .logo img { display: block; }
+[open] .logo { display: block; }
+[open] b > span:has(+ .logo) { opacity: 0; }
+@media (prefers-color-scheme: dark) { .logo { padding: 5px 8px; background: #fff; border-radius: 4px; } }
 .entry > div p { margin: 0 0 6px; } .entry > div p:last-child { margin: 0; }
 .more { margin-top: 32px; }
 
@@ -133,7 +135,7 @@ textarea { resize: vertical; }
   .timeline dt:not(:first-of-type) { padding-top: 8px; } .timeline dt:not(:first-of-type) + dd { border: 0; }
   .tag > b { width: 7.5rem; }
   .tag > span { display: block; } .tag i { display: block; }
-  .entry > div { padding-left: 0; } .logo { position: static; display: inline-block; margin: 4px 0 10px; }
+  .entry > div { padding-left: 0; }
   .ratings .tag > b { width: 5rem; }
   .ratings .tag > span { grid-template-columns: minmax(0, 1fr) auto 2.75rem; gap: 0 12px; line-height: 24px; padding: 6px 0; }
   .ratings .tag strong { grid-row: 2; grid-column: 3; line-height: 28px; }

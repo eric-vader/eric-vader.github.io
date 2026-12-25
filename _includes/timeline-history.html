@@ -11,9 +11,8 @@
       {%- capture entries %}
         {%- for i in g.items %}{% assign y = i.when | remove: " to now" | split: " " | last %}{% if y == year %}
         <details class="entry lead">
-          <summary class="tag"><b>{{ i.short }}</b><span><span>{{ i.what }}</span> <i>{{ i.when }}</i></span></summary>
+          <summary class="tag">{% include label.html short=i.short %}<span><span>{{ i.what }}</span> <i>{{ i.when }}</i></span></summary>
           <div>
-            {% include logo.html short=i.short %}
             <p>{{ i.where }}.</p>
             {%- if i.detail %}<p>{{ i.detail }}</p>{% endif %}
             {%- if i.link %}<p class="links"><a href="{{ i.link | relative_url }}">{{ i.link_text }}</a></p>{% endif %}

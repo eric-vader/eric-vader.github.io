@@ -1,8 +1,7 @@
 {%- assign p = include.paper %}{% assign strong_name = site.data.profile.name | prepend: "<strong>" | append: "</strong>" -%}
 <details class="entry pub">
-  <summary class="tag"><b>{{ p.short }}</b><span><span>{{ p.title }}</span>{% if include.kind %} <i>{% if p.short == "PhD" %}Thesis{% else %}Paper{% endif %}</i>{% endif %}</span></summary>
+  <summary class="tag">{% include label.html short=p.short %}<span><span>{{ p.title }}</span>{% if include.kind %} <i>{% if p.short == "PhD" %}Thesis{% else %}Paper{% endif %}</i>{% endif %}</span></summary>
   <div>
-    {% include logo.html short=p.short %}
     <p>{{ p.authors | replace: site.data.profile.name, strong_name }}. {{ p.venue }}.</p>
     <p>{{ p.about }}</p>
     <p class="links"><a href="{{ p.url | relative_url }}">{% if p.short == "PhD" %}Read the thesis (PDF, 12 MB){% else %}{{ p.venue | split: " 20" | first | remove: "Findings of " }} page{% endif %}</a> {% for l in p.links %}<a href="{{ l.url | relative_url | uri_escape }}">{{ l.name }}</a> {% endfor %}</p>
