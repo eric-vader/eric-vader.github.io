@@ -1,4 +1,4 @@
-# Newest first. `term` and `short` place a paper on the home page chart; use the
+# Newest first. `term` and `short` place a paper on the home page timeline; use the
 # semester or special term it came out in. `links` are extra to the title link. The home page shows the first three.
 - venue: "Findings of EMNLP 2026"
   term: AY26/27 S1

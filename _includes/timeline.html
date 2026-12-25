@@ -1,0 +1,41 @@
+{%- comment %}
+The home page timeline, drawn from courses.yml and papers.yml: newest first, one
+line per semester. Years older than `recent` are folded away.
+{% endcomment %}
+{%- assign terms = site.data.papers | map: "term" %}
+{%- for area in site.data.courses %}{% for c in area.courses %}{% assign ts = c.runs | map: "term" %}{% assign terms = terms | concat: ts %}{% endfor %}{% endfor %}
+{%- assign terms = terms | uniq | sort | reverse %}
+{%- assign years = "" | split: "" %}
+{%- for term in terms %}{% assign y = term | split: " " | first %}{% assign years = years | push: y %}{% endfor %}
+{%- assign years = years | uniq %}{% assign kinds = "lead,tut" | split: "," %}
+<ol class="timeline">
+{%- for year in years %}
+  {%- if forloop.index0 == include.recent %}
+</ol>
+<details>
+  <summary>Earlier, {{ years.last | remove: "AY" }} to {{ year | remove: "AY" }}</summary>
+  <ol class="timeline">
+  {%- endif %}
+  <li>
+    <h3>{{ year | remove: "AY" }}</h3>
+    <dl>
+      {%- for term in terms %}{% assign y = term | split: " " | first %}{% if y == year %}
+      <dt>{{ term | remove_first: year | strip | replace: "S1", "Semester 1" | replace: "S2", "Semester 2" }}</dt>
+      <dd>
+        {%- for kind in kinds %}{% for area in site.data.courses %}{% for c in area.courses %}{% assign run = c.runs | where: "term", term | first %}
+        {%- if run %}{% assign k = "tut" %}{% if run.role contains "Lecture" %}{% assign k = "lead" %}{% endif %}{% if k == kind %}
+        <a class="{{ k }}" href="{{ '/teaching' | relative_url }}#{{ c.code | slugify }}"><b>{{ c.code }}</b> {{ c.name }}<span class="sr">, {{ run.role | downcase }}</span></a>
+        {%- endif %}{% endif %}{% endfor %}{% endfor %}{% endfor %}
+        {%- assign papers = site.data.papers | where: "term", term %}
+        {%- for p in papers %}
+        <a class="pub" href="{{ p.url | relative_url }}"><b>{{ p.short }}</b> {{ p.title }}</a>
+        {%- endfor %}
+      </dd>
+      {%- endif %}{% endfor %}
+    </dl>
+  </li>
+{%- endfor %}
+</ol>
+{%- if years.size > include.recent %}
+</details>
+{%- endif %}

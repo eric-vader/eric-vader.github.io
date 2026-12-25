@@ -22,7 +22,7 @@ and the site stays as it was.
 | Menu, search-engine title and description | `_config.yml` |
 
 **New semester:** in `courses.yml`, add a line at the top of `runs` for each
-course. The chart on the home
+course. The timeline on the home
 page and the teaching page follow.
 
 ```yaml
@@ -31,7 +31,7 @@ page and the teaching page follow.
 ```
 
 **New paper:** add it at the top of `papers.yml`. `term` and `short` put it on
-the home page chart.
+the home page timeline.
 
 ```yaml
 - venue: "ICML 2027"

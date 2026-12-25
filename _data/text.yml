@@ -4,7 +4,9 @@
 home:
   body: |
     I’m a Lecturer at the NUS School of Computing. I teach [machine learning and software engineering](/teaching), to undergraduates and to working adults studying part-time. My [research](/research) is on Bayesian optimization and adversarial machine learning.
-  chart: What I’ve taught and published at NUS, by semester
+  timeline:
+    heading: What I’ve taught and published at NUS
+    recent_years: 2   # older years fold away under “Earlier”
   recommendation: >-
     If you took a course with me, you can [ask for a recommendation](/recommendation).
 

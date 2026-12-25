@@ -10,7 +10,9 @@
 </section>
 
 <section>
-{% include chart.html caption=t.chart %}
+  <h2>{{ t.timeline.heading }}</h2>
+  <p class="key"><span><i class="lead"></i>Lectures</span> <span><i class="tut"></i>Tutorials, labs or recitations</span> <span><i class="pub"></i>Papers and thesis</span></p>
+{% include timeline.html recent=t.timeline.recent_years %}
 </section>
 
 <section class="pair">

@@ -1,6 +1,6 @@
 @font-face { font-family: Mona; src: url(../fonts/mona-sans-latin-wdth-normal.woff2) format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
 
-/* Blue is teaching and orange is publishing, in the chart and nowhere else
+/* Blue is teaching and orange is publishing, in the timeline and nowhere else
    except buttons and link underlines. */
 :root {
   color-scheme: light dark;
@@ -48,27 +48,23 @@ section > :last-child { margin-bottom: 0; }
 .hello img { width: 100%; height: auto; display: block; }
 .intro p { font-size: 1.125rem; }
 
-/* The chart: one row per course, one column per semester */
-table { border-collapse: collapse; width: 100%; }
-caption { text-align: left; }
-.chart { table-layout: fixed; }
-.chart caption { font-size: 1.5rem; line-height: 1.25; font-weight: 650; letter-spacing: -.01em; padding-bottom: 20px; }
-.chart thead td { width: 37%; }
-.chart th { font-weight: 400; text-align: left; padding: 0; }
-.chart thead th { font-size: .875rem; font-stretch: 85%; color: var(--quiet); padding: 0 0 8px 5px; border-left: 1px solid var(--line); }
-.chart tbody th { height: 32px; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 16px; }
-.chart b { display: inline-block; width: 4.9em; font-weight: 650; font-stretch: 85%; }
-.chart tbody th span { font-stretch: 80%; font-size: .9375rem; color: var(--quiet); }
-.chart td { padding: 2px 1px; }
-.chart .first { border-left: 1px solid var(--line); }
-.chart i, .published a { display: block; height: 28px; }
-.lead { background: var(--blue); } .tut { background: var(--pale); } .pub { background: var(--orange); }
-.published a { background: var(--orange); color: #1b1f24; text-decoration: none; display: grid; place-items: center; font-size: .8125rem; font-weight: 600; font-stretch: 75%; }
-.published a:hover { background: #ffa23f; }
-.published th { font-weight: 650; }
-.published td, .published th { padding-bottom: 14px; }
-.key { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 20px; max-width: none; }
+/* The timeline: one line per semester, newest first */
+.key { display: flex; flex-wrap: wrap; gap: 4px 28px; max-width: none; margin-bottom: 28px; }
 .key i { display: inline-block; width: 20px; height: 14px; margin-right: 8px; vertical-align: -1px; }
+.lead { background: var(--blue); color: var(--on-blue); }
+.tut { background: var(--pale); color: var(--ink); }
+.pub { background: var(--orange); color: #1b1f24; }
+.timeline > li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); padding-bottom: 28px; }
+.timeline > li:last-child { padding-bottom: 0; }
+.timeline h3 { font-size: 1.25rem; line-height: 1.6; font-weight: 650; font-stretch: 88%; margin: 0; }
+.timeline dl { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 10px 0; border-left: 2px solid var(--line); padding-left: 24px; }
+.timeline dt { font-stretch: 88%; line-height: 32px; }
+.timeline dd { display: flex; flex-wrap: wrap; gap: 4px; }
+.timeline a { padding: 4px 10px; font-size: .9375rem; line-height: 24px; font-stretch: 88%; text-decoration: none; }
+.timeline a:hover { text-decoration: underline; text-decoration-color: currentColor; }
+.timeline b { font-weight: 650; margin-right: 4px; }
+.timeline + details { margin-top: 20px; }
+details .timeline { padding-top: 12px; }
 
 /* Lists: a code, venue or date on the left */
 .list > li { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); gap: 0 32px; padding-bottom: 26px; }
@@ -86,8 +82,8 @@ dl { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 8px 0; marg
 dd { margin: 0; }
 
 summary { font-weight: 650; min-height: 44px; padding: 8px 0; cursor: pointer; }
-.ratings { max-width: 760px; font-variant-numeric: tabular-nums; }
-.ratings caption { color: var(--quiet); padding: 4px 0 12px; }
+.ratings { border-collapse: collapse; width: 100%; max-width: 760px; font-variant-numeric: tabular-nums; }
+.ratings caption { text-align: left; color: var(--quiet); padding: 4px 0 12px; }
 .ratings th, .ratings td { text-align: left; padding: 7px 14px 7px 0; vertical-align: top; }
 .ratings thead th { font-weight: 650; }
 
@@ -121,21 +117,15 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; border: 1px
 .foot p { margin: 0; max-width: none; }
 .foot p:last-child { display: flex; flex-wrap: wrap; gap: 0 20px; }
 
-@media (max-width: 1000px) {  /* the chart keeps the codes and drops the names */
-  .chart thead td { width: 110px; }
-  .chart b { width: auto; }
-  .chart tbody th span, .published a span { display: none; }
-}
 @media (max-width: 760px) {
   .top nav { gap: 0 22px; }
   .hello { grid-template-columns: minmax(0, 1fr); }
   .hello img { width: 150px; order: -1; }
   .pair, .notes, .request { grid-template-columns: minmax(0, 1fr); }
   .list > li { grid-template-columns: minmax(0, 1fr); }
-  .chart thead td { width: 84px; }
-  .chart thead th { padding-left: 2px; font-size: .8125rem; }
-  .chart thead span { display: none; }
-  .chart tbody th { padding-right: 6px; font-size: .9375rem; }
+  .timeline > li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .timeline dl { grid-template-columns: minmax(0, 1fr); gap: 0; padding-left: 14px; }
+  .timeline dd:not(:last-child) { margin-bottom: 10px; }
 }
 @media (max-width: 380px) { .ratings { font-size: .875rem; } .ratings th, .ratings td { padding-right: 6px; } .top nav { gap: 0 16px; } }
 @media print { .top nav, .foot, button { display: none; } }

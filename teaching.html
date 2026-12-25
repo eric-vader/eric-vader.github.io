@@ -12,7 +12,7 @@ description: Courses Eric Han has taught at the NUS School of Computing since 20
   <h2>{{ area.area }}</h2>
   <ul class="list codes">
     {%- for c in area.courses %}
-    <li>
+    <li id="{{ c.code | slugify }}">
       <span class="side">{{ c.code }}</span>
       <div>
         <strong>{{ c.name }}</strong>
