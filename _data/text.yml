@@ -33,9 +33,9 @@ research:
   body: |
     My primary research interest lies in scaling Machine Learning (ML) models to accommodate higher dimensions and large datasets, with a particular focus on scaling Bayesian Optimization. In addition, I am also interested in addressing robustness in ML systems, exploring how these models can remain effective and reliable under various operational conditions and adversarial scenarios.
 
-about:
+background:
   timeline: Experience, education, awards and service
   body: |
     I run CS-Revision, a summer programme that helps computing students go over programming again after their first year.
 
-    [Download my CV](/misc/cv.pdf) (PDF)
+    [Download my full CV](/misc/cv.pdf) (PDF)

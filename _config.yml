@@ -22,7 +22,7 @@ defaults:
 nav:
   - { name: Teaching, link: /teaching }
   - { name: Research, link: /research }
-  - { name: About, link: /about }
+  - { name: Background, link: /background }
 
 plugins:
   - jekyll-seo-tag
