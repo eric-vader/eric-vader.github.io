@@ -19,10 +19,10 @@ teaching:
   timeline: Courses by semester
   ratings:
     heading: Student ratings
-    body: Every class students rated from FIRST to LAST. Each dot is a class, and a bigger dot means more students answered. Pick a semester to see its classes.
-    average: The dashed line is the department average.
-    score: Score out of 5
-    nominations: Nominated me for a teaching award
+    body: What students scored my teaching each semester, out of 5. Pick a semester to see its classes.
+    mine: My average
+    department: Department average
+    nominations: nominated me for a teaching award
 
 research:
   body: |

@@ -3,6 +3,7 @@
 /* NUS Blue leads: the line, course codes, links and buttons. The rest is neutral. */
 :root {
   color-scheme: light dark;
+  --large: 1.5rem; --small: .9375rem;    /* the only sizes besides the text itself */
   --bg: light-dark(#fff, #15181d);
   --ink: light-dark(#1b1f24, #e8eaed);
   --quiet: light-dark(#59616a, #a3abb5);
@@ -10,14 +11,15 @@
   --blue: light-dark(#003d7c, #7db2ee);    /* NUS Blue, for links and lines */
   --fill: light-dark(#003d7c, #3273bb);    /* the same blue behind white text */
   --tint: light-dark(#dbe7f4, #24405f);
+  --soft: light-dark(#eef1f4, #272d35);
   --pale: light-dark(#a9c6e4, #2c4a6b);
   --bad: light-dark(#b3261e, #ff9a90);
 }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 20px; }
 body { margin: 0 auto; max-width: 1200px; padding: 0 clamp(20px, 5vw, 56px); background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 Mona, system-ui, sans-serif; }
-h1 { font-size: 2rem; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; margin: 0 0 .5em; }
-h2 { font-size: 1.5rem; line-height: 1.25; font-weight: 650; letter-spacing: -.01em; margin: 0 0 1em; }
+h1 { font-size: var(--large); line-height: 1.2; font-weight: 700; letter-spacing: -.02em; margin: 0 0 .5em; }
+h2 { font-size: var(--large); line-height: 1.25; font-weight: 650; letter-spacing: -.01em; margin: 0 0 1em; }
 p { margin: 0 0 1em; max-width: 64ch; }
 a { color: inherit; text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: .22em; }
 a:hover { color: var(--blue); }
@@ -40,25 +42,24 @@ section > :last-child { margin-bottom: 0; }
 .mark { display: block; fill: currentColor; }
 .bars { fill: var(--blue); }
 
-.hello > p { font-size: clamp(1.25rem, 2.1vw, 1.5rem); line-height: 1.45; max-width: 34em; text-wrap: pretty; }
+.hello > p { font-size: var(--large); line-height: 1.45; max-width: 34em; text-wrap: pretty; }
 .id { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 24px; text-align: left; }
 .hello { text-align: center; } .hello > p { margin-inline: auto; text-wrap: balance; }
 .id img { flex: none; width: 84px; height: 84px; object-fit: cover; border-radius: 50%; }
 .id p { color: var(--quiet); line-height: 1.45; margin: 0; }
-.id h1 { font-size: 1.25rem; line-height: 1.4; font-weight: 650; letter-spacing: 0; margin: 0; }
+.id h1 { line-height: 1.4; font-weight: 650; letter-spacing: 0; margin: 0; }
 .intro, .hello { padding-bottom: clamp(32px, 4vw, 48px); }
-.intro p { font-size: 1.125rem; }
 
 /* The timeline: year, line, semester, entries. The year and semester sit the same
    distance from the line. */
 .timeline { --gap: 22px; display: grid; grid-template-columns: max-content max-content minmax(0, 1fr); row-gap: 32px; }
 .timeline > li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
-.timeline h3, .timeline dt { font-size: 1.0625rem; line-height: 48px; font-stretch: 88%; }
-.timeline h3 { font-weight: 700; margin: 0; padding-right: var(--gap); }
+.timeline h3, .timeline dt { line-height: 48px; font-stretch: 88%; }
+.timeline h3 { font-size: inherit; font-weight: 700; margin: 0; padding-right: var(--gap); }
 .timeline dl { grid-column: 2 / -1; grid-template-columns: subgrid; gap: 0; border-left: 3px solid var(--blue); }
 .timeline dt { padding: 0 32px 0 var(--gap); }
 .timeline dt:not(:first-of-type), .timeline dt:not(:first-of-type) + dd, .entry + .entry { border-top: 1px solid var(--line); }
-.tag { display: flex; max-width: none; min-height: 0; margin: 0; padding: 0; font-size: 1rem; font-weight: 400; line-height: 24px; font-stretch: 88%; }
+.tag { display: flex; max-width: none; min-height: 0; margin: 0; padding: 0; font-weight: 400; line-height: 24px; font-stretch: 88%; }
 .tag > b { flex: none; width: 8rem; padding: 12px 0; font-weight: 700; color: var(--blue); }
 .tag > span { flex: 1; position: relative; display: flex; justify-content: space-between; gap: 0 20px; padding: 12px 34px 12px 0; }
 .tag i { flex: none; font-style: normal; color: var(--quiet); }
@@ -85,38 +86,50 @@ summary:hover > span > span { text-decoration: underline; text-decoration-color:
 dl { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 8px 0; margin: 0; }
 dd { margin: 0; }
 
-/* What I did in a course: filled for lectures, outlined for the rest */
-.pill { display: inline-block; padding: 0 10px; border: 1px solid var(--pale); border-radius: 12px; font-size: .9375rem; line-height: 22px; color: var(--ink); white-space: nowrap; }
-.pill.lecture { background: var(--tint); border-color: var(--tint); }
-.tag .pills { display: flex; gap: 6px; }
+/* What I did in a course, in two columns: lectures first and in blue, then the rest */
+.pill { display: inline-block; min-width: 5.25rem; padding: 0 10px; border-radius: 12px; background: var(--soft); font-size: var(--small); line-height: 24px; text-align: center; color: var(--quiet); white-space: nowrap; }
+.pill.lecture { background: var(--tint); color: var(--blue); font-weight: 600; }
+.tag .pills { display: grid; grid-template-columns: repeat(2, 5.25rem); gap: 6px; align-items: start; }
+.pill:only-child:not(.lecture) { grid-column: 2; }
 
-/* Student ratings: a column per semester, with the scores above and the nominations below */
-.ratings { --high: 250px; --low: 72px; --dot: 1.9px; display: grid; grid-template-columns: 3rem repeat(var(--terms), minmax(0, 1fr)); margin: 32px 0 0; padding: 0; border: 0; font-stretch: 88%; }
-.ratings i { font-style: normal; }
-.scores, .shares { display: block; position: relative; height: var(--high); margin-top: 48px; }
-.shares { height: var(--low); margin-top: 64px; }
-.axes { grid-area: 1 / 1 / 2 / -1; position: relative; color: var(--quiet); font-size: .9375rem; }
-.axes b { position: absolute; left: 0; line-height: 24px; font-weight: 400; color: var(--ink); } .axes b:nth-of-type(2) { top: calc(var(--high) + 70px); }
-.axes i { position: absolute; right: 0; left: 0; bottom: var(--at); height: 0; border-top: 1px solid var(--line); line-height: 0; }
-.axes i { left: 3rem; text-indent: -3rem; }
-.ratings label { grid-area: 1 / calc(var(--col) + 1); position: relative; padding-bottom: 8px; border-radius: 4px; cursor: pointer; }
-.ratings label:hover, .ratings :checked + label { background: color-mix(in srgb, var(--tint) 55%, transparent); }
+/* Student ratings: a column per semester under one line, and the picked semester's classes below */
+.ratings { --high: 230px; display: grid; grid-template-columns: repeat(var(--terms), minmax(0, 1fr)); margin: 24px 0 0; padding: 0; border: 0; font-stretch: 88%; }
+.plot { grid-area: 1 / 1 / 2 / -1; } .plot p { display: flex; gap: 24px; height: 24px; margin: 0 0 32px; max-width: none; line-height: 24px; }
+.plot svg { display: block; width: 100%; height: var(--high); overflow: visible; }
+.plot polyline { fill: none; stroke: var(--blue); stroke-width: 2.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.plot .dept { stroke: var(--quiet); stroke-width: 1.5px; stroke-dasharray: 6 4; }
+.key::before { content: ""; display: inline-block; width: 24px; margin-right: 8px; border-top: 3px solid var(--blue); vertical-align: middle; } .key.dept::before { border-top: 2px dashed var(--quiet); }
+.ratings label { grid-area: 1 / var(--col); position: relative; z-index: 1; margin-top: 36px; padding: 20px 0 10px; text-align: center; cursor: pointer; }
+.score { display: block; position: relative; height: var(--high); }
+.score::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: calc(var(--at) - 5px); width: 10px; height: 10px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 2px var(--bg); }
+.score b { position: absolute; z-index: 1; left: 50%; padding: 0 2px; background: var(--bg); transform: translateX(-50%); bottom: calc(var(--at) + 9px); line-height: 20px; font-weight: 700; }
+.score.under b { bottom: calc(var(--at) - 29px); }
+.when { padding-top: 16px; }
+.when { display: block; line-height: 22px; font-size: var(--small); } .when > span { color: var(--quiet); }
+.when b { display: block; height: 22px; font-weight: 700; white-space: nowrap; }
+.ratings label:hover { box-shadow: inset 0 -3px var(--pale); }
+.ratings :checked + label { box-shadow: inset 0 -3px var(--blue); }
 .ratings :focus-visible + label { outline: 3px solid var(--blue); outline-offset: -1px; }
-.avg { position: absolute; left: 0; right: 0; bottom: var(--at); border-top: 1.5px dashed var(--quiet); }
-.dots { position: absolute; left: 0; right: 0; bottom: var(--at); height: 0; display: flex; align-items: center; justify-content: center; gap: 2px; }
-.dots i { flex: none; width: max(8px, calc(var(--dot) * sqrt(var(--n)))); aspect-ratio: 1; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 2px var(--bg); }
-.ratings label .shares i { position: absolute; bottom: 0; left: calc(50% - min(12px, 30%)); width: min(24px, 60%); height: var(--at); border-radius: 4px 4px 0 0; background: var(--blue); }
-.when { display: block; height: 48px; padding-top: 6px; text-align: center; line-height: 20px; font-size: .9375rem; color: var(--quiet); white-space: nowrap; }
-.when b { display: block; font-weight: 700; color: var(--ink); }
-.classes { display: none; grid-area: 2 / 1 / 3 / -1; padding-top: 20px; }
+/* Hovering or tabbing to a semester shows its numbers beside the point; the table below has them too */
+.tip { display: none; position: absolute; z-index: 2; top: 8px; left: calc(100% + 4px); padding: 12px 16px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); box-shadow: 0 4px 16px light-dark(rgb(0 61 124 / .12), rgb(0 0 0 / .5)); font-size: var(--small); line-height: 24px; text-align: left; white-space: nowrap; pointer-events: none; }
+.tip.left { left: auto; right: calc(100% + 4px); }
+.tip > span { display: block; color: var(--quiet); } .tip b { display: inline-block; min-width: 2.75rem; font-weight: 700; color: var(--ink); }
+.tip > .title { font-weight: 700; color: var(--ink); }
+.ratings label:hover, .ratings :focus-visible + label { z-index: 2; }
+.ratings :focus-visible + label .tip { display: block; }
+@media (hover: hover) { .ratings label:hover .tip { display: block; } .ratings:has(label:hover) label:not(:hover) .tip { display: none; } }
+.ratings label:hover .score::before, .ratings :focus-visible + label .score::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px solid var(--line); }
+.classes { display: none; grid-area: 2 / 1 / 3 / -1; margin-top: 32px; }
 :checked + label + .classes { display: block; }
-.classes h3 { margin: 0 0 8px; font-size: 1.0625rem; }
-.classes li { display: grid; grid-template-columns: 7rem 8rem 13rem minmax(0, 1fr); align-items: center; padding: 11px 0; border-top: 1px solid var(--line); line-height: 26px; }
-.classes li > b { color: var(--blue); } .classes .pill { justify-self: start; }
-.classes strong { display: inline-block; min-width: 3rem; font-weight: 700; }
+.classes table { width: 100%; max-width: 640px; border-collapse: collapse; line-height: 24px; }
+.classes caption { padding-bottom: 6px; text-align: left; font-weight: 700; }
+.classes th, .classes td { padding: 9px 0 9px 12px; border-bottom: 1px solid var(--line); text-align: right; font-weight: 400; }
+.classes th:first-child { padding-left: 0; text-align: left; } .classes thead th { color: var(--quiet); }
+.classes tfoot th, .classes tfoot td { border: 0; font-weight: 700; } .classes i { font-style: normal; color: var(--quiet); }
+.classes b { display: inline-block; min-width: 5.5rem; font-weight: 700; color: var(--blue); }
 
 /* Recommendation login and inbox */
-button { font: 600 1rem/1.2 Mona, system-ui, sans-serif; min-height: 46px; padding: 10px 18px; border: 1px solid var(--fill); border-radius: 4px; background: var(--fill); color: #fff; cursor: pointer; }
+button { font: 600 1.0625rem/1.2 Mona, system-ui, sans-serif; min-height: 46px; padding: 10px 18px; border: 1px solid var(--fill); border-radius: 4px; background: var(--fill); color: #fff; cursor: pointer; }
 button:hover { background: color-mix(in srgb, var(--fill) 85%, #000); }
 button:disabled { opacity: .5; cursor: default; }
 button.line, button.line:hover { background: none; border-color: var(--blue); color: var(--blue); }
@@ -130,15 +143,14 @@ textarea { resize: vertical; }
 .or { text-align: center; color: var(--quiet); margin: 14px 0 6px; }
 #login-status { margin: 18px 0 0; }
 .write { max-width: 640px; } .write label { display: block; font-weight: 600; margin-bottom: 12px; }
-.hint { color: var(--quiet); margin: 8px 0 16px; } .intro .hint { font-size: .9375rem; }
+.hint { color: var(--quiet); margin: 8px 0 16px; } .intro .hint { font-size: var(--small); }
 #mine-status { margin: 18px 0 0; } #sent { margin: 40px 0 0; }
 .requests li { padding: 20px 0; }
 .requests:empty { display: none; }
 .message { white-space: pre-wrap; overflow-wrap: anywhere; }
-.requests h2 { font-size: 1.25rem; }
 .answer { display: grid; gap: 16px; max-width: 640px; }
 
-.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; padding: 16px 0 40px; font-size: .9375rem; color: var(--quiet); }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; padding: 16px 0 40px; font-size: var(--small); color: var(--quiet); }
 .foot p { margin: 0; max-width: none; }
 .foot p:last-child { display: flex; flex-wrap: wrap; gap: 0 20px; }
 
@@ -152,12 +164,12 @@ textarea { resize: vertical; }
   .timeline dt:not(:first-of-type) { padding-top: 8px; } .timeline dt:not(:first-of-type) + dd { border: 0; }
   .tag > b { width: 7.5rem; }
   .tag > span { display: block; } .tag i { display: block; }
-  .tag .pills { display: flex; margin-top: 4px; }
+  .tag .pills { display: flex; margin-top: 4px; } .pill { min-width: 0; }
+  .classes tbody b { display: block; } .classes thead th { font-size: var(--small); } .classes i { display: block; font-size: var(--small); line-height: 18px; }
   .entry > div { padding-left: 0; }
-  .ratings { --high: 220px; --dot: 1.05px; grid-template-columns: 2rem repeat(var(--terms), minmax(0, 1fr)); font-stretch: 75%; }
-  .axes i { left: 2rem; text-indent: -2rem; font-size: .8125rem; } .when { height: 64px; font-size: .75rem; line-height: 16px; } .when b { width: min-content; margin: 2px auto 0; }
-  .classes { font-stretch: 88%; } .classes li { grid-template-columns: 4.25rem minmax(0, 1fr) 5.75rem 4rem; align-items: start; line-height: 24px; }
-  .classes li > b { font-size: .9375rem; } .classes li .quiet { display: block; font-size: .875rem; line-height: 18px; } .wide { display: none; }
+  .ratings { --high: 190px; } .score b, .when { font-size: var(--small); font-stretch: 75%; letter-spacing: -.02em; }
+  .score::after { width: 8px; height: 8px; left: calc(50% - 4px); bottom: calc(var(--at) - 4px); }
+  .when b { width: min-content; height: 36px; margin: 0 auto; line-height: 18px; white-space: normal; }
 }
 @media (max-width: 380px) { #contact dl { grid-template-columns: 7rem minmax(0, 1fr); } .top nav { gap: 0 16px; } }
 @media print { .top nav, .foot, button { display: none; } }
