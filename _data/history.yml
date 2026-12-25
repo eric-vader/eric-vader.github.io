@@ -22,12 +22,12 @@
   - when: May to Dec 2015
     what: Research Intern
     where: A*STAR Institute of High Performance Computing
-    short: A*STAR
+    short: IHPC
     detail: Autonomous machine learning, and a cloud platform for building models together.
   - when: Jan to Jul 2013
     what: Research Intern
     where: A*STAR Institute of High Performance Computing
-    short: A*STAR
+    short: IHPC
     detail: 'Route My Day: recommending routes and places to visit.'
 - title: Education
   items:

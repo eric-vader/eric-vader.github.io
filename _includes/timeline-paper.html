@@ -1,6 +1,6 @@
 {%- assign p = include.paper %}{% assign strong_name = site.data.profile.name | prepend: "<strong>" | append: "</strong>" -%}
 <details class="entry pub">
-  <summary class="tag"><b>{{ p.short }}</b><span><span>{{ p.title }}</span> <i>{% if p.short == "PhD" %}Thesis{% else %}Paper{% endif %}</i></span></summary>
+  <summary class="tag">{% include label.html short=p.short %}<span><span>{{ p.title }}</span> <i>{% if p.short == "PhD" %}Thesis{% else %}Paper{% endif %}</i></span></summary>
   <div>
     <p>{{ p.authors | replace: site.data.profile.name, strong_name }}. {{ p.venue }}.</p>
     <p>{{ p.about }}</p>

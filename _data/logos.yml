@@ -1,0 +1,11 @@
+# Logos on the timelines, by the `short` label of a paper or history entry. A label
+# that isn't listed here shows as text. `width` is in pixels, at most 104, and
+# balances logos of different shapes. Use official files, unaltered.
+NUS: { file: /img/nus_logo.svg, width: 78, name: NUS }
+PhD: { file: /img/nus_logo.svg, width: 78, name: NUS }
+EMNLP: { file: /img/emnlp_logo.png, width: 104, name: EMNLP }
+ICML: { file: /img/icml_logo.svg, width: 92, name: ICML }
+AAAI: { file: /img/aaai_logo.svg, width: 50, name: AAAI }
+IHPC: { file: /img/ihpc_logo.png, width: 96, name: A*STAR IHPC }
+USC: { file: /img/usc_logo.svg, width: 88, name: USC }
+Scanteak: { file: /img/scanteak_logo.png, width: 88, name: Scanteak }

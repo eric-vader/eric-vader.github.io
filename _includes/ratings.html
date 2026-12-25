@@ -4,8 +4,8 @@
 {%- for term in terms %}{% assign y = term | split: " " | first %}{% assign years = years | push: y %}{% endfor %}
 {%- assign years = years | uniq %}
 <p>{{ site.data.text.teaching.ratings.body | replace: "FIRST", years.last | replace: "LAST", years.first }}</p>
-<div class="scale" aria-hidden="true"><span><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></span></div>
 <ol class="timeline ratings">
+  <li class="scale" aria-hidden="true"><span><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></span></li>
 {%- for year in years %}
   <li>
     <h3>{{ year | remove: "AY" }}</h3>
