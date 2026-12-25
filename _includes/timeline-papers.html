@@ -11,8 +11,7 @@
       {%- capture entries %}
         {%- for p in site.data.papers %}{% assign y = p.venue | split: " " | last %}{% assign k = "Paper" %}{% if p.short == "PhD" %}{% assign k = "Thesis" %}{% endif %}
         {%- if y == year and k == kind %}
-        {%- assign where = p.short %}{% if k == "Thesis" %}{% assign where = "NUS" %}{% endif %}
-        {% include timeline-paper.html paper=p note=where %}
+        {% include timeline-paper.html paper=p %}
         {%- endif %}{% endfor %}
       {%- endcapture %}
       {%- if entries contains "<details" %}

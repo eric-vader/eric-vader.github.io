@@ -23,7 +23,7 @@ If a file has a mistake in it, the build fails and the site stays as it was.
 | Experience, education, awards, service | `record/history.yml` in the dossier, then `make site` |
 | Recommendation page: wording and login settings | `_data/recommendation.yml` |
 | Student ratings | `record/ratings.yml` in the dossier, then `make site` |
-| Logos on the timelines | `_data/logos.yml` |
+| Logos in opened timeline entries | `_data/logos.yml` |
 | Menu, search-engine title and description | `_config.yml` |
 
 If a value contains a colon followed by a space, or starts with a symbol, put

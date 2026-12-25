@@ -1,3 +1,0 @@
-{%- comment %} The start of a timeline entry: its logo, or its label as text. `repeat` hides a logo already shown just above. {% endcomment %}
-{%- assign logo = site.data.logos[include.short] -%}
-{%- if logo %}<b class="logo{% if include.repeat %} repeat{% endif %}"><span class="plate"><img src="{{ logo.file | relative_url }}" width="{{ logo.width }}" alt="{{ logo.name }}"></span></b>{% else %}<b>{{ include.short }}</b>{% endif -%}

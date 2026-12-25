@@ -8,12 +8,12 @@
     <h3>{{ year }}</h3>
     <dl>
       {%- for g in site.data.history %}
-      {%- assign above = "" %}
       {%- capture entries %}
-        {%- for i in g.items %}{% assign y = i.when | remove: " to now" | split: " " | last %}{% if y == year %}{% assign again = false %}{% if i.short == above %}{% assign again = true %}{% endif %}{% assign above = i.short %}
+        {%- for i in g.items %}{% assign y = i.when | remove: " to now" | split: " " | last %}{% if y == year %}
         <details class="entry lead">
-          <summary class="tag">{% include label.html short=i.short repeat=again %}<span><span>{{ i.what }}</span> <i>{{ i.when }}</i></span></summary>
+          <summary class="tag"><b>{{ i.short }}</b><span><span>{{ i.what }}</span> <i>{{ i.when }}</i></span></summary>
           <div>
+            {% include logo.html short=i.short %}
             <p>{{ i.where }}.</p>
             {%- if i.detail %}<p>{{ i.detail }}</p>{% endif %}
             {%- if i.link %}<p class="links"><a href="{{ i.link | relative_url }}">{{ i.link_text }}</a></p>{% endif %}

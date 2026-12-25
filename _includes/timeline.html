@@ -27,7 +27,7 @@ to show its details.
         {%- unless include.show == "courses" %}
         {%- assign papers = site.data.papers | where: "term", term %}
         {%- for p in papers %}
-        {% include timeline-paper.html paper=p note="Paper" %}
+        {% include timeline-paper.html paper=p kind=true %}
         {%- endfor %}
         {%- endunless %}
       </dd>
