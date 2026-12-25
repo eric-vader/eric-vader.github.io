@@ -12,8 +12,9 @@ home:
   recommendation: Ask for a recommendation
 
 teaching:
+  # An excerpt from my teaching philosophy statement, word for word
   body: |
-    In my courses, you usually write a method yourself before using a library for it, so you know what the library is doing. The TCX and TIC courses are for working adults studying part-time.
+    My core belief is that genuine learning begins when students step out of the black box. When the physicist Richard Feynman died, his blackboard read: “What I cannot create, I do not understand.” My courses hold students to the same standard: they derive the algorithm, build the model, and write the system themselves. Understanding earned this way outlasts any single course and equips students to weather technological change.
   timeline: Courses by semester
   ratings:
     heading: Student ratings

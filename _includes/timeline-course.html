@@ -21,10 +21,8 @@
       <tbody><tr><th scope="row">{{ t.answers }}</th>{{ answers }}</tr>
       {%- if any > 0 %}<tr><th scope="row">{{ t.nominations }}</th>{{ nominations }}</tr>{% endif %}</tbody>
     </table>{% endif %}
-    {%- comment %} The Teaching page says once which courses are for adult learners {% endcomment %}
-    {%- assign note = c.note | remove: "For part-time adult learners." | strip %}
-    {%- if note != "" %}
-    <p>{{ note }}</p>{% endif %}
+    {%- if c.note %}
+    <p>{{ c.note }}</p>{% endif %}
     {%- if run.quote %}
     <blockquote>{{ run.quote }}</blockquote>
     {%- elsif run.did %}
