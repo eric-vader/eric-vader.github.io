@@ -41,7 +41,7 @@ section > :last-child { margin-bottom: 0; }
 .top nav [aria-current] { font-weight: 700; color: var(--blue); }
 .top a:hover, .top nav [aria-current] { text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: .4em; }
 .mark { display: block; fill: currentColor; }
-.bars { fill: var(--blue); }
+.mark .out { fill: var(--blue); }
 
 .id { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 24px; text-align: left; }
 /* Everything outside the timelines is centered, so that no page leans to one side */
