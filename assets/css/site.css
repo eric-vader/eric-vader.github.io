@@ -85,6 +85,11 @@ summary:hover > span > span { text-decoration: underline; text-decoration-color:
 [open] .logo { display: block; }
 [open] b > span:has(+ .logo) { opacity: 0; }
 @media (prefers-color-scheme: dark) { .logo { left: 0; padding: 5px 8px; background: #fff; border-radius: 4px; } }
+/* Side by side, labels and logos sit flush right, next to their titles. On a phone they stay left, above the text. */
+@media (min-width: 761px) {
+  .tag > b { padding-right: 24px; text-align: right; }
+  .logo { left: auto; right: calc(24px - var(--right, 0px)); }
+}
 .entry > div p { margin: 0 0 6px; } .entry > div p:last-child { margin: 0; }
 .more { margin-top: 32px; }
 
@@ -98,20 +103,28 @@ dd { margin: 0; }
 .tag .pills { display: grid; grid-template-columns: repeat(2, 5.5rem); gap: 6px; align-items: start; }
 .pill b { margin-left: 3px; font-weight: 700; color: var(--ink); }
 .tag .scored { grid-template-columns: repeat(2, 7.25rem); }
-.pill:only-child:not(.lecture) { grid-column: 2; }
+.pill:first-child:not(.lecture, :has(~ .pill)) { grid-column: 2; }
 
-/* An opened course: its numbers sit right under the rating they belong to, then a student's comment */
-.figures { display: grid; margin: 0 0 14px; } .figures:last-child { margin: 0; }
-.figures thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-.figures tbody { display: grid; }
-.figures tr { display: grid; grid-template-columns: minmax(0, 1fr) repeat(2, 7.25rem); gap: 0 6px; line-height: 32px; }
-.figures tr + tr { border-top: 1px solid var(--line); }
-.figures th { padding: 0; font-weight: 400; text-align: left; color: var(--quiet); }
-.figures td { padding: 0; text-align: center; }
-.figures:not(.two, .first) td { grid-column: 3; }
-blockquote { position: relative; max-width: 58ch; margin: 0; padding-left: .6rem; text-wrap: pretty; }
+/* A course's responses and nominations: a tooltip on its ratings, above them so that it never hides the next row.
+   Touch screens get the same numbers as a table in the opened entry, as does an entry with nothing else to show. */
+.tag .pills { position: relative; }
+.tag .numbers { width: max-content; top: auto; bottom: calc(100% + 8px); left: auto; right: 0; grid-template-columns: auto repeat(var(--roles), auto); gap: 0 20px; }
+.tag .numbers > * { white-space: nowrap; } .tip.numbers b { min-width: 0; }
+.tag:focus-visible .numbers { display: grid; }
+@media (hover: hover) {
+  .tag .pills:hover .numbers { display: grid; }
+  .scored:hover .pill { box-shadow: 0 0 0 1px var(--blue); }
+  .figures:not(:only-child) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+}
+.figures { border-collapse: collapse; margin: 0 0 14px; line-height: 32px; } .figures:last-child { margin: 0; }
+.figures th, .figures td { padding: 0 14px 0 0; white-space: nowrap; font-weight: 400; text-align: left; }
+.figures th { color: var(--quiet); } .figures:not(.two) thead { display: none; }
+
+/* A student's comment, on the same soft grey as the pills */
+blockquote { margin: 0; padding: 14px 20px 14px 30px; border-radius: 12px; background: var(--soft); text-wrap: pretty; }
+p + blockquote { margin-top: 10px; }
 blockquote::before, blockquote::after { font-weight: 700; color: var(--blue); }
-blockquote::before { content: "\201c"; position: absolute; left: 0; } blockquote::after { content: "\201d"; margin-left: 2px; }
+blockquote::before { content: "\201c"; float: left; margin-left: -.6rem; } blockquote::after { content: "\201d"; margin-left: 2px; }
 
 /* Student ratings: a column per semester under one line, each a link to that semester on the timeline */
 .ratings { --high: 230px; --dot: 1.8px; --key: 24px; display: grid; grid-template-columns: repeat(var(--terms), minmax(0, 1fr)); margin: 24px 0 0; padding: 0; border: 0; }
@@ -182,9 +195,6 @@ textarea { resize: vertical; }
   .tag > span { display: block; } .tag i { display: block; }
   .tag .pills { display: flex; flex-wrap: wrap; margin-top: 4px; } .pill { flex: none; min-width: 0; padding: 0 8px; }
   .entry > div { padding-left: 0; }
-  .figures tr { grid-template-columns: 8.5rem repeat(2, minmax(0, 1fr)); }
-  .figures td { text-align: left; } .figures:not(.two, .first) td { grid-column: 2; }
-  .figures.two thead { position: static; clip-path: none; width: auto; height: auto; }
   .ratings { --high: 190px; --dot: 1.2px; --key: 72px; } .ratings:not(:has(.dept)) { --key: 48px; } .plot p { flex-direction: column; align-items: center; } .score b, .when { font-stretch: 75%; letter-spacing: -.02em; }
   .when b { width: min-content; height: 36px; margin: 0 auto; line-height: 18px; white-space: normal; }
 }

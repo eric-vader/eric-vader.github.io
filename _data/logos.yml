@@ -3,11 +3,12 @@
 # gives each logo about the same area, so that none looks bigger than the rest: the
 # square root of 2150 x width / height of the image, but at most 96 wide and 30 high.
 # `x` and `y` nudge a logo by that many pixels, so that every logo starts on the same
-# line and the name inside it is level with the title. Use official files, unaltered.
+# line and the name inside it is level with the title; `right` does the same for the
+# right edge, which counts on wide screens. Use official files, unaltered.
 NUS: { file: /img/nus_logo.svg, width: 66, y: 8 }
 PhD: { file: /img/nus_logo.svg, width: 66, y: 8 }
 EMNLP: { file: /img/emnlp_logo.png, width: 96 }
-ICML: { file: /img/icml_logo.svg, width: 80, x: -1, y: 5 }
+ICML: { file: /img/icml_logo.svg, width: 80, x: -1, right: 2, y: 5 }
 AAAI: { file: /img/aaai_logo.svg, width: 42 }
 IHPC: { file: /img/ihpc_logo.png, width: 80 }
 "A*STAR": { file: /img/astar_logo.png, width: 75, x: -2 }

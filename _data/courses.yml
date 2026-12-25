@@ -7,14 +7,14 @@
     runs:
     - term: AY26/27 S1
       role: Lecture
-      quote: He makes concepts very clear and easy to understand, keeps lectures lighthearted, and cares a lot about students’ learning and understanding.
+      quote: Prof Eric really increased my interest in the course from the very beginning, and I feel that the way he taught catered to all kinds of learners – fast or slow, visual or textual learners, and across varying levels of understanding of ML.
     - term: AY25/26 S1
       role: Lecture
-      quote: He structures each lecture in a clear, logical sequence that helps us build understanding step by step.
+      quote: He structures each lecture in a clear, logical sequence that helps us build understanding step by step. I can really sense his passion for the subject, and I genuinely enjoy his classes.
     - term: AY24/25 S1
       role: Lecture
       did: Lectures, grading and exams
-      quote: Introducing the intuition at the start of the concept makes it easier to follow and understand.
+      quote: Extremely passionate, fun and clear. He understands what appeals to the students in terms of combining current affairs with the content taught. Teaches without making things overwhelming.
   - code: TCX2006
     name: Introduction to AI and Machine Learning
     note: For part-time adult learners.
@@ -28,11 +28,11 @@
     - term: AY24/25 S1
       role: Tutorial
       did: Tutorials, grading and exams, and designed the class contest
-      quote: Eric puts in a lot of effort to make his tutorials interesting and frequently engages students, encouraging group discussions.
+      quote: He is always reaching out to ensure that students are kept up to pace, and is very understanding and patient in teaching the content. He is very receptive to feedback and listens to what the students need help with and improves.
     - term: AY23/24 S2
       role: Tutorial
       did: Tutorials and grading
-      quote: Patient in guiding us to attain the answers on our own by giving appropriate prompts that encourages us to critically think.
+      quote: Always tries to make sure we understand the content. Even if I am behind in lectures, attending his tutorial sessions helps me find out which parts I need to focus on to catch up.
     - term: AY23/24 S1
       role: Tutorial
       did: Tutorials, grading and exam questions
@@ -43,11 +43,11 @@
     - term: AY22/23 S1
       role: Tutorial
       did: Tutorials and exam questions, and reviewed the learning materials
-      quote: It is refreshing to attend his classes as he asks thought-provoking questions and encourages participation from the class.
+      quote: Eric is a seasoned graduate tutor who goes the extra mile to engage the class. It is refreshing to attend his classes as he asks thought-provoking questions and encourages participation from the class.
     - term: AY21/22 S2
       role: Tutorial
       did: Tutorials, grading and exam questions. Organised the tutors who graded assignments, and designed the rubrics
-      quote: Excellent tutor. Goes out of his way to help students. Incredibly easy to approach.
+      quote: By keeping the knowledge-sharing lighthearted, he is able to retain the attention of students well while keeping it entertaining and engaging. Very few TAs have been able to do that in my experience and it makes him stand apart as an educator.
 - area: Software engineering and applications
   courses:
   - code: TCX2004
@@ -56,27 +56,27 @@
     runs:
     - term: AY26/27 S1
       role: Lecture
-      quote: This is a particularly difficult course to teach, yet he teaches it effectively and with great clarity.
+      quote: 'Eric runs the course like a real engineering workflow: GitHub-based submissions, results returned as issues within about a day of each Practice, and a cumulative project that is deployed and defended live without AI.'
     - term: AY25/26 S1
       role: Lecture and Tutorial
-      quote: He also takes feedback very well and actively adjusts his teaching approach to cater to what students need, which shows his strong dedication to continuous improvement.
+      quote: Prof Eric teaches with clarity and structure, linking course concepts to real-world applications that make learning practical and engaging. Beyond his lessons, he genuinely cares about his students’ progress and well-being, always ensuring we understand the fundamentals.
   - code: TCX3221
     name: Software Engineering
     note: For part-time adult learners.
     runs:
     - term: AY26/27 S1
       role: Lecture and Tutorial
-      quote: He is knowledgeable and engaging. He pays attention to students’ needs and takes their feedback seriously.
+      quote: He planned the course well, covering relevant concepts and topics through individual and group projects. He is knowledgeable and takes feedback seriously, making adjustments to address students’ needs.
     - term: AY25/26 S2
       role: Lecture and Tutorial
-      quote: The ability to take our feedback seriously and adapt and mold the classes to it.
+      quote: What I appreciate most is how he clearly explains the reasoning behind complex concepts—why they are developed in a certain way—rather than just focusing on what they are. This approach has greatly deepened my understanding and allowed me to apply these ideas more effectively.
   - code: TIC2002
     name: Introduction to Software Engineering
     note: For part-time adult learners.
     runs:
     - term: AY26/27 S1
       role: Lecture and Tutorial
-      quote: I have been able to pick up the subject much faster than I initially expected, and I genuinely appreciate the effort he puts into making the material accessible to students from different backgrounds.
+      quote: What I appreciate most is that he does not simply teach us what to know, but encourages us to understand why and how things work. His approach has helped me develop greater confidence in learning unfamiliar concepts and has made a meaningful difference in my learning experience.
     - term: AY25/26 S2
       role: Lecture and Tutorial
   - code: CS2103/T
@@ -91,7 +91,7 @@
     runs:
     - term: AY21/22 S2
       role: Tutorial
-      quote: Really cool to have protected time and space to think about SWE principles!
+      quote: Thanks Eric for the tutorials! Really cool to have protected time and space to think about SWE principles!
   - code: CS3203
     name: Software Engineering Project
     runs:
@@ -105,7 +105,7 @@
     - term: AY19/20 S2
       role: Recitation
       did: Recitations and lecture support, and developed the testing tools
-      quote: Provided a lot of guidance and support which helped us through stressful times
+      quote: I was able to learn effectively through his patient and sophisticated guidance. I feel that I could not ask for a better tutor.
     - term: AY18/19 S2
       role: Tutorial and Recitation
       did: Tutorials, recitations and lecture support
@@ -113,7 +113,7 @@
     - term: AY18/19 S1
       role: Tutorial and Recitation
       did: Tutorials and recitations
-      quote: Good at expressing his thoughts, friendly, hardworking, easy to approach
+      quote: Willing to take time outside of class to explain concepts
 - area: Programming and algorithms
   courses:
   - code: CS3230
@@ -122,7 +122,7 @@
     - term: AY24/25 S2
       role: Tutorial
       did: Tutorials, the summary lecture, grading and exam questions, and improved the tutorial materials
-      quote: He is very involved with us and in making sure we are good with this super tough subject.
+      quote: He is very involved with us and in making sure we are good with this super tough subject. I really appreciate his dedication and he really goes the extra mile to help improve our learning.
   - code: CS1010
     name: Programming Methodology
     runs:
