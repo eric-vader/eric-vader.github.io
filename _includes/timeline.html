@@ -24,13 +24,13 @@ line per semester. Years older than `recent` are folded away.
       <dd>
         {%- for kind in kinds %}{% for area in site.data.courses %}{% for c in area.courses %}{% assign run = c.runs | where: "term", term | first %}
         {%- if run %}{% assign k = "tut" %}{% if run.role contains "Lecture" %}{% assign k = "lead" %}{% endif %}{% if k == kind %}
-        <a class="{{ k }}" href="{{ '/teaching' | relative_url }}#{{ c.code | slugify }}"><b>{{ c.code }}</b> {{ c.name }}<span class="sr">, {{ run.role | downcase }}</span></a>
+        <a class="tag {{ k }}" href="{{ '/teaching' | relative_url }}#{{ c.code | slugify }}"><b>{{ c.code }}</b> <span>{{ c.name }}<span class="sr">, {{ run.role | downcase }}</span></span></a>
         {%- endif %}{% endif %}{% endfor %}{% endfor %}{% endfor %}
         {%- assign papers = site.data.papers | where: "term", term %}
         {%- if papers.size > 0 %}
         <div class="pubs">
         {%- for p in papers %}
-        <a class="pub" href="{{ p.url | relative_url }}"><b>{{ p.short }}</b> <span>{{ p.title }}</span></a>
+        <a class="tag pub" href="{{ p.url | relative_url }}"><b>{{ p.short }}</b> <span>{{ p.title }}</span></a>
         {%- endfor %}
         </div>
         {%- endif %}

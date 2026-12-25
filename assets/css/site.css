@@ -13,7 +13,9 @@
   --fill: light-dark(#003d7c, #3273bb);    /* the same blue behind white text */
   --pale: light-dark(#a9c6e4, #2c4a6b);
   --orange: #ef7c00;                        /* NUS Orange */
-  --peach: light-dark(#ffeadb, #462c18);
+  --lead-tint: light-dark(#dfeaf6, #1c3350);
+  --tut-tint: light-dark(#f0f5fa, #1b2735);
+  --pub-tint: light-dark(#ffeadb, #462c18);
   --bad: light-dark(#b3261e, #ff9a90);
   --side: 13rem;  /* left column of every list */
 }
@@ -57,6 +59,12 @@ section > :last-child { margin-bottom: 0; }
 .lead { background: var(--fill); color: #fff; }
 .tut { background: var(--pale); color: var(--ink); }
 .pub { background: var(--orange); color: #1b1f24; }
+/* A block: the code on solid colour, the rest on a tint of it */
+.tag { display: flex; font-size: .9375rem; line-height: 24px; font-stretch: 88%; text-decoration: none; }
+.tag b { flex: none; padding: 4px 9px; font-weight: 650; }
+.tag > span { flex: 1; padding: 4px 10px; background: var(--tut-tint); color: var(--ink); }
+.lead > span { background: var(--lead-tint); }
+.pub > span { background: var(--pub-tint); }
 .timeline > li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); padding-bottom: 28px; }
 .timeline > li:last-child { padding-bottom: 0; }
 .timeline h3 { font-size: 1.25rem; line-height: 1.6; font-weight: 650; font-stretch: 88%; margin: 0; }
@@ -64,12 +72,7 @@ section > :last-child { margin-bottom: 0; }
 .timeline dt { font-stretch: 88%; line-height: 32px; }
 .timeline dd { display: flex; flex-wrap: wrap; gap: 4px; }
 .pubs { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px; }
-.timeline a { padding: 4px 10px; font-size: .9375rem; line-height: 24px; font-stretch: 88%; text-decoration: none; }
-.timeline .pub { display: flex; padding: 0; background: var(--peach); color: var(--ink); }
-.pub b { flex: none; margin: 0; padding: 4px 10px; background: var(--orange); color: #1b1f24; }
-.pub span { padding: 4px 10px; }
 .timeline a:hover { text-decoration: underline; text-decoration-color: currentColor; }
-.timeline b { font-weight: 650; margin-right: 4px; }
 .timeline + details { margin-top: 20px; }
 details .timeline { padding-top: 12px; } details .list { padding-top: 12px; }
 
@@ -82,7 +85,6 @@ details .timeline { padding-top: 12px; } details .list { padding-top: 12px; }
 .title { font-weight: 650; }
 .links, .runs { display: flex; flex-wrap: wrap; gap: 0 22px; }
 .runs { gap: 4px; margin-top: 8px; }
-.runs li { padding: 4px 10px; font-size: .9375rem; line-height: 24px; font-stretch: 88%; }
 .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 64px; }
 .notes span { display: block; }
 dl { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 8px 0; margin: 0; }
