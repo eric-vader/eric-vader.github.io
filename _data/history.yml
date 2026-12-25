@@ -1,90 +1,76 @@
-# Entries marked `earlier: true` fold away at the end of their section.
+# Generated from the full record in the private dossier repository.
+# Change it there and run `make site`, or the next run will undo your edit.
 - title: Experience
   items:
-    - when: Jul 2024 to now
-      what: Lecturer
-      where: NUS School of Computing
-    - when: Aug 2023 to Jun 2024
-      what: Teaching Assistant
-      where: NUS School of Computing
-    - when: Aug 2018 to Aug 2023
-      what: Graduate Tutor
-      where: NUS School of Computing
-    - when: Dec 2017 to Apr 2018
-      earlier: true
-      what: Quality control IT project
-      where: Scanteak
-      detail: Web and Android app.
-    - when: May to Aug 2016
-      earlier: true
-      what: Software Engineering Intern
-      where: Church of Singapore (Bukit Timah)
-      detail: Designed and deployed a church management system.
-    - when: May to Dec 2015
-      earlier: true
-      what: Research Intern
-      where: A*STAR Institute of High Performance Computing
-      detail: Autonomous machine learning, and a cloud platform for building models together.
-    - when: Jan to Jul 2013
-      earlier: true
-      what: Research Intern
-      where: A*STAR Institute of High Performance Computing
-      detail: "Route My Day: recommending routes and places to visit."
-    - when: Feb 2011 to Dec 2012
-      earlier: true
-      what: First Sergeant, Trainer
-      where: Singapore Army
+  - when: Jul 2024 to now
+    what: Lecturer
+    where: NUS School of Computing
+  - when: Aug 2023 to Jun 2024
+    what: Teaching Assistant
+    where: NUS School of Computing
+  - when: Aug 2018 to Aug 2023
+    what: Graduate Tutor
+    where: NUS School of Computing
+  - when: Dec 2017 to Apr 2018
+    what: Quality control IT project
+    where: Scanteak
+    detail: Web and Android app.
+  - when: May to Dec 2015
+    what: Research Intern
+    where: A*STAR Institute of High Performance Computing
+    detail: Autonomous machine learning, and a cloud platform for building models together.
+  - when: Jan to Jul 2013
+    what: Research Intern
+    where: A*STAR Institute of High Performance Computing
+    detail: 'Route My Day: recommending routes and places to visit.'
 - title: Education
   items:
-    - when: Aug 2018 to Jan 2024
-      what: PhD in Computer Science
-      where: National University of Singapore
-      detail: "Thesis: Bayesian Optimization Techniques for High-Dimensional and Adversarial Settings, advised by Jonathan Scarlett."
-      link: /publications/HanLWE_30Jan2024.pdf
-      link_text: Read the thesis (PDF, 12 MB)
-    - when: Aug 2013 to Jan 2018
-      what: Bachelor of Computing in Computer Science, Honours (Highest Distinction)
-      where: National University of Singapore
-      detail: Turing Programme.
-    - when: Jan to May 2016
-      what: Student exchange
-      where: USC Viterbi School of Engineering
+  - when: Aug 2018 to Jan 2024
+    what: PhD in Computer Science
+    where: National University of Singapore
+    detail: 'Thesis: Bayesian Optimization Techniques for High-Dimensional and Adversarial Settings, advised by Jonathan Scarlett.'
+    link: /publications/HanLWE_30Jan2024.pdf
+    link_text: Read the thesis (PDF, 12 MB)
+  - when: Aug 2013 to Jan 2018
+    what: Bachelor of Computing in Computer Science, Honours (Highest Distinction)
+    where: National University of Singapore
+    detail: Turing Programme.
+  - when: Jan to May 2016
+    what: Student exchange
+    where: USC Viterbi School of Engineering
 - title: Awards
   items:
-    - when: "2023"
-      what: Full-Time Teaching Assistant Award
-      where: NUS School of Computing
-    - when: "2022"
-      what: Certificate of Accomplishment, Long Service Award
-      where: National University of Singapore
-      detail: For five years as a Graduate Tutor.
-    - when: "2018"
-      what: Outstanding Undergraduate Researcher Prize, individual
-      where: National University of Singapore
-      detail: For a final-year project on feature subset selection using reinforcement learning.
-      link: /misc/List-of-OURP-Winners-AY201718.pdf
-      link_text: See the list of winners (PDF)
-    - when: "2018"
-      what: Certificate of Merit, Algorithms and Theory focus area
-      where: NUS School of Computing
-    - when: "2018"
-      what: Dean’s List
-      where: NUS School of Computing
-    - when: "2012"
-      what: A*STAR Undergraduate Scholarship
-      where: Agency for Science, Technology and Research
+  - when: '2023'
+    what: Full-Time Teaching Assistant Award
+    where: NUS School of Computing
+  - when: '2022'
+    what: Certificate of Accomplishment, Long Service Award
+    where: National University of Singapore
+    detail: For five years as a Graduate Tutor.
+  - when: '2018'
+    what: Outstanding Undergraduate Researcher Prize, individual
+    where: National University of Singapore
+    detail: For a final-year project on feature subset selection using reinforcement learning.
+    link: /misc/List-of-OURP-Winners-AY201718.pdf
+    link_text: See the list of winners (PDF)
+  - when: '2018'
+    what: Certificate of Merit, Algorithms and Theory focus area
+    where: NUS School of Computing
+  - when: '2018'
+    what: Dean’s List
+    where: NUS School of Computing
+  - when: '2012'
+    what: A*STAR Undergraduate Scholarship
+    where: Agency for Science, Technology and Research
 - title: Service
   items:
-    - when: "2023"
-      what: Session chair, Workshop on Information Theory and Data Science
-      where: Institute for Mathematical Sciences, NUS
-    - when: "2022"
-      what: Reviewer
-      where: International Conference on Machine Learning (ICML)
-    - when: "2021"
-      what: Programme committee and panel moderator
-      where: NUS Computing Research Week
-      detail: Moderated the panel “Heterogeneity in Federated Learning”.
-    - when: 2011 to 2023
-      what: Head of IT, cell group leader and tutor, as a volunteer
-      where: Impact Life Church
+  - when: '2023'
+    what: Session chair, Workshop on Information Theory and Data Science
+    where: Institute for Mathematical Sciences, NUS
+  - when: '2022'
+    what: Reviewer
+    where: International Conference on Machine Learning (ICML)
+  - when: '2021'
+    what: Programme committee and panel moderator
+    where: NUS Computing Research Week
+    detail: Moderated the panel “Heterogeneity in Federated Learning”.

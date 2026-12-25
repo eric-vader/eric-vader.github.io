@@ -9,21 +9,10 @@ description: Eric Han's experience, education, awards and service. Lecturer at t
 {%- for group in site.data.history %}
 <section>
   <h2>{{ group.title }}</h2>
-  {%- assign old = group.items | where: "earlier", true %}
   <ol class="list">
-    {%- for i in group.items %}{% unless i.earlier %}
+    {%- for i in group.items %}
     {% include history-item.html item=i %}
-    {%- endunless %}{% endfor %}
+    {%- endfor %}
   </ol>
-  {%- if old.size > 0 %}
-  <details>
-    <summary>Earlier</summary>
-    <ol class="list">
-      {%- for i in old %}
-      {% include history-item.html item=i %}
-      {%- endfor %}
-    </ol>
-  </details>
-  {%- endif %}
 </section>
 {%- endfor %}

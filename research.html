@@ -10,11 +10,19 @@ description: Eric Han's papers on Bayesian optimization, adversarial attacks on 
 
 <section>
   <h2>Papers</h2>
-  <ul class="list">
-    {%- for p in site.data.papers %}
-    {% include paper.html paper=p %}
-    {%- endfor %}
-  </ul>
+  {%- assign venues = site.data.papers | map: "venue" %}{% assign seen = "" %}
+  <ol class="timeline">
+    {%- for v in venues %}{% assign year = v | split: " " | last %}{% unless seen contains year %}{% assign seen = seen | append: year %}
+    <li>
+      <h3>{{ year }}</h3>
+      <div class="year">
+        {%- for p in site.data.papers %}{% if p.venue contains year %}
+        {% include timeline-paper.html paper=p open=true %}
+        {%- endif %}{% endfor %}
+      </div>
+    </li>
+    {%- endunless %}{% endfor %}
+  </ol>
 </section>
 
 <section>

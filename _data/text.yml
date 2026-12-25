@@ -6,7 +6,8 @@ home:
     I teach [machine learning and software engineering](/teaching) to full-time students, and to working adults doing their degree part-time. My [research](/research) is in Bayesian optimization and machine learning security.
   timeline:
     heading: Courses and papers
-    recent_years: 2   # older years fold away under “Earlier”
+    recent_years: 2   # the Teaching and Research pages show every year
+    more: Before that, see all my [teaching since 2018](/teaching) and [research since 2021](/research).
   # Shown once the login is on, see recommendation.yml
   recommendation: Ask for a recommendation
 
@@ -15,8 +16,10 @@ teaching:
     I became a Lecturer in July 2024. Before that I spent six years at NUS as a graduate tutor and then a teaching assistant, running tutorials, labs and recitations.
 
     In my courses, you usually write a method yourself before you use a library for it, so that you know what the library is doing.
-  ratings: >-
-    Teacher score out of 5, and how many respondents nominated me for a teaching award.
+  timeline: Courses by semester
+  ratings:
+    heading: Student ratings
+    body: Every rating students gave my teaching from FIRST to LAST, out of 5. Beside each is how many of the students who answered nominated me for a teaching award.
 
 research:
   body: |

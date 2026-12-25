@@ -7,38 +7,13 @@ description: Courses Eric Han has taught at the NUS School of Computing since 20
   <h1>Teaching</h1>
   {{ t.body | markdownify }}
 </section>
-{%- for area in site.data.courses %}
+
 <section>
-  <h2>{{ area.area }}</h2>
-  <ul class="list codes">
-    {%- for c in area.courses %}
-    <li id="{{ c.code | slugify }}">
-      <span class="side">{{ c.code }}</span>
-      <div>
-        <strong>{{ c.name }}</strong>
-        {%- if c.note %}<br>{{ c.note }}{% endif %}
-        <ul class="runs">
-          {%- for r in c.runs %}
-          <li class="tag {% if r.role contains 'Lecture' %}lead{% else %}tut{% endif %}"><b>{{ r.term }}</b> <span>{{ r.role | downcase }}</span></li>
-          {%- endfor %}
-        </ul>
-      </div>
-    </li>
-    {%- endfor %}
-  </ul>
+  <h2>{{ t.timeline }}</h2>
+{% include timeline.html show="courses" %}
 </section>
-{%- endfor %}
+
 <section>
-  <details>
-    <summary>Student ratings, {{ site.data.ratings.last.term | split: " " | first }} to {{ site.data.ratings.first.term | split: " " | first }}</summary>
-    <table class="ratings">
-      <caption>{{ t.ratings }}</caption>
-      <thead><tr><th>Semester</th><th>Course</th><th>Score</th><th>Nominations</th></tr></thead>
-      <tbody>
-        {%- for r in site.data.ratings %}
-        <tr><td>{{ r.term }}</td><td>{{ r.code }} <span class="quiet">{{ r.role }}</span></td><td>{{ r.score }}</td><td>{{ r.nominations }}</td></tr>
-        {%- endfor %}
-      </tbody>
-    </table>
-  </details>
+  <h2>{{ t.ratings.heading }}</h2>
+{% include ratings.html %}
 </section>

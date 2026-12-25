@@ -53,48 +53,63 @@ section > :last-child { margin-bottom: 0; }
 .id h1 { font-size: 1.25rem; line-height: 1.4; font-weight: 650; letter-spacing: 0; margin: 0; }
 .intro p { font-size: 1.125rem; }
 
-/* The timeline: one line per semester, newest first */
-.key { display: flex; flex-wrap: wrap; gap: 4px 28px; max-width: none; margin-bottom: 28px; }
-.key i { display: inline-block; width: 20px; height: 14px; margin-right: 8px; vertical-align: -1px; }
-.lead { background: var(--fill); color: #fff; }
-.tut { background: var(--pale); color: var(--ink); }
-.pub { background: var(--orange); color: #1b1f24; }
-/* A block: the code on solid colour, the rest on a tint of it */
-.tag { display: flex; font-size: .9375rem; line-height: 24px; font-stretch: 88%; text-decoration: none; }
-.tag b { flex: none; padding: 4px 9px; font-weight: 650; }
-.tag > span { flex: 1; padding: 4px 10px; background: var(--tut-tint); color: var(--ink); }
-.lead > span { background: var(--lead-tint); }
-.pub > span { background: var(--pub-tint); }
+/* The timeline: one line per semester, newest first. An entry is its code on
+   solid colour and the rest on a tint of it, and opens to show details. */
 .timeline > li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); padding-bottom: 28px; }
 .timeline > li:last-child { padding-bottom: 0; }
-.timeline h3 { font-size: 1.25rem; line-height: 1.6; font-weight: 650; font-stretch: 88%; margin: 0; }
+.timeline h3 { font-size: 1.25rem; line-height: 36px; font-weight: 650; font-stretch: 88%; margin: 0; }
 .timeline dl { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 10px 0; border-left: 2px solid var(--line); padding-left: 24px; }
-.timeline dt { font-stretch: 88%; line-height: 32px; }
-.timeline dd { display: flex; flex-wrap: wrap; gap: 4px; }
-.pubs { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px; }
-.timeline a:hover { text-decoration: underline; text-decoration-color: currentColor; }
-.timeline + details { margin-top: 20px; }
-details .timeline { padding-top: 12px; } details .list { padding-top: 12px; }
+.timeline dt { font-stretch: 88%; line-height: 36px; }
+.timeline dd, .timeline .year { display: grid; gap: 4px; }
+.timeline .year { border-left: 2px solid var(--line); padding-left: 24px; }
+.entry { background: var(--tint); }
+.lead { --solid: var(--fill); --on: #fff; --tint: var(--lead-tint); }
+.tut { --solid: var(--pale); --on: var(--ink); --tint: var(--tut-tint); }
+.pub { --solid: var(--orange); --on: #1b1f24; --tint: var(--pub-tint); }
+.tag { display: flex; min-height: 0; max-width: none; margin: 0; padding: 0; font-size: .9375rem; font-weight: 400; line-height: 24px; font-stretch: 88%; }
+.tag b { flex: none; min-width: 5.4rem; padding: 6px 10px; font-weight: 650; background: var(--solid); color: var(--on); }
+.tag > span { flex: 1; position: relative; display: flex; justify-content: space-between; gap: 0 20px; padding: 6px 40px 6px 12px; }
+.tag i { flex: none; font-style: normal; color: light-dark(#4b535b, #b4bbc4); }
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+/* The plus, which loses its upright when open */
+summary > span::before, summary > span::after { content: ""; position: absolute; right: 14px; top: 17px; width: 12px; height: 2px; background: currentColor; }
+summary > span::after { transform: rotate(90deg); transition: transform .15s; }
+[open] > summary > span::after { transform: none; }
+summary:hover > span > span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.entry > div { padding: 8px 16px 14px 12px; margin-left: 5.4rem; font-size: 1rem; line-height: 1.55; }
+.entry > div p { margin: 0 0 6px; } .entry > div p:last-child { margin: 0; }
+.entry .quiet { color: light-dark(#4b535b, #b4bbc4); }
+.more { margin-top: 28px; }
 
 /* Lists: a code, venue or date on the left */
 .list > li { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); gap: 0 32px; padding-bottom: 22px; }
 .list > li:last-child { padding-bottom: 0; }
 .list p { margin: 4px 0 0; max-width: 68ch; }
 .side { font-stretch: 88%; font-weight: 500; color: var(--quiet); }
-.codes { --side: 6rem; } .codes .side { font-weight: 650; color: var(--ink); }
-.title { font-weight: 650; }
-.links, .runs { display: flex; flex-wrap: wrap; gap: 0 22px; }
-.runs { gap: 4px; margin-top: 8px; }
+.links { display: flex; flex-wrap: wrap; gap: 0 22px; }
 .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 64px; }
 .notes span { display: block; }
 dl { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 8px 0; margin: 0; }
 dd { margin: 0; }
 
-summary { font-weight: 650; min-height: 44px; padding: 8px 0; cursor: pointer; }
-.ratings { border-collapse: collapse; width: 100%; max-width: 760px; }
-.ratings caption { text-align: left; color: var(--quiet); padding: 4px 0 12px; }
-.ratings th, .ratings td { text-align: left; padding: 7px 14px 7px 0; vertical-align: top; }
-.ratings thead th { font-weight: 650; }
+/* Student ratings: a table with each score drawn on a 1 to 5 scale */
+.ratings { border-collapse: collapse; width: 100%; font-stretch: 88%; margin-top: 24px; }
+.ratings th, .ratings td { text-align: left; font-weight: 400; padding: 0 20px 0 0; height: 32px; vertical-align: middle; white-space: nowrap; }
+.ratings [rowspan], .ratings thead th { color: var(--quiet); }
+.ratings [rowspan] { vertical-align: top; line-height: 32px; }
+.ratings tbody::before { content: ""; display: block; height: 10px; }
+.ratings th b { display: inline-block; min-width: 5rem; font-weight: 650; }
+.ratings th span { color: var(--quiet); }
+.ratings th:nth-last-child(2), .ratings td:nth-last-child(2) { width: 60%; padding: 0 44px 0 12px; }
+.ratings td:last-child, .ratings th:last-child { padding-right: 0; }
+.scale { position: relative; display: block; height: 24px; }
+.scale i { position: absolute; width: 2em; margin-left: -1em; text-align: center; font-style: normal; }
+.scale i:nth-child(2) { left: 25%; } .scale i:nth-child(3) { left: 50%; } .scale i:nth-child(4) { left: 75%; } .scale i:nth-child(5) { left: 100%; }
+.track { position: relative; display: block; height: 32px; background: linear-gradient(var(--line), var(--line)) 0 / 1px 100% no-repeat, repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), var(--line) calc(25% - 1px) 25%); }
+.track::before { content: ""; position: absolute; top: 15px; height: 2px; width: var(--at); background: var(--pale); }
+.track::after { content: ""; position: absolute; top: 10px; left: var(--at); width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 2px var(--bg); }
+.track b { position: absolute; left: var(--at); margin-left: 14px; line-height: 32px; font-weight: 650; padding: 0 3px; background: var(--bg); }
 
 /* Recommendation login and inbox */
 button { font: 600 1rem/1.2 Mona, system-ui, sans-serif; min-height: 46px; padding: 10px 18px; border: 1px solid var(--fill); border-radius: 4px; background: var(--fill); color: #fff; cursor: pointer; }
@@ -129,7 +144,20 @@ textarea { resize: vertical; }
   .list > li { grid-template-columns: minmax(0, 1fr); }
   .timeline > li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .timeline dl { grid-template-columns: minmax(0, 1fr); gap: 0; padding-left: 14px; }
+  .timeline .year { padding-left: 14px; }
   .timeline dd:not(:last-child) { margin-bottom: 10px; }
+  .tag b { min-width: 5rem; padding: 10px; } .tag > span { display: block; padding-block: 10px; }
+  .tag i { display: block; }
+  summary > span::before, summary > span::after { top: 21px; }
+  .entry > div { margin-left: 0; }
+  .ratings, .ratings thead, .ratings tbody { display: block; }
+  .ratings tr { display: grid; grid-template-columns: 8.4rem minmax(0, 1fr) 4.5rem; }
+  .ratings thead th:first-child { display: none; }
+  .ratings tbody [rowspan] { grid-column: 1 / -1; }
+  .ratings th, .ratings td, .ratings th:nth-last-child(2), .ratings td:nth-last-child(2) { width: auto; line-height: 32px; padding-right: 0; }
+  .ratings th:nth-last-child(2), .ratings td:nth-last-child(2) { padding: 0 36px 0 6px; }
+  .ratings th b { min-width: 0; }
+  .ratings td:last-child, .ratings th:last-child { text-align: right; }
 }
-@media (max-width: 380px) { .ratings { font-size: .875rem; } .ratings th, .ratings td { padding-right: 6px; } .top nav { gap: 0 16px; } }
+@media (max-width: 380px) { .top nav { gap: 0 16px; } }
 @media print { .top nav, .foot, button { display: none; } }

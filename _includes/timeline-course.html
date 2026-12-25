@@ -1,0 +1,16 @@
+{%- assign c = include.course %}{% assign run = include.run %}
+{%- assign others = "" | split: "" %}
+{%- for r in c.runs %}{% unless r.term == run.term %}{% assign w = r.term | remove: "AY" | split: " " %}{% assign sem = r.term | remove_first: "AY" | remove_first: w[0] | strip | replace: "S1", "Semester 1" | replace: "S2", "Semester 2" | append: ", " | append: w[0] %}{% assign others = others | push: sem %}{% endunless %}{% endfor %}
+{%- capture row %}<b>{{ c.code }}</b><span><span>{{ c.name }}</span> <i>{{ run.role | capitalize }}</i></span>{% endcapture %}
+{%- if run.did or c.note or others.size > 0 -%}
+<details class="entry {{ include.kind }}">
+  <summary class="tag">{{ row }}</summary>
+  <div>
+    {%- if run.did %}<p>{{ run.did }}.</p>{% endif %}
+    {%- if c.note %}<p>{{ c.note }}</p>{% endif %}
+    {%- if others.size > 0 %}<p class="quiet">Also taught in {{ others | join: "; " }}.</p>{% endif %}
+  </div>
+</details>
+{%- else -%}
+<div class="entry {{ include.kind }}"><p class="tag">{{ row }}</p></div>
+{%- endif %}

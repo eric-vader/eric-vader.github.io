@@ -4,46 +4,27 @@ Personal website of Eric Han. GitHub Pages builds it with Jekyll from `master`.
 
 ## Update the content
 
-Everything you'd normally change is in `_data/`. You can do it in the browser:
-open the file on GitHub, press the pencil, edit, commit to `master`. GitHub
-rebuilds the site by itself. If a file has a mistake in it, the build fails
-and the site stays as it was.
+Courses, papers, history and student ratings come from the full record, which
+is also what the CV is built from. It lives in the private dossier repository, in
+`record/`. Edit it there and run `make site`: that writes only the entries
+marked `site: true` into `_data/` here. This repository is public, so nothing
+hidden should be added to it.
+
+The rest you edit here. You can do it in the browser: open the file on GitHub,
+press the pencil, edit, commit to `master`. GitHub rebuilds the site by itself.
+If a file has a mistake in it, the build fails and the site stays as it was.
 
 | To change | Edit |
 |---|---|
 | Name, photo, contact details, office | `_data/profile.yml` |
 | The words on every page | `_data/text.yml` |
-| Courses | `_data/courses.yml` |
-| Papers | `_data/papers.yml` |
-| Experience, education, awards, service | `_data/history.yml` |
+| Courses | `record/courses.yml` in the dossier, then `make site` |
+| Papers | `record/papers.yml` in the dossier, then `make site` |
+| Experience, education, awards, service | `record/history.yml` in the dossier, then `make site` |
 | Recommendation page: wording and login settings | `_data/recommendation.yml` |
-| Student ratings | `_data/ratings.yml` |
+| Student ratings | `record/ratings.yml` in the dossier, then `make site` |
 | Research notes | `_data/notes.yml` |
 | Menu, search-engine title and description | `_config.yml` |
-
-**New semester:** in `courses.yml`, add a line at the top of `runs` for each
-course. The timeline on the home
-page and the teaching page follow.
-
-```yaml
-      runs:
-        - { term: AY26/27 S2, role: Lecture }
-```
-
-**New paper:** add it at the top of `papers.yml`. `term` and `short` put it on
-the home page timeline.
-
-```yaml
-- venue: "ICML 2027"
-  term: AY26/27 Special Term
-  short: ICML
-  title: "Paper title"
-  authors: "Eric Han, Co Author"
-  url: "https://link-to-paper"
-  about: "One or two plain sentences on what it found."
-  links:
-    - { name: arXiv, url: "https://arxiv.org/abs/..." }
-```
 
 If a value contains a colon followed by a space, or starts with a symbol, put
 it in quotes.

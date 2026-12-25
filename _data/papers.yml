@@ -1,42 +1,51 @@
-# Newest first. `term` and `short` place a paper on the home page timeline; use the
-# semester or special term it came out in. `links` are extra to the title link. The home page shows the first three.
-- venue: "Findings of EMNLP 2026"
+# Generated from the full record in the private dossier repository.
+# Change it there and run `make site`, or the next run will undo your edit.
+- venue: Findings of EMNLP 2026
   term: AY26/27 S1
   short: EMNLP
-  title: "CASCADE Against Jailbreaks: Combination Across Stages with Controlled Attack-Defense Evaluation"
-  authors: "Jiale Luo, Eric Han"
-  url: "https://aclanthology.org/2026.findings-emnlp.988/"
-  about: "We tested 15 defenses for language models against 19 jailbreak attacks. No defense won every time, but combining a few that act at different stages made models safer without making them much less useful."
+  title: 'CASCADE Against Jailbreaks: Combination Across Stages with Controlled Attack-Defense Evaluation'
+  authors: Jiale Luo, Eric Han
+  url: https://aclanthology.org/2026.findings-emnlp.988/
+  about: We tested 15 defenses for language models against 19 jailbreak attacks. No defense won every time, but combining a few that act at different stages made models safer without making them much less useful.
   links:
-    - { name: Paper, url: "https://aclanthology.org/2026.findings-emnlp.988.pdf" }
-    - { name: arXiv, url: "https://arxiv.org/abs/2609.21793" }
-- venue: "PhD thesis, 2024"
+  - name: Paper
+    url: https://aclanthology.org/2026.findings-emnlp.988.pdf
+  - name: arXiv
+    url: https://arxiv.org/abs/2609.21793
+- venue: PhD thesis, 2024
   term: AY23/24 S2
   short: PhD
-  title: "Bayesian Optimization Techniques for High-Dimensional and Adversarial Settings"
-  authors: "Eric Han, advised by Jonathan Scarlett"
-  url: "/publications/HanLWE_30Jan2024.pdf"
-  about: "Includes the ICML 2022 and AAAI 2021 papers, and a third project that uses Bayesian optimization to find small changes that fool image classifiers. The third is also a manuscript, “Structured Dimensionality Reduction Methods for Black-Box Adversarial Attacks with Bayesian Optimization”."
-- venue: "ICML 2022"
+  title: Bayesian Optimization Techniques for High-Dimensional and Adversarial Settings
+  authors: Eric Han, advised by Jonathan Scarlett
+  url: /publications/HanLWE_30Jan2024.pdf
+  about: Includes the ICML 2022 and AAAI 2021 papers, and a third project that uses Bayesian optimization to find small changes that fool image classifiers. The third is also a manuscript, “Structured Dimensionality Reduction Methods for Black-Box Adversarial Attacks with Bayesian Optimization”.
+- venue: ICML 2022
   term: AY21/22 Special Term
   short: ICML
-  title: "Adversarial Attacks on Gaussian Process Bandits"
-  authors: "Eric Han, Jonathan Scarlett"
-  url: "https://proceedings.mlr.press/v162/han22f.html"
-  about: "We show how an attacker who tampers with the results can steer the optimizer to the wrong answer, even without knowing the function being optimized."
+  title: Adversarial Attacks on Gaussian Process Bandits
+  authors: Eric Han, Jonathan Scarlett
+  url: https://proceedings.mlr.press/v162/han22f.html
+  about: We show how an attacker who tampers with the results can steer the optimizer to the wrong answer, even without knowing the function being optimized.
   links:
-    - { name: arXiv, url: "https://arxiv.org/abs/2110.08449" }
-    - { name: Slides, url: "/publications/Adversarial Attacks on Gaussian Process Bandits/slides_Jun23.pdf" }
-    - { name: Poster, url: "/publications/Adversarial Attacks on Gaussian Process Bandits/poster_2Jul.pdf" }
-- venue: "AAAI 2021"
+  - name: arXiv
+    url: https://arxiv.org/abs/2110.08449
+  - name: Slides
+    url: /publications/Adversarial Attacks on Gaussian Process Bandits/slides_Jun23.pdf
+  - name: Poster
+    url: /publications/Adversarial Attacks on Gaussian Process Bandits/poster_2Jul.pdf
+- venue: AAAI 2021
   term: AY20/21 S2
   short: AAAI
-  title: "High-Dimensional Bayesian Optimization via Tree-Structured Additive Models"
-  authors: "Eric Han, Ishank Arora, Jonathan Scarlett"
-  url: "https://ojs.aaai.org/index.php/AAAI/article/view/16933"
-  about: "Bayesian optimization slows down as variables are added. We limit how the variables can interact to a tree, which gives up some flexibility but runs much faster."
+  title: High-Dimensional Bayesian Optimization via Tree-Structured Additive Models
+  authors: Eric Han, Ishank Arora, Jonathan Scarlett
+  url: https://ojs.aaai.org/index.php/AAAI/article/view/16933
+  about: Bayesian optimization slows down as variables are added. We limit how the variables can interact to a tree, which gives up some flexibility but runs much faster.
   links:
-    - { name: arXiv, url: "https://arxiv.org/abs/2012.13088" }
-    - { name: Code, url: "https://github.com/eric-vader/HD-BO-Additive-Models" }
-    - { name: Slides, url: "/publications/High-Dimensional Bayesian Optimization via Tree-Structured Additive Models/slides.pdf" }
-    - { name: Poster, url: "/publications/High-Dimensional Bayesian Optimization via Tree-Structured Additive Models/poster.pdf" }
+  - name: arXiv
+    url: https://arxiv.org/abs/2012.13088
+  - name: Code
+    url: https://github.com/eric-vader/HD-BO-Additive-Models
+  - name: Slides
+    url: /publications/High-Dimensional Bayesian Optimization via Tree-Structured Additive Models/slides.pdf
+  - name: Poster
+    url: /publications/High-Dimensional Bayesian Optimization via Tree-Structured Additive Models/poster.pdf

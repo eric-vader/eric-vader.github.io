@@ -1,18 +1,104 @@
-# Teacher score out of 5, and teaching-award nominations out of respondents.
-- { term: AY24/25 S2, code: CS3230, role: Tutorial, score: 4.2, nominations: 1 of 9 }
-- { term: AY24/25 S2, code: CS2103T, role: Tutorial, score: 4.6, nominations: 4 of 29 }
-- { term: AY24/25 S2, code: CS2103, role: Tutorial, score: 4.3, nominations: 0 of 11 }
-- { term: AY24/25 S1, code: CS3244, role: Lecture, score: 4.2, nominations: 11 of 110 }
-- { term: AY24/25 S1, code: CS1010, role: Tutorial, score: 4.4, nominations: 9 of 35 }
-- { term: AY24/25 S1, code: CS2109S, role: Tutorial, score: 4.8, nominations: 5 of 17 }
-- { term: AY23/24 S2, code: CS2109S, role: Tutorial, score: 4.8, nominations: 17 of 36 }
-- { term: AY23/24 S1, code: CS2109S, role: Tutorial, score: 4.6, nominations: 4 of 13 }
-- { term: AY22/23 S1, code: CS3243, role: Tutorial, score: 4.8, nominations: 8 of 25 }
-- { term: AY21/22 S2, code: CS3243, role: Tutorial, score: 4.5, nominations: 12 of 39 }
-- { term: AY21/22 S2, code: CS3217, role: Tutorial, score: 3.8, nominations: 0 of 6 }
-- { term: AY21/22 S1, code: CS3203, role: Lecture, score: 3.7, nominations: 5 of 161 }
-- { term: AY19/20 S2, code: CS3203, role: Recitation, score: 4.6, nominations: 8 of 13 }
-- { term: AY18/19 S2, code: CS3203, role: Tutorial, score: 4.4, nominations: 5 of 16 }
-- { term: AY18/19 S2, code: CS3203, role: Recitation, score: 4.8, nominations: 11 of 18 }
-- { term: AY18/19 S1, code: CS3203, role: Tutorial, score: 4.1, nominations: 2 of 20 }
-- { term: AY18/19 S1, code: CS3203, role: Recitation, score: 3.3, nominations: 1 of 3 }
+# Generated from the full record in the private dossier repository.
+# Change it there and run `make site`, or the next run will undo your edit.
+- term: AY24/25 S2
+  code: CS3230
+  role: Tutorial
+  score: 4.2
+  nominated: 1
+  answered: 9
+- term: AY24/25 S2
+  code: CS2103T
+  role: Tutorial
+  score: 4.6
+  nominated: 4
+  answered: 29
+- term: AY24/25 S2
+  code: CS2103
+  role: Tutorial
+  score: 4.3
+  nominated: 0
+  answered: 11
+- term: AY24/25 S1
+  code: CS3244
+  role: Lecture
+  score: 4.2
+  nominated: 11
+  answered: 110
+- term: AY24/25 S1
+  code: CS2109S
+  role: Tutorial
+  score: 4.8
+  nominated: 5
+  answered: 17
+- term: AY24/25 S1
+  code: CS1010
+  role: Tutorial
+  score: 4.4
+  nominated: 9
+  answered: 35
+- term: AY23/24 S2
+  code: CS2109S
+  role: Tutorial
+  score: 4.8
+  nominated: 17
+  answered: 36
+- term: AY23/24 S1
+  code: CS2109S
+  role: Tutorial
+  score: 4.6
+  nominated: 4
+  answered: 13
+- term: AY22/23 S1
+  code: CS3243
+  role: Tutorial
+  score: 4.8
+  nominated: 8
+  answered: 25
+- term: AY21/22 S2
+  code: CS3243
+  role: Tutorial
+  score: 4.5
+  nominated: 12
+  answered: 39
+- term: AY21/22 S2
+  code: CS3217
+  role: Tutorial
+  score: 3.8
+  nominated: 0
+  answered: 6
+- term: AY21/22 S1
+  code: CS3203
+  role: Lecture
+  score: 3.7
+  nominated: 5
+  answered: 161
+- term: AY19/20 S2
+  code: CS3203
+  role: Recitation
+  score: 4.6
+  nominated: 8
+  answered: 13
+- term: AY18/19 S2
+  code: CS3203
+  role: Tutorial
+  score: 4.4
+  nominated: 5
+  answered: 16
+- term: AY18/19 S2
+  code: CS3203
+  role: Recitation
+  score: 4.8
+  nominated: 11
+  answered: 18
+- term: AY18/19 S1
+  code: CS3203
+  role: Tutorial
+  score: 4.1
+  nominated: 2
+  answered: 20
+- term: AY18/19 S1
+  code: CS3203
+  role: Recitation
+  score: 3.3
+  nominated: 1
+  answered: 3
