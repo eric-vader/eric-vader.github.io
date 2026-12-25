@@ -19,11 +19,11 @@ teaching:
   timeline: Courses by semester
   ratings:
     heading: Student ratings
-    body: "How students rated my teaching each semester, out of 5. Bigger dots mean more answers. Pick a semester to jump to its courses."
+    body: "How students rated my teaching each semester, out of 5. Bigger dots mean more students gave feedback. Pick a semester to jump to its courses."
     mine: My average
     department: Department average
     nominations: nominated me for a teaching award
-    answers: answers from students
+    answers: feedback forms filled in
 
 research:
   body: |
