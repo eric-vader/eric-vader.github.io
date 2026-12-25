@@ -1,12 +1,8 @@
-{%- comment %} My picture, name and title, at the top of every page. The name is the heading on Home and a link to Home elsewhere. {% endcomment %}
+{%- comment %} My picture, name and title, at the top of Home. {% endcomment %}
 <div class="id">
   <img src="{{ me.photo | relative_url }}" width="84" height="84" alt="{{ me.photo_alt }}">
   <div>
-    {%- if page.url == "/" %}
     <h1>{{ me.name }}</h1>
-    {%- else %}
-    <p><a href="{{ '/' | relative_url }}">{{ me.name }}</a></p>
-    {%- endif %}
     <p>{{ me.title }}<br>{{ me.workplace }}</p>
   </div>
 </div>

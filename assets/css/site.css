@@ -52,7 +52,7 @@ section > :last-child { margin-bottom: 0; }
 #contact h2 { text-align: center; } #contact dl { max-width: 24rem; margin-inline: auto; } #contact dd { text-align: right; }
 .id img { flex: none; width: 84px; height: 84px; object-fit: cover; border-radius: 50%; }
 .id p { color: var(--quiet); line-height: 1.45; margin: 0; }
-.id h1 { line-height: 1.45; margin: 0; } .id a { font-weight: 700; color: var(--ink); text-decoration: none; } .id a:hover { color: var(--blue); }
+.id h1 { line-height: 1.45; margin: 0; }
 .intro, .hello { padding-bottom: clamp(32px, 4vw, 48px); }
 
 /* The timeline: year, line, semester, entries. The year and semester sit the same

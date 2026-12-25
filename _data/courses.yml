@@ -7,38 +7,47 @@
     runs:
     - term: AY26/27 S1
       role: Lecture
+      quote: He makes concepts very clear and easy to understand, keeps lectures lighthearted, and cares a lot about students’ learning and understanding.
     - term: AY25/26 S1
       role: Lecture
+      quote: He structures each lecture in a clear, logical sequence that helps us build understanding step by step.
     - term: AY24/25 S1
       role: Lecture
       did: Lectures, grading and exams
+      quote: Introducing the intuition at the start of the concept makes it easier to follow and understand.
   - code: TCX2006
     name: Introduction to AI and Machine Learning
     note: For part-time adult learners.
     runs:
     - term: AY25/26 Special Term
       role: Lecture
+      quote: The lecture notes are very well written, especially the introductory explanations for each concept, which have been extremely helpful for building my understanding and learning the material.
   - code: CS2109S
     name: Introduction to AI and Machine Learning
     runs:
     - term: AY24/25 S1
       role: Tutorial
       did: Tutorials, grading and exams, and designed the class contest
+      quote: Eric puts in a lot of effort to make his tutorials interesting and frequently engages students, encouraging group discussions.
     - term: AY23/24 S2
       role: Tutorial
       did: Tutorials and grading
+      quote: Patient in guiding us to attain the answers on our own by giving appropriate prompts that encourages us to critically think.
     - term: AY23/24 S1
       role: Tutorial
       did: Tutorials, grading and exam questions
+      quote: Explains difficult concepts really well and makes them very intuitive to understand.
   - code: CS3243
     name: Introduction to Artificial Intelligence
     runs:
     - term: AY22/23 S1
       role: Tutorial
       did: Tutorials and exam questions, and reviewed the learning materials
+      quote: It is refreshing to attend his classes as he asks thought-provoking questions and encourages participation from the class.
     - term: AY21/22 S2
       role: Tutorial
       did: Tutorials, grading and exam questions. Organised the tutors who graded assignments, and designed the rubrics
+      quote: Excellent tutor. Goes out of his way to help students. Incredibly easy to approach.
 - area: Software engineering and applications
   courses:
   - code: TCX2004
@@ -47,22 +56,27 @@
     runs:
     - term: AY26/27 S1
       role: Lecture
+      quote: This is a particularly difficult course to teach, yet he teaches it effectively and with great clarity.
     - term: AY25/26 S1
       role: Lecture and Tutorial
+      quote: He also takes feedback very well and actively adjusts his teaching approach to cater to what students need, which shows his strong dedication to continuous improvement.
   - code: TCX3221
     name: Software Engineering
     note: For part-time adult learners.
     runs:
     - term: AY26/27 S1
       role: Lecture and Tutorial
+      quote: He is knowledgeable and engaging. He pays attention to students’ needs and takes their feedback seriously.
     - term: AY25/26 S2
       role: Lecture and Tutorial
+      quote: The ability to take our feedback seriously and adapt and mold the classes to it.
   - code: TIC2002
     name: Introduction to Software Engineering
     note: For part-time adult learners.
     runs:
     - term: AY26/27 S1
       role: Lecture and Tutorial
+      quote: I have been able to pick up the subject much faster than I initially expected, and I genuinely appreciate the effort he puts into making the material accessible to students from different backgrounds.
     - term: AY25/26 S2
       role: Lecture and Tutorial
   - code: CS2103/T
@@ -71,29 +85,35 @@
     - term: AY24/25 S2
       role: Tutorial
       did: Tutorials and lecture support
+      quote: Great communicator, conducted sessions well and very knowledgeable across the spectrum of topics.
   - code: CS3217
     name: Software Engineering on Modern Application Platforms
     runs:
     - term: AY21/22 S2
       role: Tutorial
+      quote: Really cool to have protected time and space to think about SWE principles!
   - code: CS3203
     name: Software Engineering Project
     runs:
     - term: AY21/22 S1
       role: Lecture and Recitation
       did: Recitations, lecture support and grading. Organised the tutors, and improved the rubrics and testing tools
+      quote: He pops in for some tutorial sessions and really helps us in building up our answer.
     - term: AY20/21 S2
       role: Recitation
       did: Recitations, lecture support and grading. Organised the tutors, and maintained the testing tools
     - term: AY19/20 S2
       role: Recitation
       did: Recitations and lecture support, and developed the testing tools
+      quote: Provided a lot of guidance and support which helped us through stressful times
     - term: AY18/19 S2
       role: Tutorial and Recitation
       did: Tutorials, recitations and lecture support
+      quote: Gave a lot of critical feedback and suggestions that we would not have thought of that helped us complete the project.
     - term: AY18/19 S1
       role: Tutorial and Recitation
       did: Tutorials and recitations
+      quote: Good at expressing his thoughts, friendly, hardworking, easy to approach
 - area: Programming and algorithms
   courses:
   - code: CS3230
@@ -102,12 +122,14 @@
     - term: AY24/25 S2
       role: Tutorial
       did: Tutorials, the summary lecture, grading and exam questions, and improved the tutorial materials
+      quote: He is very involved with us and in making sure we are good with this super tough subject.
   - code: CS1010
     name: Programming Methodology
     runs:
     - term: AY24/25 S1
       role: Tutorial
       did: Tutorials and exams, and ran the Introduction to Unix/Linux workshop
+      quote: Very knowledgeable and patient, able to effectively guide his students the thought process of CS1010 instead of just giving answers.
   - code: CS2030/S
     name: Programming Methodology II
     runs:

@@ -24,7 +24,7 @@
     </nav>
   </header>
   <main id="main">
-{% include id.html %}{{ content }}
+{% if page.url == "/" %}{% include id.html %}{% endif %}{{ content }}
   </main>
   {%- unless page.url == "/" %}{% comment %} Home ends with these under Contact {% endcomment %}
   <footer class="foot">
