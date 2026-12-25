@@ -16,9 +16,9 @@ email: ""
 
 heading: Ask for a recommendation
 body: |
-  If I taught you, I’m glad to hear where you’re going next. Tell me what it’s for and remind me of the work you did, so I can write about you and not about the course.
+  If you took a course with me, you can ask me for a recommendation here. Please include the work you did, so that I can write something specific.
 
-  Asking doesn’t guarantee a yes. If I don’t know your work well enough to help you, I’ll say so early.
+  I can’t say yes to every request. If I don’t know your work well enough, I’ll tell you early.
 
 # Warn, but don't block, when the deadline is closer than this many days.
 notice_days: 14
@@ -51,5 +51,5 @@ fields:
     label: How it’s submitted
     type: select
     options: [They will email Eric a link, Eric uploads it to a website, Eric gives me a letter, Not sure yet]
-  - { id: work, label: Work you’re proud of from the course, type: textarea, hint: "A project, a problem you cracked, how you helped your team" }
+  - { id: work, label: Work you did in the course, type: textarea, hint: "For example, your project, assignments or role in a team" }
   - { id: note, label: Anything else, type: textarea, optional: true }

@@ -23,7 +23,6 @@ nav:
   - { name: Teaching, link: /teaching }
   - { name: Research, link: /research }
   - { name: About, link: /about }
-  - { name: Contact, link: /contact }
 
 plugins:
   - jekyll-seo-tag

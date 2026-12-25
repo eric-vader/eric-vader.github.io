@@ -4,26 +4,28 @@ description: How former students of Eric Han can ask for a recommendation letter
 scripts: [/assets/js/recommendation.js]
 ---
 {% assign r = site.data.recommendation %}{% if r.firebase.api_key != "" %}{% assign live = true %}{% endif %}
-<section class="page-head">
-  <h1>{{ r.heading }}</h1>
-  {{ r.body | markdownify }}
+<section class="intro">
+  <div>
+    <h1>{{ r.heading }}</h1>
+    {{ r.body | markdownify }}
+  </div>
 </section>
 {%- if live %}
 {% include firebase-config.html %}
-<section class="band" id="login">
+<section class="block" id="login">
   <h2>Log in to send or check a request</h2>
   <p>{{ r.login_note }}</p>
   <p><button id="telegram" type="button" disabled>Log in with Telegram</button></p>
   <p id="login-status" role="status">Loading…</p>
 </section>
-<section class="band sky" id="mine" hidden>
+<section class="block" id="mine" hidden>
   <h2 tabindex="-1">Your requests</h2>
   <p>Logged in as <strong id="who"></strong>. <button class="text" id="logout" type="button">Log out</button></p>
   <p id="mine-status" role="status"></p>
   <ul class="requests" id="requests"></ul>
 </section>
 {%- endif %}
-<section class="band" id="new"{% if live %} hidden{% endif %}>
+<section class="block" id="new"{% if live %} hidden{% endif %}>
   {%- if live %}
   <h2>New request</h2>{% endif %}
   <form id="request" class="request" data-email="{{ r.email }}" data-notice="{{ r.notice_days }}" novalidate>

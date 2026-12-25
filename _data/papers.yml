@@ -3,7 +3,7 @@
   title: "CASCADE Against Jailbreaks: Combination Across Stages with Controlled Attack-Defense Evaluation"
   authors: "Jiale Luo, Eric Han"
   url: "https://aclanthology.org/2026.findings-emnlp.988/"
-  about: "Tests 15 defenses for language models against 19 jailbreak attacks under the same rules. No single defense wins everywhere, but well-chosen combinations are much safer at little cost to usefulness."
+  about: "Tests 15 defenses for language models against 19 jailbreak attacks under the same rules. No single defense is best everywhere. Combining defenses at different stages improves safety at little cost to usefulness."
   links:
     - { name: Paper, url: "https://aclanthology.org/2026.findings-emnlp.988.pdf" }
     - { name: arXiv, url: "https://arxiv.org/abs/2609.21793" }
@@ -11,7 +11,7 @@
   title: "Adversarial Attacks on Gaussian Process Bandits"
   authors: "Eric Han, Jonathan Scarlett"
   url: "https://proceedings.mlr.press/v162/han22f.html"
-  about: "Takes the attacker’s side. Shows when corrupting the observations is enough to steer an optimizer, and gives attacks for when the attacker knows the function and when they don’t."
+  about: "Shows when corrupting the observations is enough to mislead the optimizer, with attacks for when the function is known and when it isn’t."
   links:
     - { name: arXiv, url: "https://arxiv.org/abs/2110.08449" }
     - { name: Slides, url: "/publications/Adversarial Attacks on Gaussian Process Bandits/slides_Jun23.pdf" }
@@ -20,8 +20,7 @@
   title: "High-Dimensional Bayesian Optimization via Tree-Structured Additive Models"
   authors: "Eric Han, Ishank Arora, Jonathan Scarlett"
   url: "https://ojs.aaai.org/index.php/AAAI/article/view/16933"
-  about: "With many variables, modelling every interaction is hopeless. Allowing only the interactions that form a tree gives up some detail and makes the search fast enough to use."
-  figure: trees.html
+  about: "Restricts the interactions between variables to a tree. The model is less expressive, but much faster to learn and optimize when there are many variables."
   links:
     - { name: arXiv, url: "https://arxiv.org/abs/2012.13088" }
     - { name: Code, url: "https://github.com/eric-vader/HD-BO-Additive-Models" }

@@ -1,52 +1,32 @@
 ---
 title: Research
-description: Eric Han's research on Bayesian optimization in high dimensions, adversarial attacks on Gaussian process bandits, and defending language models against jailbreaks.
-scripts: [/assets/js/gp.js, /assets/js/attack.js]
+description: Eric Han's papers on Bayesian optimization, adversarial attacks on Gaussian process bandits, and defending language models against jailbreaks.
 ---
-{% assign me = site.data.profile %}{% capture strong_name %}<strong>{{ me.name }}</strong>{% endcapture %}{% assign t = site.data.text.research %}
-<section class="page-head">
-  <h1>{{ t.heading }}</h1>
-  {{ t.body | markdownify }}
-</section>
-
-<section class="band demo-band">
-  <div class="demo-copy">
-    <h2>Lie to the optimizer</h2>
-    <p>The optimizer wants the highest peak. The attacker wants it to settle in the orange zone instead. So the attacker marks down every result outside that zone, and never needs to know the true curve.</p>
-    <label class="slider" for="lie">Amount taken off each result <output id="lie-out" for="lie">1.4</output>
-      <input id="lie" type="range" min="0" max="3" step="0.1" value="1.4"></label>
-    <p>This is a one-variable version of the aggressive subtraction attack in our ICML 2022 paper.</p>
-  </div>
-  <div class="demo-plot">
-    <svg id="attack" role="img" aria-label="The true curve, the falsified curve, and where the optimizer chose to look"></svg>
-    <p id="attack-status" class="status" role="status"></p>
+{% assign t = site.data.text.research %}
+<section class="intro">
+  <div>
+    <h1>Research</h1>
+    {{ t.body | markdownify }}
   </div>
 </section>
 
-<section class="band">
+<section class="row">
   <h2>Papers</h2>
-  {%- for p in site.data.papers %}
-  <article class="paper">
-    <p class="venue">{{ p.venue }}</p>
-    <div>
-      <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
-      <p>{{ p.authors | replace: me.name, strong_name }}</p>
-      <p>{{ p.about }}</p>
-      {%- if p.figure %}{% include {{ p.figure }} %}{% endif %}
-      {%- if p.links %}
-      <p class="links">{% for l in p.links %}<a href="{{ l.url | relative_url | uri_escape }}">{{ l.name }}</a> {% endfor %}</p>
-      {%- endif %}
-    </div>
-  </article>
-  {%- endfor %}
-</section>
-
-<section class="band sky">
-  <h2>{{ t.notes.heading }}</h2>
-  <p class="lede">{{ t.notes.body }}</p>
-  <ul class="notes">
-    {%- for n in site.data.notes %}
-    <li><a href="{{ '/research/' | append: n.file | relative_url | uri_escape }}">{{ n.title }}</a><span>{{ n.about }}</span></li>
+  <ul class="papers">
+    {%- for p in site.data.papers %}
+    {% include paper.html paper=p full=true %}
     {%- endfor %}
   </ul>
+</section>
+
+<section class="row">
+  <h2>Notes</h2>
+  <div>
+    <p>{{ t.notes }}</p>
+    <ul class="notes">
+      {%- for n in site.data.notes %}
+      <li><a href="{{ '/research/' | append: n.file | relative_url | uri_escape }}">{{ n.title }}</a> <span class="quiet">{{ n.about }}</span></li>
+      {%- endfor %}
+    </ul>
+  </div>
 </section>

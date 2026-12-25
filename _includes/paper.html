@@ -1,0 +1,9 @@
+{% assign strong_name = site.data.profile.name | prepend: "<strong>" | append: "</strong>" %}{% assign p = include.paper %}<li>
+  <a class="title" href="{{ p.url | relative_url }}">{{ p.title }}</a>
+  <p>{{ p.authors | replace: site.data.profile.name, strong_name }}. {{ p.venue }}.</p>
+  {%- if include.full %}
+  <p class="quiet">{{ p.about }}</p>
+  {%- if p.links %}
+  <p class="links">{% for l in p.links %}<a href="{{ l.url | relative_url | uri_escape }}">{{ l.name }}</a> {% endfor %}</p>
+  {%- endif %}{% endif %}
+</li>

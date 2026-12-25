@@ -2,62 +2,27 @@
 # paragraphs, and write links as [words](/address).
 
 home:
-  statement: I teach people to open the black box.
-  body: >-
-    My students build the algorithm before they call the library. My research is on black boxes too: finding the best point of a function you can’t see inside.
-  explain:
-    heading: That box is Bayesian optimization
-    body: |
-      Each probe costs something, so you look where the curve is probably high or where you know least. The blue band is that uncertainty, worked out by a Gaussian process.
+  body: |
+    I’m a Lecturer in the Department of Computer Science at the National University of Singapore. I teach machine learning and software engineering to undergraduates, and to working adults studying part-time.
 
-      Machine learning teams tune models this way. My PhD made the method work with many more variables, then asked what happens when someone lies to it.
-
-      [See the research, and try the lie yourself](/research)
-  courses:
-    heading: What I teach
-    body: Machine learning, software engineering and programming, to full-time undergraduates and to working adults studying part-time.
-  papers:
-    heading: Recent papers
-    count: 3
-  person:
-    heading: From student to lecturer, in the same school
-    body: I studied computing at NUS, stayed for a PhD in Bayesian optimization, and taught tutorials all the way through. I became a Lecturer in July 2024.
-    quote: Could listen to his lectures all day and continue being engaged.
-    quote_from: Student, CS3244 Machine Learning, AY2024/25
+    My research is on Bayesian optimization and adversarial machine learning. I did my PhD at NUS, advised by [Jonathan Scarlett](https://www.comp.nus.edu.sg/~scarlett/).
+  papers: 3   # how many recent papers to show
+  recommendation: >-
+    If you took a course with me, you can [ask for a recommendation](/recommendation).
 
 teaching:
-  heading: Build it before you import it
-  body: >-
-    Working code used to show that someone understood the problem. Now a library, a copied pattern or an AI assistant can produce it without them. So in my courses you derive the algorithm, write it yourself, and only then call the library.
-  approach:
-    heading: Curiosity does the work
-    body: People learn best when they want to know. I can’t make anyone curious, but I can build a class where it’s easy to be.
-    points:
-      - heading: Make it safe to be wrong
-        body: Class is relaxed and questions are welcome at any time, in the room or by text.
-      - heading: Keep it going after class
-        body: Students argue the problem out with a neighbour, then get more practice if they want it.
-      - heading: Give everyone a way in
-        body: Scaffolding comes first and fades as the work gets harder. Courses for working adults are planned around jobs and families.
-  ratings:
-    heading: Student ratings, AY2018/19 to AY2024/25
-    note: CS3244 as a course was rated 3.8 out of 5 in AY24/25 S1, against 3.7, 3.7 and 3.6 in earlier runs.
+  body: |
+    I joined the faculty in July 2024. Before that I taught tutorials, labs and recitations at NUS for six years, as a graduate tutor and then a teaching assistant.
+
+    In my courses, students usually implement a method themselves before they use a library for it. The part-time courses cover the same ground, with the workload planned around a full-time job.
+  ratings: >-
+    Teacher score out of 5, and how many respondents nominated me for a teaching award.
 
 research:
-  heading: Finding the best point of something you can’t see
-  body: >-
-    I work on Bayesian optimization: searching a black-box function when each look is expensive. Two questions run through my papers. Does it still work with many variables, and does it still work when someone is trying to break it?
-  notes:
-    heading: Research notes
-    body: Notebooks I wrote while learning this field, with code and interactive plots.
+  body: |
+    Bayesian optimization looks for the best input to a function that is expensive to evaluate, such as the settings of a machine learning model. My PhD was on making it work with many variables, and on what happens when an attacker tampers with the results. I now also work on defending language models against jailbreaks.
+  notes: Notebooks from my PhD, with code and interactive plots.
 
 about:
-  heading: About Eric
   body: |
-    I’m a Lecturer in the Department of Computer Science at NUS. I started as a graduate tutor in 2018, finished a PhD in machine learning in January 2024, and joined the faculty that July.
-
-    I also run CS-Revision, a summer programme that rebuilds programming fundamentals for computing students after their first year.
-
-contact:
-  heading: Come and talk
-  body: Students with a question about a course should use that course’s own channels, where the whole class sees the answer.
+    I started teaching at NUS as a graduate tutor in 2018, completed my PhD in January 2024 and became a Lecturer that July. I also run CS-Revision, a summer programme for computing students who want to revise programming after their first year.

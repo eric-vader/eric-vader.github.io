@@ -1,5 +1,5 @@
-# Who you are and how to reach you. Used in the header, home page, contact page
-# and footer. If your name or job changes, also update the title and
+# Who you are and how to reach you. Used in the header, home page and
+# footer. If your name or job changes, also update the title and
 # description in _config.yml, which search engines show.
 name: Eric Han
 role: Lecturer
@@ -12,7 +12,7 @@ photo_alt: Eric Han, smiling, arms folded, in a dark suit
 # The home page lists every course in courses.yml that has a run in this term.
 current_term: AY26/27 S1
 
-# Contact page, in this order. Add or remove lines freely.
+# Contact details on the home page, in this order. Add or remove lines freely.
 # For an email line: { label: Email, text: you@example.com, url: "mailto:you@example.com" }
 contact:
   - { label: Phone, text: +65 6601 7892, url: "tel:+6566017892" }
@@ -27,7 +27,6 @@ office:
   - Singapore 117416
 
 footer_links:
-  - { text: Contact, url: /contact }
-  - { text: Recommendations, url: /recommendation }
+  - { text: Ask for a recommendation, url: /recommendation }
   - { text: LinkedIn, url: "https://www.linkedin.com/in/eric-han-lw/" }
   - { text: GitHub, url: "https://github.com/eric-vader" }

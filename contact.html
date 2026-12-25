@@ -1,28 +1,8 @@
 ---
-title: Contact
-description: How to reach Eric Han at the NUS School of Computing.
+layout: null
+permalink: /contact.html
 ---
-{% assign me = site.data.profile %}{% assign t = site.data.text.contact %}
-<section class="page-head">
-  <h1>{{ t.heading }}</h1>
-  {{ t.body | markdownify }}
-</section>
-<section class="band split">
-  <div>
-    <h2>Reach me</h2>
-    <dl>
-      {%- for c in me.contact %}
-      <dt>{{ c.label }}</dt><dd><a href="{{ c.url }}">{{ c.text }}</a></dd>
-      {%- endfor %}
-    </dl>
-  </div>
-  <div>
-    <h2>Find my office</h2>
-    <address>{{ me.office | join: "<br>" }}</address>
-  </div>
-</section>
-<section class="band sky">
-  <h2>Need a recommendation?</h2>
-  <p class="lede">If I taught you, there’s a short form that gathers what I need to know.</p>
-  <p><a href="{{ '/recommendation' | relative_url }}">Ask for a recommendation</a></p>
-</section>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Moved</title>
+<meta http-equiv="refresh" content="0; url=/#contact"><link rel="canonical" href="https://eric-han.com/"></head>
+<body><p>This page moved to <a href="/#contact">the home page</a>.</p></body></html>

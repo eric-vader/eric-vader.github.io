@@ -88,5 +88,9 @@ tags
 
 # Firebase tools
 firebase/node_modules/
+firebase/functions/node_modules/
+firebase/functions/.env*
+firebase/functions/.secret.local
+firebase/.firebaserc
 .firebase/
 *-debug.log

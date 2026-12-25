@@ -1,73 +1,51 @@
 ---
-scripts: [/assets/js/gp.js, /assets/js/box.js]
 ---
-{% assign me = site.data.profile %}{% capture strong_name %}<strong>{{ me.name }}</strong>{% endcapture %}{% assign t = site.data.text.home %}
-<section class="hero">
-  <div class="hero-text">
+{% assign me = site.data.profile %}{% assign t = site.data.text.home %}
+<section class="intro">
+  <div>
     <h1>{{ me.name }}</h1>
-    <p class="post">{{ me.role }}, {{ me.department }}<br>{{ me.school }}, {{ me.university }}</p>
-    <p class="say">{{ t.statement }}</p>
     {{ t.body | markdownify }}
-    <p class="hero-links"><a class="btn" href="{{ '/teaching' | relative_url }}">Teaching</a> <a class="btn line" href="{{ '/research' | relative_url }}">Research</a></p>
   </div>
-  <div class="game" id="game">
-    <div class="stage"><svg id="box" role="img" aria-label="A black box with a chart on its front. Points mark where the hidden curve has been probed, and a blue band shows where it could still be."></svg></div>
-    <p id="status" class="status" role="status">There’s a curve in this box. Find its highest point in five probes. Click anywhere on the box to start.</p>
-    <div class="controls">
-      <label for="where">Position <input id="where" type="range" min="0" max="240" value="120"></label>
-      <button id="probe" type="button">Probe here</button>
-      <button id="open" type="button">Open the box</button>
-      <button id="again" type="button">New box</button>
-    </div>
-    <noscript><p>This demo needs JavaScript. The rest of the site doesn’t.</p></noscript>
-  </div>
+  <img src="{{ me.photo | relative_url }}" width="450" height="450" alt="{{ me.photo_alt }}">
 </section>
 
-<section class="band split">
+<section class="row">
+  <h2>Teaching <span>{{ me.current_term }}</span></h2>
   <div>
-    <h2>{{ t.explain.heading }}</h2>
-    {{ t.explain.body | markdownify }}
+    <ul class="now">
+      {%- for area in site.data.courses %}{% for c in area.courses %}{% assign now = c.runs | where: "term", me.current_term %}{% if now.size > 0 %}
+      <li><span class="code-no">{{ c.code }}</span> {{ c.name }}</li>
+      {%- endif %}{% endfor %}{% endfor %}
+    </ul>
+    <p><a href="{{ '/teaching' | relative_url }}">All courses</a></p>
   </div>
-  <figure class="code">
-    <figcaption>What the algorithm does at each step</figcaption>
-<pre><code>mean, sd = posterior(seen)
-<mark>x = argmax(mean + 2 * sd)</mark>
-y = box(x)
-seen.append((x, y))</code></pre>
-    <p>The whole thing is about 80 lines. <a href="{{ '/assets/js/gp.js' | relative_url }}">Read the code running on this page</a>.</p>
-  </figure>
 </section>
 
-<section class="band sky">
-  <h2>{{ t.courses.heading }}</h2>
-  <p class="lede">{{ t.courses.body }}</p>
-  <ul class="now">
-    {%- for area in site.data.courses %}{% for c in area.courses %}{% assign now = c.runs | where: "term", me.current_term %}{% if now.size > 0 %}
-    <li><span class="code-no">{{ c.code }}</span> <span>{{ c.name }}</span></li>
-    {%- endif %}{% endfor %}{% endfor %}
-  </ul>
-  <p>{{ me.current_term }}. <a href="{{ '/teaching' | relative_url }}">All courses, and how I teach them</a></p>
-</section>
-
-<section class="band">
-  <h2>{{ t.papers.heading }}</h2>
-  <ul class="recent">
-    {%- for p in site.data.papers limit: t.papers.count %}
-    <li><span class="venue">{{ p.venue }}</span><div><a href="{{ p.url }}">{{ p.title }}</a><br>{{ p.authors | replace: me.name, strong_name }}</div></li>
-    {%- endfor %}
-  </ul>
-  <p><a href="{{ '/research' | relative_url }}">All papers, slides and code</a></p>
-</section>
-
-<section class="band person">
-  <img src="{{ me.photo | relative_url }}" width="450" height="450" alt="{{ me.photo_alt }}" loading="lazy">
+<section class="row">
+  <h2>Recent papers</h2>
   <div>
-    <h2>{{ t.person.heading }}</h2>
-    {{ t.person.body | markdownify }}
-    <blockquote>
-      <p>“{{ t.person.quote }}”</p>
-      <cite>{{ t.person.quote_from }}</cite>
-    </blockquote>
-    <p><a href="{{ '/about' | relative_url }}">Experience, education and awards</a></p>
+    <ul class="papers">
+      {%- for p in site.data.papers limit: t.papers %}
+      {% include paper.html paper=p %}
+      {%- endfor %}
+    </ul>
+    <p><a href="{{ '/research' | relative_url }}">All papers, slides and code</a></p>
+  </div>
+</section>
+
+<section class="row">
+  <h2>Former students</h2>
+  <div>{{ t.recommendation | markdownify }}</div>
+</section>
+
+<section class="row" id="contact">
+  <h2>Contact</h2>
+  <div>
+    <dl>
+      {%- for c in me.contact %}
+      <dt>{{ c.label }}</dt><dd><a href="{{ c.url }}">{{ c.text }}</a></dd>
+      {%- endfor %}
+      <dt>Office</dt><dd>{{ me.office | join: "<br>" }}</dd>
+    </dl>
   </div>
 </section>

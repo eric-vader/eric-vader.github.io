@@ -2,22 +2,20 @@
 title: About
 description: Eric Han's experience, education, awards and service. Lecturer at the NUS School of Computing, PhD in Computer Science.
 ---
-{% assign me = site.data.profile %}{% assign t = site.data.text.about %}
-<section class="page-head with-photo">
+<section class="intro">
   <div>
-    <h1>{{ t.heading }}</h1>
-    {{ t.body | markdownify }}
+    <h1>About</h1>
+    {{ site.data.text.about.body | markdownify }}
   </div>
-  <img src="{{ me.photo | relative_url }}" width="450" height="450" alt="{{ me.photo_alt }}">
 </section>
 {%- for group in site.data.history %}
-<section class="band history{% cycle '', ' sky' %}">
+<section class="row">
   <h2>{{ group.title }}</h2>
-  <ol>
+  <ol class="history">
     {%- for i in group.items %}
     <li>
       <span class="when">{{ i.when }}</span>
-      <div><strong>{{ i.what }}</strong><br>{{ i.where }}{% if i.detail %}<br><span class="detail">{{ i.detail }}</span>{% endif %}{% if i.link %}<br><a href="{{ i.link | relative_url }}">{{ i.link_text }}</a>{% endif %}</div>
+      <div><strong>{{ i.what }}</strong><br>{{ i.where }}{% if i.detail %}<br><span class="quiet">{{ i.detail }}</span>{% endif %}{% if i.link %}<br><a href="{{ i.link | relative_url }}">{{ i.link_text }}</a>{% endif %}</div>
     </li>
     {%- endfor %}
   </ol>

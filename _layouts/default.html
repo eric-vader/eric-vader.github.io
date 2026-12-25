@@ -5,12 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% seo %}{% if page.robots %}
   <meta name="robots" content="{{ page.robots }}">{% endif %}
-  <meta name="theme-color" content="#ef7c00">
   <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32">
   <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
   <link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
-  <link rel="preload" href="{{ '/assets/fonts/familjen-grotesk-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 </head>
 <body>
@@ -28,8 +27,7 @@
 {{ content }}
   </main>
   <footer class="foot">
-    <p class="foot-name">{{ me.name }}</p>
-    <p>{{ me.role }}, {{ me.school }}<br>{{ me.university }}</p>
+    <p>{{ me.name }}, {{ me.school }}, {{ me.university }}</p>
     <p>{% for l in me.footer_links %}<a href="{{ l.url | relative_url }}">{{ l.text }}</a> {% endfor %}</p>
   </footer>
   {% for script in page.scripts %}<script src="{{ script | relative_url }}" defer></script>

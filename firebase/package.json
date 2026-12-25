@@ -3,7 +3,7 @@
   "type": "module",
   "scripts": {
     "test": "firebase emulators:exec --project demo-site --only firestore \"node --test test/rules.test.js\"",
-    "deploy": "firebase deploy --only firestore:rules",
+    "deploy": "firebase deploy --only firestore:rules,functions",
     "sdk": "esbuild sdk-entry.js --bundle --minify --format=esm --target=es2020 --legal-comments=eof --outfile=../assets/vendor/firebase-13.5.1.js"
   },
   "devDependencies": {
