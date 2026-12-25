@@ -1,17 +1,19 @@
 @font-face { font-family: Mona; src: url(../fonts/mona-sans-latin-wdth-normal.woff2) format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
 
-/* Blue is teaching and orange is publishing, in the timeline and nowhere else
-   except buttons and link underlines. */
+/* NUS Blue and NUS Orange sit opposite each other on the colour wheel and stay
+   distinct for colour-blind readers. Blue leads: teaching, links and buttons.
+   Orange is the accent, only for papers and only in small areas. */
 :root {
   color-scheme: light dark;
   --bg: light-dark(#fff, #15181d);
   --ink: light-dark(#1b1f24, #e8eaed);
   --quiet: light-dark(#59616a, #a3abb5);
   --line: light-dark(#d5dae0, #343b44);
-  --blue: light-dark(#003d7c, #7db2ee);    /* NUS Blue */
-  --pale: light-dark(#a9c6e4, #35557a);
+  --blue: light-dark(#003d7c, #7db2ee);    /* NUS Blue, for links and lines */
+  --fill: light-dark(#003d7c, #3273bb);    /* the same blue behind white text */
+  --pale: light-dark(#a9c6e4, #2c4a6b);
   --orange: #ef7c00;                        /* NUS Orange */
-  --on-blue: light-dark(#fff, #15181d);
+  --peach: light-dark(#ffeadb, #462c18);
   --bad: light-dark(#b3261e, #ff9a90);
   --side: 13rem;  /* left column of every list */
 }
@@ -52,7 +54,7 @@ section > :last-child { margin-bottom: 0; }
 /* The timeline: one line per semester, newest first */
 .key { display: flex; flex-wrap: wrap; gap: 4px 28px; max-width: none; margin-bottom: 28px; }
 .key i { display: inline-block; width: 20px; height: 14px; margin-right: 8px; vertical-align: -1px; }
-.lead { background: var(--blue); color: var(--on-blue); }
+.lead { background: var(--fill); color: #fff; }
 .tut { background: var(--pale); color: var(--ink); }
 .pub { background: var(--orange); color: #1b1f24; }
 .timeline > li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); padding-bottom: 28px; }
@@ -63,6 +65,9 @@ section > :last-child { margin-bottom: 0; }
 .timeline dd { display: flex; flex-wrap: wrap; gap: 4px; }
 .pubs { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px; }
 .timeline a { padding: 4px 10px; font-size: .9375rem; line-height: 24px; font-stretch: 88%; text-decoration: none; }
+.timeline .pub { display: flex; padding: 0; background: var(--peach); color: var(--ink); }
+.pub b { flex: none; margin: 0; padding: 4px 10px; background: var(--orange); color: #1b1f24; }
+.pub span { padding: 4px 10px; }
 .timeline a:hover { text-decoration: underline; text-decoration-color: currentColor; }
 .timeline b { font-weight: 650; margin-right: 4px; }
 .timeline + details { margin-top: 20px; }
@@ -90,10 +95,10 @@ summary { font-weight: 650; min-height: 44px; padding: 8px 0; cursor: pointer; }
 .ratings thead th { font-weight: 650; }
 
 /* Recommendation login and inbox */
-button { font: 600 1rem/1.2 Mona, system-ui, sans-serif; min-height: 46px; padding: 10px 18px; border: 1px solid var(--blue); border-radius: 4px; background: var(--blue); color: var(--on-blue); cursor: pointer; }
-button:hover { background: color-mix(in srgb, var(--blue) 85%, var(--ink)); }
+button { font: 600 1rem/1.2 Mona, system-ui, sans-serif; min-height: 46px; padding: 10px 18px; border: 1px solid var(--fill); border-radius: 4px; background: var(--fill); color: #fff; cursor: pointer; }
+button:hover { background: color-mix(in srgb, var(--fill) 85%, #000); }
 button:disabled { opacity: .5; cursor: default; }
-button.line, button.line:hover { background: none; color: var(--blue); }
+button.line, button.line:hover { background: none; border-color: var(--blue); color: var(--blue); }
 button.text, button.text:hover { background: none; border: 0; padding: 0 4px; color: var(--blue); text-decoration: underline; font-weight: 400; }
 .field { display: flex; flex-direction: column; }
 .field label { font-weight: 600; }

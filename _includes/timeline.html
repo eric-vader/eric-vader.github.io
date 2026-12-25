@@ -30,7 +30,7 @@ line per semester. Years older than `recent` are folded away.
         {%- if papers.size > 0 %}
         <div class="pubs">
         {%- for p in papers %}
-        <a class="pub" href="{{ p.url | relative_url }}"><b>{{ p.short }}</b> {{ p.title }}</a>
+        <a class="pub" href="{{ p.url | relative_url }}"><b>{{ p.short }}</b> <span>{{ p.title }}</span></a>
         {%- endfor %}
         </div>
         {%- endif %}
