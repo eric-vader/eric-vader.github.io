@@ -19,7 +19,7 @@ teaching:
   timeline: Courses by semester
   ratings:
     heading: Student ratings
-    body: Every rating students gave my teaching from FIRST to LAST, out of 5. Beside each is how many of the students who answered nominated me for a teaching award.
+    body: Every rating students gave my teaching from FIRST to LAST, out of 5. On the right is how many of the students who answered nominated me for a teaching award.
 
 research:
   body: |
@@ -29,6 +29,7 @@ research:
   notes: Notebooks I wrote during my PhD, with code and interactive plots.
 
 about:
+  timeline: Experience, education, awards and service
   body: |
     I came to NUS as an undergraduate in 2013, stayed for a PhD, and started teaching along the way. I’ve been a Lecturer since July 2024. I also run CS-Revision, a summer programme that helps computing students go over programming again after their first year.
 

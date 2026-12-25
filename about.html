@@ -6,13 +6,8 @@ description: Eric Han's experience, education, awards and service. Lecturer at t
   <h1>About</h1>
   {{ site.data.text.about.body | markdownify }}
 </section>
-{%- for group in site.data.history %}
+
 <section>
-  <h2>{{ group.title }}</h2>
-  <ol class="list">
-    {%- for i in group.items %}
-    {% include history-item.html item=i %}
-    {%- endfor %}
-  </ol>
+  <h2>{{ site.data.text.about.timeline }}</h2>
+{% include timeline-history.html %}
 </section>
-{%- endfor %}

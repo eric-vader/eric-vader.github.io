@@ -5,72 +5,90 @@
   - when: Jul 2024 to now
     what: Lecturer
     where: NUS School of Computing
+    short: NUS
   - when: Aug 2023 to Jun 2024
     what: Teaching Assistant
     where: NUS School of Computing
+    short: NUS
   - when: Aug 2018 to Aug 2023
     what: Graduate Tutor
     where: NUS School of Computing
+    short: NUS
   - when: Dec 2017 to Apr 2018
     what: Quality control IT project
     where: Scanteak
+    short: Scanteak
     detail: Web and Android app.
   - when: May to Dec 2015
     what: Research Intern
     where: A*STAR Institute of High Performance Computing
+    short: A*STAR
     detail: Autonomous machine learning, and a cloud platform for building models together.
   - when: Jan to Jul 2013
     what: Research Intern
     where: A*STAR Institute of High Performance Computing
+    short: A*STAR
     detail: 'Route My Day: recommending routes and places to visit.'
 - title: Education
   items:
   - when: Aug 2018 to Jan 2024
     what: PhD in Computer Science
     where: National University of Singapore
+    short: NUS
     detail: 'Thesis: Bayesian Optimization Techniques for High-Dimensional and Adversarial Settings, advised by Jonathan Scarlett.'
     link: /publications/HanLWE_30Jan2024.pdf
     link_text: Read the thesis (PDF, 12 MB)
   - when: Aug 2013 to Jan 2018
     what: Bachelor of Computing in Computer Science, Honours (Highest Distinction)
     where: National University of Singapore
+    short: NUS
     detail: Turing Programme.
   - when: Jan to May 2016
     what: Student exchange
     where: USC Viterbi School of Engineering
+    short: USC
 - title: Awards
   items:
   - when: '2023'
     what: Full-Time Teaching Assistant Award
     where: NUS School of Computing
+    short: NUS
   - when: '2022'
     what: Certificate of Accomplishment, Long Service Award
     where: National University of Singapore
+    short: NUS
     detail: For five years as a Graduate Tutor.
   - when: '2018'
     what: Outstanding Undergraduate Researcher Prize, individual
     where: National University of Singapore
+    short: NUS
     detail: For a final-year project on feature subset selection using reinforcement learning.
     link: /misc/List-of-OURP-Winners-AY201718.pdf
     link_text: See the list of winners (PDF)
   - when: '2018'
     what: Certificate of Merit, Algorithms and Theory focus area
     where: NUS School of Computing
+    short: NUS
   - when: '2018'
     what: Dean’s List
     where: NUS School of Computing
+    short: NUS
   - when: '2012'
     what: A*STAR Undergraduate Scholarship
     where: Agency for Science, Technology and Research
+    short: A*STAR
 - title: Service
   items:
   - when: '2023'
     what: Session chair, Workshop on Information Theory and Data Science
     where: Institute for Mathematical Sciences, NUS
+    short: NUS
   - when: '2022'
     what: Reviewer
     where: International Conference on Machine Learning (ICML)
+    short: ICML
   - when: '2021'
     what: Programme committee and panel moderator
     where: NUS Computing Research Week
+    short: NUS
     detail: Moderated the panel “Heterogeneity in Federated Learning”.

@@ -1,12 +1,12 @@
 {%- comment %}
 A timeline drawn from courses.yml and papers.yml, newest first. Each entry opens
 to show its details.
-  show    "courses" to leave out papers
+  show    "courses" or "papers", or leave out for both
   recent  how many academic years to show, or leave out for all of them
 {% endcomment %}
 {%- assign terms = "" | split: "" %}
 {%- unless include.show == "courses" %}{% assign terms = site.data.papers | map: "term" %}{% endunless %}
-{%- for area in site.data.courses %}{% for c in area.courses %}{% assign ts = c.runs | map: "term" %}{% assign terms = terms | concat: ts %}{% endfor %}{% endfor %}
+{%- unless include.show == "papers" %}{% for area in site.data.courses %}{% for c in area.courses %}{% assign ts = c.runs | map: "term" %}{% assign terms = terms | concat: ts %}{% endfor %}{% endfor %}{% endunless %}
 {%- assign terms = terms | uniq | sort | reverse %}
 {%- assign years = "" | split: "" %}
 {%- for term in terms %}{% assign y = term | split: " " | first %}{% assign years = years | push: y %}{% endfor %}
@@ -20,10 +20,10 @@ to show its details.
       {%- for term in terms %}{% assign y = term | split: " " | first %}{% if y == year %}
       <dt>{{ term | remove_first: year | strip | replace: "S1", "Semester 1" | replace: "S2", "Semester 2" }}</dt>
       <dd>
-        {%- for kind in kinds %}{% for area in site.data.courses %}{% for c in area.courses %}{% assign run = c.runs | where: "term", term | first %}
+        {%- unless include.show == "papers" %}{% for kind in kinds %}{% for area in site.data.courses %}{% for c in area.courses %}{% assign run = c.runs | where: "term", term | first %}
         {%- if run %}{% assign k = "tut" %}{% if run.role contains "Lecture" %}{% assign k = "lead" %}{% endif %}{% if k == kind %}
         {% include timeline-course.html course=c run=run kind=k %}
-        {%- endif %}{% endif %}{% endfor %}{% endfor %}{% endfor %}
+        {%- endif %}{% endif %}{% endfor %}{% endfor %}{% endfor %}{% endunless %}
         {%- unless include.show == "courses" %}
         {%- assign papers = site.data.papers | where: "term", term %}
         {%- for p in papers %}
