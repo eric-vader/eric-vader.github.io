@@ -18,14 +18,14 @@
   title: Bayesian Optimization Techniques for High-Dimensional and Adversarial Settings
   authors: Eric Han, advised by Jonathan Scarlett
   url: /publications/HanLWE_30Jan2024.pdf
-  about: Includes the ICML 2022 and AAAI 2021 papers, and a third project that uses Bayesian optimization to find small changes that fool image classifiers. The third is also a manuscript, “Structured Dimensionality Reduction Methods for Black-Box Adversarial Attacks with Bayesian Optimization”.
+  about: Includes the ICML 2022 and AAAI 2021 papers, and a third project that uses Bayesian optimization to find small changes that fool image classifiers.
 - venue: ICML 2022
   term: AY21/22 Special Term
   short: ICML
   title: Adversarial Attacks on Gaussian Process Bandits
   authors: Eric Han, Jonathan Scarlett
   url: https://proceedings.mlr.press/v162/han22f.html
-  about: We show how an attacker who tampers with the results can steer the optimizer to the wrong answer, even without knowing the function being optimized.
+  about: An attacker who tampers with the results can steer the optimizer to the wrong answer, even without knowing the function being optimized.
   links:
   - name: arXiv
     url: https://arxiv.org/abs/2110.08449

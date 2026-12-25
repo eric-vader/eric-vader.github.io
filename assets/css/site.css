@@ -153,7 +153,7 @@ textarea { resize: vertical; }
 .message { white-space: pre-wrap; overflow-wrap: anywhere; }
 .answer { display: grid; gap: 16px; max-width: 640px; }
 
-.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; padding: 16px 0 40px; color: var(--quiet); }
+.foot { display: flex; justify-content: center; padding: 16px 0 40px; color: var(--quiet); }
 .foot p { margin: 0; max-width: none; }
 .foot p:last-child { display: flex; flex-wrap: wrap; gap: 0 20px; }
 
@@ -167,7 +167,7 @@ textarea { resize: vertical; }
   .timeline dt:not(:first-of-type) { padding-top: 8px; } .timeline dt:not(:first-of-type) + dd { border: 0; }
   .tag > b { width: 7.5rem; }
   .tag > span { display: block; } .tag i { display: block; }
-  .tag .pills { display: flex; margin-top: 4px; } .pill { min-width: 0; }
+  .tag .pills { display: flex; flex-wrap: wrap; margin-top: 4px; } .pill { flex: none; min-width: 0; padding: 0 8px; }
   .entry > div { padding-left: 0; }
   .ratings { --high: 190px; --dot: 1.2px; --key: 72px; } .ratings:not(:has(.dept)) { --key: 48px; } .plot p { flex-direction: column; align-items: center; } .score b, .when { font-stretch: 75%; letter-spacing: -.02em; }
   .when b { width: min-content; height: 36px; margin: 0 auto; line-height: 18px; white-space: normal; }

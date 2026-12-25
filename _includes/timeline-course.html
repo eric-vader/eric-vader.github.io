@@ -1,19 +1,24 @@
 {%- assign c = include.course %}{% assign run = include.run %}
-{%- comment %} With `scores`, each role shows its rating, and the opened entry says how many nominated me. Never repeat there what the row or the timeline already shows; an entry with nothing to add doesn't open. {% endcomment %}
+{%- comment %} An opened entry shows a student's comment, or what I did if there isn't one. With `scores`, each role shows its rating, and the opened entry says how many nominated me for a teaching award. Never repeat there what the row or the timeline already shows; an entry with nothing to add doesn't open. {% endcomment %}
 {%- assign plain = c.code | remove: "/" %}{% assign rated = "" | split: "" %}
 {%- if include.scores %}{% assign rows = site.data.ratings | where: "term", run.term %}{% for r in rows %}{% if plain contains r.code %}{% assign rated = rated | push: r %}{% endif %}{% endfor %}{% endif %}
 {%- capture row %}<b>{{ c.code }}</b><span><span>{{ c.name }}</span> <i class="pills{% if include.scores %} scored{% endif %}">{% assign roles = run.role | split: " and " %}{% for role in roles %}{% assign score = 0 %}{% assign answered = 0 %}{% for r in rated %}{% if r.role == role %}{% assign x = r.score | times: r.answered %}{% assign score = score | plus: x %}{% assign answered = answered | plus: r.answered %}{% endif %}{% endfor -%}
     <span class="pill{% if role == 'Lecture' %} lecture{% endif %}">{{ role }}{% if answered > 0 %} <b>{{ score | times: 1.0 | divided_by: answered | round: 1 }}</b>{% endif %}</span> {% endfor %}</i></span>{% endcapture %}
-{%- assign first = true %}
-{%- assign shown = run.role | downcase | replace: " and ", "s and " | append: "s" %}{% assign did = run.did | downcase %}
 {%- capture more %}
-    {%- if run.did and did != shown %}
+    {%- comment %} The Teaching page says once which courses are for adult learners {% endcomment %}
+    {%- assign note = c.note | remove: "For part-time adult learners." | strip %}
+    {%- if note != "" %}
+    <p>{{ note }}</p>{% endif %}
+    {%- if run.quote %}
+    <p class="quote">“{{ run.quote }}”</p>
+    {%- elsif run.did %}
     <p>{{ run.did }}.</p>{% endif %}
-    {%- if c.note %}
-    <p>{{ c.note }}</p>{% endif %}
-    {%- for role in roles %}{% for r in rated %}{% if r.role == role %}
-    <p>{% if r.code != c.code %}{{ r.code }} {{ role | downcase }}, rated {{ r.score }}: {% elsif rated.size > 1 %}{{ role }}: {% endif %}{% if r.nominated == 0 %}{{ r.answered }} students gave feedback{% else %}{{ r.nominated }} of {{ r.answered }}{% if first %} students{% endif %} ({{ r.nominated | times: 100.0 | divided_by: r.answered | round }}%){% if first %} nominated me for a teaching award{% endif %}{% assign first = false %}{% endif %}.</p>
-    {%- endif %}{% endfor %}{% endfor %}
+    {%- assign nominated = "" | split: "" %}
+    {%- for role in roles %}{% assign votes = 0 %}{% assign answered = 0 %}{% for r in rated %}{% if r.role == role %}{% assign votes = votes | plus: r.nominated %}{% assign answered = answered | plus: r.answered %}{% endif %}{% endfor %}
+    {%- if votes > 0 %}{% assign share = votes | times: 100.0 | divided_by: answered | round %}{% capture line %}{% if roles.size > 1 %}{{ role | downcase }} {% endif %}{{ votes }} ({{ share }}%){% endcapture %}{% assign nominated = nominated | push: line %}{% endif %}
+    {%- endfor %}
+    {%- if nominated.size > 0 %}
+    <p>Award nominations: {{ nominated | join: ", " }}</p>{% endif %}
 {%- endcapture %}
 {%- assign some = more | strip %}
 {%- if some == "" %}

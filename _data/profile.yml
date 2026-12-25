@@ -4,8 +4,6 @@
 name: Eric Han
 title: Lecturer
 workplace: NUS School of Computing   # under your title, beside the photo
-school: School of Computing
-university: National University of Singapore
 photo: /assets/eric-han.jpg   # square, cropped close to your face
 photo_alt: Eric Han
 
@@ -20,7 +18,6 @@ contact:
 
 office:
   - COM2-03-26
-  - NUS School of Computing
 
 footer_links:
   - { text: LinkedIn, url: "https://www.linkedin.com/in/eric-han-lw/" }

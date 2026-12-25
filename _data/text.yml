@@ -7,34 +7,30 @@ home:
   timeline:
     heading: Courses and papers
     recent_years: 2   # the Teaching and Research pages show every year
-    more: Before that, see all my [teaching since 2018](/teaching) and [research since 2021](/research).
+    more: See all my [teaching](/teaching) and [research](/research).
   # Shown once the login is on, see recommendation.yml
   recommendation: Ask for a recommendation
 
 teaching:
   body: |
-    I became a Lecturer in July 2024. Before that I spent six years at NUS as a graduate tutor and then a teaching assistant, running tutorials, labs and recitations.
-
-    In my courses, you usually write a method yourself before you use a library for it, so that you know what the library is doing.
+    In my courses, you usually write a method yourself before using a library for it, so you know what the library is doing. The TCX and TIC courses are for working adults studying part-time.
   timeline: Courses by semester
   ratings:
     heading: Student ratings
     mine: Student rating
     scale: out of 5
     department: Department average
-    nominations: nominated me for a teaching award
+    nominations: award nominations
     answers: Responses
     all: Show all semesters
 
 research:
   body: |
-    My PhD was on Bayesian optimization, a way to find the best settings for something when every try is slow or expensive. I worked on what to do when there are many settings to choose, and on what happens when someone tampers with the results.
-
-    I now also work on defending language models against jailbreaks.
+    My PhD was on Bayesian optimization, a way to find the best settings for something when every try is slow or expensive. I now also work on defending language models against jailbreaks.
 
 about:
   timeline: Experience, education, awards and service
   body: |
-    I came to NUS as an undergraduate in 2013, stayed for a PhD, and started teaching along the way. I’ve been a Lecturer since July 2024. I also run CS-Revision, a summer programme that helps computing students go over programming again after their first year.
+    I run CS-Revision, a summer programme that helps computing students go over programming again after their first year.
 
-    You can also [download my CV](/misc/cv.pdf) (PDF).
+    [Download my CV](/misc/cv.pdf) (PDF)

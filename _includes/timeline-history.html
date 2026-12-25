@@ -10,17 +10,24 @@
       {%- for g in site.data.history %}
       {%- capture entries %}
         {%- for i in g.items %}{% assign y = i.when | remove: " to now" | split: " " | last %}{% if y == year %}
+        {%- capture row %}{% include label.html short=i.short %}<span><span>{{ i.what }}</span> <i>{{ i.when }}</i></span>{% endcapture %}
+        {%- comment %} Leave out what the row or the top of the page already says; an entry with nothing to add doesn't open {% endcomment %}
+        {%- assign where = i.where %}{% if where == site.data.profile.workplace or where == "National University of Singapore" or where == i.short %}{% assign where = nil %}{% endif %}
+        {%- if where or i.detail or i.link %}
         <details class="entry lead">
-          <summary class="tag">{% include label.html short=i.short %}<span><span>{{ i.what }}</span> <i>{{ i.when }}</i></span></summary>
+          <summary class="tag">{{ row }}</summary>
           <div>
-            <p>{{ i.where }}.</p>
+            {%- if where %}<p>{{ where }}.</p>{% endif %}
             {%- if i.detail %}<p>{{ i.detail }}</p>{% endif %}
             {%- if i.link %}<p class="links"><a href="{{ i.link | relative_url }}">{{ i.link_text }}</a></p>{% endif %}
           </div>
         </details>
+        {%- else %}
+        <div class="entry lead"><p class="tag">{{ row }}</p></div>
+        {%- endif %}
         {%- endif %}{% endfor %}
       {%- endcapture %}
-      {%- if entries contains "<details" %}
+      {%- if entries contains "entry" %}
       <dt>{{ g.title }}</dt>
       <dd>{{ entries }}</dd>
       {%- endif %}
